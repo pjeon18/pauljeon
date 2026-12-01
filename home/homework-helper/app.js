@@ -17,14 +17,15 @@ const nextActivity = () => ORDER.find(k => !S.done[k]) || null;
 // ---------- art ----------
 const C = { ink: '#1E1B2E', ink2: '#7A7790', blue: '#3C6DFF', purple: '#8B5CF6', orange: '#FF7A1A', orangeD: '#DB6A17', green: '#22C55E', coin: '#FFC43D', coinD: '#E9A400', teal: '#14B8A6', amber: '#F59E0B', pink: '#EC4899', line: '#E6E3DC' };
 const robo = (mood = 'wave', size = 96) => {
+  const eye = (cx, cy, ox = 1.5, oy = 1.5) => `<g class="eye"><circle cx="${cx}" cy="${cy}" r="12.5" fill="#fff"/><circle cx="${cx + ox}" cy="${cy + oy}" r="7" fill="${C.ink}"/></g>`;
   const face = mood === 'confused'
-    ? `<g class="eye"><circle cx="60" cy="80" r="11" fill="#fff"/><circle cx="62" cy="82" r="5" fill="${C.ink}"/></g><path d="M90 74l18-6" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M60 104q10-10 20 0t20 0" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>`
+    ? `${eye(53, 78)}<path d="M97 72l18-6" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M60 102q10-10 20 0t20 0" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>`
     : mood === 'happy'
-    ? `<path d="M50 84q10-14 20 0" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M90 84q10-14 20 0" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M60 98q20 18 40 0" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>`
+    ? `<path d="M43 82q10-14 20 0" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M97 82q10-14 20 0" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M62 94q18 16 36 0" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>`
     : mood === 'think'
-    ? `<g class="eye"><circle cx="60" cy="82" r="11" fill="#fff"/><circle cx="64" cy="80" r="5" fill="${C.ink}"/></g><g class="eye"><circle cx="100" cy="82" r="11" fill="#fff"/><circle cx="104" cy="80" r="5" fill="${C.ink}"/></g><path d="M66 102h28" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`
-    : `<g class="eye"><circle cx="60" cy="82" r="11" fill="#fff"/><circle cx="62" cy="84" r="5" fill="${C.ink}"/></g><g class="eye"><circle cx="100" cy="82" r="11" fill="#fff"/><circle cx="102" cy="84" r="5" fill="${C.ink}"/></g><path d="M62 100q18 14 36 0" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>`;
-  return `<svg class="robo ${mood}" width="${size}" height="${size}" viewBox="0 0 160 160" fill="none"><g class="antenna"><rect x="74" y="10" width="12" height="26" rx="6" fill="${C.orange}"/><circle cx="80" cy="12" r="10" fill="${mood === 'happy' ? C.coin : C.orange}"/></g><rect x="22" y="36" width="116" height="100" rx="34" fill="${C.orange}"/><rect x="36" y="52" width="88" height="66" rx="24" fill="${C.orangeD}"/>${face}<rect x="8" y="76" width="14" height="30" rx="7" fill="${C.orange}"/><rect x="138" y="76" width="14" height="30" rx="7" fill="${C.orange}"/></svg>`;
+    ? `${eye(53, 80, 2, -2)}${eye(107, 80, 2, -2)}<path d="M68 98h24" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`
+    : `${eye(53, 80)}${eye(107, 80)}<path d="M68 96q12 10 24 0" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+  return `<svg class="robo ${mood}" width="${size}" height="${size}" viewBox="0 0 160 160" fill="none"><g class="antenna"><rect x="74" y="10" width="12" height="34" rx="6" fill="${C.orange}"/><circle cx="80" cy="12" r="10" fill="${mood === 'happy' ? C.coin : C.orange}"/></g><rect x="22" y="36" width="116" height="100" rx="34" fill="${C.orange}"/><rect x="36" y="52" width="88" height="66" rx="24" fill="${C.orangeD}"/>${face}<rect x="8" y="76" width="14" height="30" rx="7" fill="${C.orange}"/><rect x="138" y="76" width="14" height="30" rx="7" fill="${C.orange}"/></svg>`;
 };
 const coin = (s = 28) => `<svg width="${s}" height="${s}" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" fill="${C.coinD}"/><circle cx="20" cy="17" r="16" fill="${C.coin}"/><path d="M20 8l2.8 6 6.6.6-5 4.4 1.5 6.5L20 22l-5.9 3.5 1.5-6.5-5-4.4 6.6-.6z" fill="${C.coinD}"/></svg>`;
 const jar = (n, max = 12) => {
