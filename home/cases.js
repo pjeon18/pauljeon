@@ -248,4 +248,30 @@ window.CASES = {
     ],
     credit: 'Product screenshots appear for identification and commentary, and all marks belong to their owners. Sources: <a href="https://en.wikipedia.org/wiki/Lofi_Girl" target="_blank" rel="noopener">Lofi Girl</a>, <a href="https://observatory.tec.mx/edu-news/gongbang-study-with-me/" target="_blank" rel="noopener">gongbang</a>, <a href="https://health.clevelandclinic.org/body-doubling-for-adhd" target="_blank" rel="noopener">body doubling</a>, <a href="https://forestapp.cc/" target="_blank" rel="noopener">Forest</a>, <a href="https://www.focusmate.com/business/" target="_blank" rel="noopener">Focusmate</a>, <a href="https://en.wikipedia.org/wiki/Cyworld" target="_blank" rel="noopener">Cyworld</a>.',
   },
+  prepio: {
+    facts: [['Timeline', 'July to December 2026'], ['My role', 'Product, design and engineering, solo'], ['Research', 'Market sizing and a competitor review'], ['Built', 'Seven versions, 24 logged decisions and a coded prototype with a self-playing tour']],
+    blocks: [
+      { type: 'text', h: 'People job hunting rarely get to ask someone who does the job.', p: ['Recorded advice can’t answer their question, and a booked one-on-one costs money and assumes they already know what to ask.', 'Mentorship platforms are scheduled one-on-one, and career content is recorded for millions. Nobody owns the format that works in person: office hours, live and drop-in, one expert and whoever shows up.'] },
+      { type: 'text', h: 'Both sides of that market already exist.', p: ['ADPList keeps more than 40,000 verified mentors doing free one-on-one sessions, so experts want to mentor. Intro.co charges $100 to $2,000 an hour at the top end, so people pay for access.', 'Twitch’s Just Chatting holds more than 300,000 average concurrent viewers, so live, unstructured talk keeps people watching. On Twitch the host might be anyone. On Prep the verified badge is the product.'] },
+      { type: 'tabs', items: [
+        { tab: 'Live now', src: 'm/cs/prep/home.mp4', poster: 'm/cs/prep/home.webp', p: 'Home starts with who is live right now. Each card shows the host’s company, so you can tell at a glance who is in the room.' },
+        { tab: 'Asking', src: 'm/cs/prep/ask.mp4', poster: 'm/cs/prep/ask.webp', p: 'Questions have their own list, where the room upvotes. You can attach your resume to your question.' },
+        { tab: 'Resume feedback', src: 'm/cs/prep/review.mp4', poster: 'm/cs/prep/review.webp', p: 'The host pulls up your resume and gives feedback live, in front of the room.' },
+        { tab: 'Two ways in', src: 'm/cs/prep/doors.mp4', poster: 'm/cs/prep/doors.webp', p: 'Professionals pick where they work, add their title, and verify it with a code sent to their work email.' },
+        { tab: 'Going live', src: 'm/cs/prep/golive.mp4', poster: 'm/cs/prep/golive.webp', p: 'Questions arrive most upvoted first, and the host picks one. People in the room follow you while you talk.' },
+        { tab: 'Your channel', src: 'm/cs/prep/channel.mp4', poster: 'm/cs/prep/channel.webp', p: 'The summary leads with the following you built. Your channel keeps every session, chaptered by the questions you answered.' } ] },
+      { type: 'text', h: 'Two audiences, one app.', p: ['For people looking for jobs, Prep is a chance to connect directly with a professional in real time for recruiting advice and feedback.', 'For professionals, it is a way to build a professional following and brand.'] },
+      { type: 'rows', items: [
+        { src: 'm/cs/prep/s-role.webp', h: 'Get started asks how you’ll use Prep.', p: 'Looking for a job leads to fields, companies and notifications. A professional adds where they work and their title.' },
+        { src: 'm/cs/prep/s-verify.webp', h: 'Verified means verified.', p: 'Going live needs a verified work email. A job seeker who taps Go live is asked to set up a professional profile first.' },
+        { src: 'm/cs/prep/s-recording.webp', h: 'Every session is saved, chaptered by question.', p: 'Viewers tap a question to jump to the answer. Chapters where the host reviewed a resume are marked.' },
+        { src: 'm/cs/prep/s-console.webp', h: 'Every live number comes from a simulation.', p: 'Viewer counts, chat, questions, votes and new followers are never hardcoded, so the room genuinely moves.' } ] },
+      { type: 'table', h: 'Seven versions, and what changed along the way.', cols: ['Earlier versions', 'Now'], rows: [
+        ['A dark broadcast studio with a hot seat', 'A light app modelled on LinkedIn, where the room upvotes questions'],
+        ['Paid breakouts, tips and boosts', 'Nothing is for sale'],
+        ['Illustrated hosts in drawn rooms', 'Real people on video'],
+        ['A desktop website', 'A phone app, with a self-playing tour beside it'] ] },
+    ],
+    credit: 'Hosts are stock footage from Mixkit with made-up names. Company logos belong to their companies.',
+  },
 }
