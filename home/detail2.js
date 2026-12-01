@@ -6,8 +6,8 @@
   const CASE = { 'queue-blocks': 'queue-blocks/case-study.html', 'iso-redesign': 'iso-redesign', pathways: 'harvard-pathways', 'the-dot': 'the-dot', studdy: 'studdy', prepio: 'prep-io', iso: 'iso', onapsis: 'onapsis-gtm', f1: 'f1-undercut', media: 'media-analytics' }
   // films scored with royalty-free tracks, each credited at the foot of the page
   const MOTIVATE = ['Motivate Me by Mixaund', 'https://mixaund.bandcamp.com', 'mixaund.bandcamp.com']
-  const MUSIC = { 'event-countdowns': MOTIVATE, 'order-dial': MOTIVATE, 'core-zone': ['Journey Ahead (Loop) by Corporate Music Zone', 'https://corporate-music-zone.bandcamp.com', 'corporate-music-zone.bandcamp.com'] }
-  const FILM = { 'core-zone': 'm/core-zone.mp4', 'order-dial': 'm/order-dial.mp4', 'event-countdowns': 'm/event-countdowns.mp4', 'queue-blocks': 'm/queue-blocks.mp4', 'iso-redesign': 'm/iso-features.mp4', pathways: 'm/pathways.mp4', tracker: 'm/tracker.mp4', prepio: 'm/prepio.mp4', iso: 'm/iso-v1.mp4', media: 'm/media.mp4' }
+  const MUSIC = { 'homework-helper': MOTIVATE, 'event-countdowns': MOTIVATE, 'order-dial': MOTIVATE, 'core-zone': ['Journey Ahead (Loop) by Corporate Music Zone', 'https://corporate-music-zone.bandcamp.com', 'corporate-music-zone.bandcamp.com'] }
+  const FILM = { 'homework-helper': 'm/homework-helper.mp4', 'core-zone': 'm/core-zone.mp4', 'order-dial': 'm/order-dial.mp4', 'event-countdowns': 'm/event-countdowns.mp4', 'queue-blocks': 'm/queue-blocks.mp4', 'iso-redesign': 'm/iso-features.mp4', pathways: 'm/pathways.mp4', tracker: 'm/tracker.mp4', prepio: 'm/prepio.mp4', iso: 'm/iso-v1.mp4', media: 'm/media.mp4' }
   const css = `
   #ch { position:fixed; inset:0; z-index:50; pointer-events:none; }
   #ch.on { pointer-events:auto; }
@@ -110,6 +110,106 @@
     #ch .demo { height:78vh; margin-left:-2vw; margin-right:-2vw; border-radius:22px; }
     #ch .body { padding-left:5vw; padding-right:5vw; }
   }
+  /* the case study: one template for every flagship (data in cases.js), read inside the project page */
+  #ch .cs-meta { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:3vw; margin-top:10vh; padding-top:20px; border-top:1px solid #e8e8ed; }
+  #ch .cs-meta b { display:block; font:600 12px/1 Inter, sans-serif; letter-spacing:.04em; text-transform:uppercase; color:#86868b; margin-bottom:10px; }
+  #ch .cs-meta span { font:500 16px/1.45 Inter, sans-serif; color:#1d1d1f; }
+  #ch .cs-text { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr); gap:5vw; margin-top:16vh; align-items:start; }
+  #ch .cs-text h3 { margin:0; font:600 clamp(28px, 2.6vw, 42px)/1.12 Inter, sans-serif; letter-spacing:-.03em; color:#1d1d1f; }
+  #ch .cs-text p, #ch .cs-wide p { margin:0 0 1em; font:500 clamp(17px, 1.3vw, 20px)/1.55 Inter, sans-serif; color:#424245; }
+  #ch .cs-quote { margin-top:16vh; padding:12vh 8vw; border-radius:28px; background:var(--tint); text-align:center; }
+  #ch .cs-quote p { margin:0 auto; max-width:900px; font:600 clamp(26px, 2.5vw, 40px)/1.25 Inter, sans-serif; letter-spacing:-.025em; color:#1d1d1f; }
+  #ch .cs-quote small { display:block; margin-top:4vh; font:500 15px/1.4 Inter, sans-serif; color:#86868b; }
+  #ch .cs-phone { width:min(100%, 300px); aspect-ratio:393 / 852; border-radius:46px / 46px; overflow:hidden; background:#fff; box-shadow:0 0 0 1px rgba(0,0,0,.06), 0 40px 70px -40px rgba(20,20,40,.45); }
+  #ch .cs-phone img { display:block; width:100%; height:100%; object-fit:cover; }
+  #ch .cs-pair { display:grid; grid-template-columns:1fr 1fr; gap:2vw; margin-top:16vh; }
+  #ch .cs-pair figure, #ch .cs-row figure { margin:0; }
+  #ch .cs-stage { display:grid; place-items:center; padding:8vh 3vw; border-radius:28px; background:var(--tint); }
+  #ch .cs-pair figcaption { margin-top:22px; max-width:520px; font:500 clamp(17px, 1.3vw, 20px)/1.5 Inter, sans-serif; color:#424245; }
+  #ch .cs-tabs { margin-top:16vh; }
+  #ch .cs-tabs nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:4vh; }
+  #ch .cs-tabs nav button { padding:10px 18px; border:1px solid #d2d2d7; border-radius:99px; background:#fff; font:500 15px/1 Inter, sans-serif; color:#1d1d1f; cursor:pointer; transition:background .25s, color .25s, border-color .25s; }
+  #ch .cs-tabs nav button.on { background:#1d1d1f; border-color:#1d1d1f; color:#fff; }
+  #ch .cs-tabs .pane2 { display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr); gap:5vw; align-items:center; }
+  #ch .cs-tabs .pane2 p { margin:0; font:600 clamp(24px, 2.2vw, 36px)/1.25 Inter, sans-serif; letter-spacing:-.025em; color:#1d1d1f; }
+  #ch .cs-tabs .cs-phone img { transition:opacity .3s ease; }
+  #ch .cs-rows { margin-top:16vh; display:grid; gap:12vh; }
+  #ch .cs-row { display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr); gap:5vw; align-items:center; }
+  #ch .cs-row.flip figure { order:2; }
+  #ch .cs-row p { margin:0; font:600 clamp(24px, 2.2vw, 36px)/1.25 Inter, sans-serif; letter-spacing:-.025em; color:#1d1d1f; }
+  #ch .cs-wide { margin-top:16vh; }
+  #ch .cs-wide .tx { max-width:880px; }
+  #ch .cs-wide img { display:block; width:100%; height:auto; margin-top:5vh; border-radius:20px; box-shadow:0 0 0 1px rgba(0,0,0,.05); }
+  #ch .cs-wide > div:not(.strip):not(.tx) img { width:auto; max-width:100%; max-height:120vh; margin-left:auto; margin-right:auto; }   /* a tall image stays a picture, not a wall */
+  #ch .cs-h { margin:16vh 0 0; max-width:900px; font:600 clamp(28px, 2.6vw, 42px)/1.12 Inter, sans-serif; letter-spacing:-.03em; color:#1d1d1f; }
+  #ch .cs-h + div, #ch .cs-h + .tx { margin-top:5vh; }
+  #ch .cs-h + .tx + div { margin-top:5vh; }
+  #ch .cs-b > .tx { max-width:880px; }
+  #ch .cs-b > .tx p { margin:0 0 1em; font:500 clamp(17px, 1.3vw, 20px)/1.55 Inter, sans-serif; color:#424245; }
+  #ch .cs-bare { display:grid; place-items:center; }
+  #ch .cs-bare img, #ch .cs-bare video { display:block; max-width:100%; max-height:64vh; width:auto; height:auto; }
+  #ch .cs-shot { width:100%; border-radius:14px; overflow:hidden; box-shadow:0 0 0 1px rgba(0,0,0,.06), 0 30px 60px -36px rgba(20,20,40,.4); }
+  #ch .cs-shot img, #ch .cs-shot video { display:block; width:100%; height:auto; }
+  #ch .cs-stage.k-shot { padding:4vw; }
+  #ch .cs-stage.k-clip { padding:0; overflow:hidden; }
+  #ch .cs-clip { width:100%; }
+  #ch .cs-clip video, #ch .cs-clip img { display:block; width:100%; height:auto; }
+  #ch .cs-stage.k-bare { padding:5vh 2vw; }
+  #ch .cs-phone video { display:block; width:100%; height:100%; object-fit:cover; }
+  #ch .cs-stage.two { grid-template-columns:1fr 1fr; gap:2vw; align-items:start; }
+  #ch .cs-stage.two > div { display:grid; justify-items:center; gap:14px; min-width:0; }
+  #ch .cs-stage.two span { font:500 14px/1 Inter, sans-serif; color:#6e6e73; }
+  #ch .cs-stage.two .cs-phone { width:min(100%, 240px); }
+  #ch .cs-pair.n3 { grid-template-columns:repeat(3, 1fr); }
+  #ch .cs-pair.n4 { grid-template-columns:repeat(4, 1fr); }
+  #ch .cs-pair.n3 .cs-stage, #ch .cs-pair.n4 .cs-stage { padding:5vh 1.6vw; }
+  #ch .cs-pair.n4 figcaption, #ch .cs-pair.n3 figcaption { font-size:16px; }
+  #ch .cs-row .tx h4 { margin:0 0 14px; font:600 clamp(22px, 1.9vw, 30px)/1.2 Inter, sans-serif; letter-spacing:-.025em; color:#1d1d1f; }
+  #ch .cs-row .tx p, #ch .cs-tabs .tx p { margin:0 0 .8em; font:500 clamp(17px, 1.3vw, 20px)/1.55 Inter, sans-serif; letter-spacing:0; color:#424245; }
+  #ch .cs-tabs .tx h4 { margin:0 0 14px; font:600 clamp(24px, 2.2vw, 36px)/1.25 Inter, sans-serif; letter-spacing:-.025em; color:#1d1d1f; }
+  #ch .cs-rows:has(.long) { gap:9vh; }
+  #ch .cs-tabs .pane2 > * { transition:opacity .17s ease; }
+  #ch .cs-tabs .pane2.swap > * { opacity:0; }
+  #ch .cs-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; }
+  #ch .cs-card { display:grid; align-content:start; gap:8px; padding:24px; border-radius:20px; background:#f5f5f7; }
+  #ch .cs-card .cs-stage { margin:-8px -8px 10px; padding:3vh 1vw; background:#fff; border-radius:14px; }
+  #ch .cs-cards.pics .cs-card { padding:16px 16px 24px; }
+  #ch .cs-card .cs-phone { width:min(100%, 170px); }
+  #ch .cs-card .cs-bare img { max-height:40vh; }
+  #ch .cs-card b { font:600 19px/1.3 Inter, sans-serif; letter-spacing:-.01em; color:#1d1d1f; }
+  #ch .cs-card span { font:500 16px/1.5 Inter, sans-serif; color:#6e6e73; }
+  #ch .cs-card.on { background:var(--tint); box-shadow:inset 0 0 0 2px #1d1d1f; }
+  #ch .cs-table { border-top:1px solid #d2d2d7; }
+  #ch .cs-table .tr { display:grid; grid-template-columns:1fr 1fr; gap:4vw; padding:18px 0; border-bottom:1px solid #e8e8ed; font:500 clamp(16px, 1.2vw, 18px)/1.5 Inter, sans-serif; color:#424245; }
+  #ch .cs-table .tr span:last-child { color:#1d1d1f; }
+  #ch .cs-table .th { font:600 12px/1 Inter, sans-serif; letter-spacing:.04em; text-transform:uppercase; color:#86868b; padding:14px 0; }
+  #ch .cs-table .th span:last-child { color:#86868b; }
+  #ch .cs-try { margin-top:16vh; }
+  #ch .cs-try h3 { margin:0; font:600 clamp(28px, 2.6vw, 42px)/1.12 Inter, sans-serif; letter-spacing:-.03em; color:#1d1d1f; }
+  #ch .cs-try .demo { margin-top:5vh; }
+  @media (max-width:820px) {
+    #ch .cs-meta { grid-template-columns:1fr 1fr; gap:4vh 6vw; }
+    #ch .cs-text, #ch .cs-tabs .pane2, #ch .cs-row { grid-template-columns:1fr; gap:4vh; }
+    #ch .cs-row.flip figure { order:0; }
+    #ch .cs-pair { grid-template-columns:1fr; gap:6vh; }
+    #ch .cs-phone { width:min(72vw, 300px); }
+    #ch .cs-tabs nav { flex-wrap:nowrap; overflow-x:auto; margin-right:-5vw; padding-right:5vw; }
+    #ch .cs-tabs nav button { flex:none; }
+    #ch .cs-wide .strip { overflow-x:auto; margin:0 -5vw; padding:0 5vw; }
+    #ch .cs-wide .strip img { width:auto; height:46vh; max-width:none; }
+    #ch .cs-pair.n3 { grid-template-columns:repeat(3, 1fr); gap:2vw; }
+    #ch .cs-pair.n4 { grid-template-columns:1fr 1fr; gap:4vh 3vw; }
+    #ch .cs-pair.n3 .cs-phone, #ch .cs-pair.n4 .cs-phone { width:100%; border-radius:28px; }
+    #ch .cs-stage.two .cs-phone { border-radius:26px; }
+    #ch .cs-stage.k-shot { padding:3vw; }
+    #ch .cs-cards { grid-template-columns:1fr; }
+    #ch .cs-cards.pics { grid-template-columns:1fr 1fr; gap:10px; }
+    #ch .cs-cards.pics .cs-card { padding:10px 10px 16px; }
+    #ch .cs-cards.pics .cs-card b { font-size:16px; } #ch .cs-cards.pics .cs-card span { font-size:14px; }
+    #ch .cs-table .tr { grid-template-columns:1fr; gap:6px; }
+    #ch .cs-table .th { display:none; }
+    #ch .cs-table .tr span:first-child { color:#86868b; }
+  }
   #ch .demo { position:relative; height:86vh; margin-top:10vh; border-radius:28px; overflow:hidden; background:var(--tint); box-shadow:0 30px 70px -45px rgba(0,0,0,.4); }
   #ch .demo iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
   #ch .demo iframe, #ch .full iframe { opacity:0; transition:opacity .7s ease; }
@@ -178,25 +278,59 @@
   // "The premise." in colour, then the first line of the story: Apple's two-part heading
   function twoPart(head, first) { return `<em>${esc(head.replace(/\.$/, ''))}.</em> ${esc(first)}` }
   function bodyHTML(it) {
-    const slug = CASE[it.id], c = slug && window.CS && CS.caseStudies[slug], beats = slug && CS.caseBeats[slug]
+    const tpl = !!(window.CASES && CASES[it.id])
+    const slug = tpl ? null : CASE[it.id], c = slug && window.CS && CS.caseStudies[slug], beats = slug && CS.caseBeats[slug]
     const nxt = hooks.nextItem ? hooks.nextItem() : null
     let h = `<div class="facts"><span><b>${esc(it.title)}</b></span><span>${esc(it.area)}</span><span>${esc(it.disc)}</span><span>${esc(it.year)}</span></div>
       <p class="lead"><em>${esc(it.title)}.</em> ${esc(it.head)}</p>`
     h += `<div class="brief">${(it.brief || [it.body]).map(t => `<p>${esc(t)}</p>`).join('')}</div>`
     if (hooks.heroArt && FILM[it.id]) h += `<div class="filmp"><video class="film2" src="${FILM[it.id]}" playsinline controls preload="metadata"></video></div>`
+    // the case study, in the same template for every flagship (cases.js); it takes the place of the separate full case study
+    const cs = window.CASES && CASES[it.id]
+    if (cs) {
+      // one picture of the product: a screen in a phone frame (default), a picture that already has its device (bare),
+      // or a desktop screenshot (shot); an .mp4 plays as a silent loop
+      const media = (x, k = x.kind || cs.frame || 'phone') => {
+        const el = /\.mp4$/.test(x.src) ? `<video src="${x.src}"${x.poster ? ` poster="${x.poster}"` : ''} muted loop autoplay playsinline preload="metadata"></video>` : `<img src="${x.src}" alt="${esc(x.alt || '')}" loading="lazy">`
+        return `<div class="cs-${k}">${el}</div>`
+      }
+      const kindOf = x => x.kind || cs.frame || 'phone'
+      const stage = (x, extra = '') => x.src2
+        ? `<div class="cs-stage two k-${kindOf(x)}"><div>${media(x)}${x.l1 ? `<span>${esc(x.l1)}</span>` : ''}</div><div>${media({ ...x, src: x.src2 })}${x.l2 ? `<span>${esc(x.l2)}</span>` : ''}</div></div>`
+        : `<div class="cs-stage k-${kindOf(x)}${extra}">${media(x)}</div>`
+      const say = x => x.h ? `<div class="tx"><h4>${esc(x.h)}</h4>${[].concat(x.p).map(t => `<p>${esc(t)}</p>`).join('')}</div>` : `<p>${esc(x.p)}</p>`
+      const head = b => b.h && b.type !== 'text' ? `<h3 class="cs-h">${esc(b.h)}</h3>` : ''
+      if (cs.facts) h += `<div class="cs-meta">${cs.facts.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>`
+      cs.blocks.forEach(b => {
+        h += `<section class="cs-b b-${b.type}">` + head(b)
+        if (b.type === 'text') h += `<div class="cs-text"><h3>${esc(b.h)}</h3><div>${b.p.map(t => `<p>${esc(t)}</p>`).join('')}</div></div>`
+        if (b.type === 'quote') h += `<div class="cs-quote"><p>${esc(b.q)}</p>${b.by ? `<small>${esc(b.by)}</small>` : ''}</div>`
+        if (b.type === 'pair') h += `<div class="cs-pair n${b.items.length}">${b.items.map(x => `<figure>${stage(x)}${x.cap ? `<figcaption>${esc(x.cap)}</figcaption>` : ''}</figure>`).join('')}</div>`
+        if (b.type === 'tabs') h += `<div class="cs-tabs"><nav>${b.items.map((x, i) => `<button data-i="${i}" class="${i ? '' : 'on'}">${esc(x.tab)}</button>`).join('')}</nav>`
+          + `<div class="pane2">${stage(b.items[0])}${say(b.items[0])}</div>`
+          + `<script type="application/json">${JSON.stringify(b.items.map(x => [stage(x), say(x)])).replace(/</g, '\\u003c')}</script></div>`
+        if (b.type === 'rows') h += `<div class="cs-rows">${b.items.map((x, i) => `<div class="cs-row${i % 2 ? ' flip' : ''}${x.h ? ' long' : ''}"><figure>${stage(x)}</figure>${say(x)}</div>`).join('')}</div>`
+        if (b.type === 'cards') h += `${b.p ? `<div class="tx">${b.p.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}<div class="cs-cards${b.items.some(x => x.src) ? ' pics' : ''}">${b.items.map(x => `<div class="cs-card${x.on ? ' on' : ''}">${x.src ? stage(x) : ''}<b>${esc(x.t)}</b>${x.d ? `<span>${esc(x.d)}</span>` : ''}</div>`).join('')}</div>`
+        if (b.type === 'table') h += `<div class="cs-table"><div class="tr th">${b.cols.map(c => `<span>${esc(c)}</span>`).join('')}</div>${b.rows.map(r => `<div class="tr">${r.map(c => `<span>${esc(c)}</span>`).join('')}</div>`).join('')}</div>`
+        if (b.type === 'wide') h += `<div class="cs-wide">${b.p ? `<div class="tx">${b.p.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}${b.imgs.map(x => `<div class="${x.strip ? 'strip' : ''}"><img src="${x.src}" alt="${esc(x.alt || '')}" loading="lazy"></div>`).join('')}</div>`
+        h += `</section>`
+      })
+      if (it.live) h += `<div class="cs-try"><h3>Try it</h3><div class="demo"><iframe title="${esc(it.title)} prototype" data-src="${it.live}" allow="autoplay; clipboard-write"></iframe></div></div>`
+      if (cs.credit) h += `<p class="credit">${cs.credit}</p>`
+    }
     // the working prototype, already loaded, before the long read (Queue Blocks and the ISO redesign carry theirs inside the case study)
     // moments: one phone per moment of the product, each a short loop of the real prototype, in place of the embedded prototype
     const beat = b => `<div class="st-beat">${b.say.map(t => `<p>${esc(t)}</p>`).join('')}</div>` +
       (b.shots && b.shots.length ? `<div class="st-shots">${b.shots.map(s => `<img src="${s}" alt="" >`).join('')}</div>` : '') +
       (b.wide ? `<div class="st-wide">${b.wide.map(s => `<img src="${s}" alt="" >`).join('')}</div>` : '')
-    const st = it.story
+    const st = tpl ? null : it.story
     if (st) h += `<div class="st-logo"><img src="${st.logo}" alt="${esc(it.title)} app icon"><b>${esc(it.title)}</b></div>` + st.before.map(beat).join('') + (st.moments && it.moments ? `<p class="st-cap">${esc(st.moments)}</p>` : '')
-    if (it.moments) h += `<div class="moments">${it.moments.map(([label, src]) => `<figure><div class="mph"><div class="scr"><video src="${src}.mp4" poster="${src}.webp" muted loop autoplay playsinline preload="metadata"></video><i class="isl"></i></div></div><figcaption>${esc(label)}</figcaption></figure>`).join('')}</div>`
+    if (it.moments && !tpl) h += `<div class="moments">${it.moments.map(([label, src]) => `<figure><div class="mph"><div class="scr"><video src="${src}.mp4" poster="${src}.webp" muted loop autoplay playsinline preload="metadata"></video><i class="isl"></i></div></div><figcaption>${esc(label)}</figcaption></figure>`).join('')}</div>`
     if (st && st.after) h += st.after.map(beat).join('')
-    const demo = it.live && !it.moments && !['queue-blocks', 'iso-redesign'].includes(it.id) ? it.live : null
+    const demo = !tpl && it.live && !it.moments && !['queue-blocks', 'iso-redesign'].includes(it.id) ? it.live : null
     if (demo) h += `<div class="demo"><iframe title="${esc(it.title)} prototype" data-src="${demo}" allow="autoplay; clipboard-write"></iframe></div>`
     if (c && c.stats.length) h += `<div class="stats">${c.stats.map((s, i) => `<div><b>${esc(s.value)}</b>${esc(beats && beats.stats && beats.stats[i] || s.label)}</div>`).join('')}</div>`
-    if (!slug) h += `<div class="media"></div>`
+    if (!slug && !tpl) h += `<div class="media"></div>`
     // after a minute: move on to the next card, or keep going into the whole story
     const opts = (nxt ? `<div class="go" data-act="next"><h3><em>Next</em>${esc(nxt.title)} →</h3></div>` : '') + (slug ? `<div class="go" data-act="deep"><h3><em>Keep scrolling</em>The full case study ↓</h3></div>` : '')
     if (opts) h += `<div class="fork">${opts}</div>`
@@ -383,8 +517,16 @@
     const demoF = scroller.querySelector('.demo iframe'); if (demoF) wireDemo(demoF)
     scroller.querySelectorAll('iframe').forEach(f => f.addEventListener('load', () => f.classList.add('ready')))
     // story images arrive after the page is measured; re-measure as each one lands so the page can scroll to its end
-    scroller.querySelectorAll('.st-logo img, .st-shots img, .st-wide img').forEach(i => { if (!i.complete) i.addEventListener('load', measure) })
-    local.innerHTML = `<b>${esc(it.title)}</b><nav><span data-go="0">Overview</span>${CASE[it.id] ? '<span data-go="1">Full case study</span>' : ''}${it.live ? `<a href="${it.live}" target="_blank">Try it</a>` : ''}</nav>`
+    scroller.querySelectorAll('.body img').forEach(i => { if (!i.complete) i.addEventListener('load', measure) })
+    scroller.querySelectorAll('.body video').forEach(v => v.addEventListener('loadedmetadata', measure))
+    scroller.querySelectorAll('.cs-tabs').forEach(t => { const items = JSON.parse(t.querySelector('script').textContent), pane = t.querySelector('.pane2')
+      t.querySelectorAll('nav button').forEach(btn => btn.onclick = () => {
+        if (btn.classList.contains('on')) return
+        t.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === btn))
+        const [st, tx] = items[+btn.dataset.i]; pane.classList.add('swap')
+        setTimeout(() => { pane.innerHTML = st + tx; requestAnimationFrame(() => pane.classList.remove('swap')); measure() }, 170)
+      }) })
+    local.innerHTML = `<b>${esc(it.title)}</b><nav><span data-go="0">Overview</span>${CASE[it.id] && !(window.CASES && CASES[it.id]) ? '<span data-go="1">Full case study</span>' : ''}${it.live ? `<a href="${it.live}" target="_blank">Try it</a>` : ''}</nav>`
     local.querySelectorAll('[data-go]').forEach(n => n.onclick = () => { ty = n.dataset.go === '0' ? 0 : maxY })
     fillMedia(it)
     const F = full(), ov = hero.querySelector('.over')

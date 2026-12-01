@@ -6,6 +6,10 @@ window.ME = {
   portrait: 'm/portrait-front.webp',
 }
 window.WORK_ALL = [
+  { id: 'homework-helper', title: 'Robo', area: 'Product design', disc: 'CS79 at Harvard', year: '2026', cover: 'm/homework-helper-thumb.webp', loop: 'm/homework-helper-loop.mp4',
+    head: 'A homework helper that makes kids try before the AI helps.',
+    body: 'Build the question from blocks, show one thing you tried, pick a hint over the answer, and catch Robo’s mistakes. Designed in Figma, built as a coded prototype, and tested with kids twice.',
+    m: [] },
   { id: 'core-zone', title: 'Core Zone', area: 'Game', disc: 'Browser game · three.js', year: '2026', cover: 'm/core-zone-thumb.webp', loop: 'm/core-zone-loop.mp4',
     head: 'A flying game where you build a core layer by layer while the sky tries to break it.',
     body: 'Fly round a floating core and shoot blocks onto it until every face is covered and the layer seals. Meteors and enemy planes crack it, so you shoot them down or build faster. Solo levels, a daily run, and online matches with friends.',

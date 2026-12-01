@@ -90,11 +90,12 @@
   .grid .card { margin:0; }
   /* Me: a second page that swipes in from the right while the work slides away left */
   #track, #gl { transition:transform .62s cubic-bezier(.65,0,.35,1); }
-  html.me #track, html.me #gl { transform:translateX(-100vw) !important; }
-  html.me, html.me body { overflow:hidden; }
-  #me { position:fixed; inset:0; z-index:40; background:#fff; overflow-y:auto; transform:translateX(100vw); transition:transform .62s cubic-bezier(.65,0,.35,1); visibility:hidden; }
-  html.me #me { transform:none; visibility:visible; }
-  #me.closing { visibility:visible; }
+  /* Me, Gallery and Résumé are panels that slide in over the work */
+  html.panel #track, html.panel #gl { transform:translateX(-100vw) !important; }
+  html.panel, html.panel body { overflow:hidden; }
+  .pane { position:fixed; inset:0; z-index:40; background:#fff; overflow-y:auto; transform:translateX(100vw); transition:transform .62s cubic-bezier(.65,0,.35,1); visibility:hidden; }
+  .pane.open { transform:none; visibility:visible; }
+  .pane.closing { visibility:visible; }
   #me .in { display:grid; grid-template-columns:minmax(0, 340px) minmax(0, 720px); justify-content:center; gap:7vw; align-items:center; padding:16vh 3vw 12vh; min-height:100vh; box-sizing:border-box; }
   #me .pic { position:relative; aspect-ratio:3 / 4; border-radius:0; overflow:hidden; background:#eee; cursor:pointer; }
   #me .pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity .6s ease; }
@@ -106,11 +107,40 @@
   #me .facts { margin-top:6vh; display:grid; grid-template-columns:max-content max-content; column-gap:40px; row-gap:6px; font:500 var(--S)/1.35 Inter; letter-spacing:.07em; text-transform:uppercase; }
   #me .facts .k { color:var(--mute); } #me .facts a { color:var(--ink); text-decoration:none; }
   #me .facts a:hover { text-decoration:underline; text-underline-offset:3px; }
-  #me::before { content:''; position:fixed; left:0; right:0; top:0; height:64px; z-index:1; background:linear-gradient(#fff 55%, rgba(255,255,255,0)); pointer-events:none; }   /* the back link never sits on text */
-  #me .back { position:fixed; left:3vw; top:22px; z-index:2; font:500 var(--S)/1 Inter; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; color:var(--ink); }
+  .pane::before { content:''; position:fixed; left:0; right:0; top:0; height:64px; z-index:1; background:linear-gradient(#fff 55%, rgba(255,255,255,0)); pointer-events:none; }   /* the back link never sits on text */
+  .pane .back { position:fixed; left:3vw; top:22px; z-index:2; font:500 var(--S)/1 Inter; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; color:var(--ink); }
   #me .in > * { opacity:0; transform:translateX(40px); transition:opacity .55s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
-  html.me #me .in > * { opacity:1; transform:none; transition-delay:.3s; }
-  html.me #me .in > *:nth-child(2) { transition-delay:.38s; }
+  #me.open .in > * { opacity:1; transform:none; transition-delay:.3s; }
+  #me.open .in > *:nth-child(2) { transition-delay:.38s; }
+  /* Gallery: an even grid, each piece shown whole on a mat with plenty of room around it */
+  #gallery .in, #resume .in { padding:16vh 3vw 14vh; max-width:1500px; margin:0 auto; box-sizing:border-box; }
+  #gallery h1, #resume h1 { margin:0 0 7vh; font:var(--dw) min(9vh, 6.2vw)/.98 var(--disp); letter-spacing:var(--dls); }
+  #gallery .wall { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6vh 3vw; }
+  #gallery figure { margin:0; cursor:pointer; }
+  #gallery .mat { aspect-ratio:1 / 1; background:#f4f4f2; display:grid; place-items:center; padding:13%; box-sizing:border-box; transition:background .4s ease; }
+  #gallery figure:hover .mat { background:#eeeeeb; }
+  #gallery .mat img { max-width:100%; max-height:100%; object-fit:contain; display:block; box-shadow:0 1px 2px rgba(20,16,10,.08), 0 12px 28px -14px rgba(20,16,10,.28); }
+  #gallery figcaption { margin-top:14px; font:500 14px/1.35 Inter; color:var(--ink); }
+  #gallery figcaption span { display:block; font-weight:400; color:var(--mute); }
+  #gallery .empty { font:400 17px/1.6 Inter; color:var(--mute); }
+  #gallery .wall, #resume .cols { opacity:0; transform:translateX(40px); transition:opacity .55s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  #gallery.open .wall, #resume.open .cols { opacity:1; transform:none; transition-delay:.3s; }
+  @media (max-width:1000px) { #gallery .wall { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:600px) { #gallery .wall { grid-template-columns:1fr; gap:6vh; } #gallery h1, #resume h1 { font-size:40px; } }
+  /* a piece opened large */
+  #view { position:fixed; inset:0; z-index:60; background:rgba(255,255,255,.97); display:grid; grid-template-rows:1fr auto; place-items:center; padding:7vh 6vw 5vh; box-sizing:border-box; opacity:0; visibility:hidden; transition:opacity .35s ease, visibility 0s .35s; }
+  #view.on { opacity:1; visibility:visible; transition:opacity .35s ease; }
+  #view img { max-width:100%; max-height:76vh; object-fit:contain; box-shadow:0 2px 4px rgba(20,16,10,.08), 0 30px 60px -30px rgba(20,16,10,.35); }
+  #view p { margin:3vh 0 0; font:500 14px/1.35 Inter; text-align:center; } #view p span { display:block; font-weight:400; color:var(--mute); }
+  #view .x { position:fixed; right:3vw; top:22px; font:500 var(--S)/1 Inter; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; }
+  /* Résumé: the facts already on the site, laid out like a page; Paul's PDF comes later */
+  #resume .cols { display:grid; grid-template-columns:minmax(0, 1.6fr) minmax(0, 1fr); gap:6vw; }
+  #resume h2 { margin:0 0 3vh; font:var(--dw) 32px/1 var(--disp); letter-spacing:var(--dls); }
+  #resume .row { display:grid; grid-template-columns:1fr auto; gap:4px 24px; padding:18px 0; border-top:1px solid rgba(20,20,20,.1); font:400 16px/1.4 Inter; }
+  #resume .row b { font-weight:600; } #resume .row span { color:var(--mute); } #resume .row i { font-style:normal; color:var(--mute); font-size:14px; }
+  #resume .side + .side { margin-top:6vh; }
+  #resume .side a { display:block; padding:6px 0; font:500 var(--S)/1.6 Inter; letter-spacing:.07em; text-transform:uppercase; color:var(--ink); text-decoration:none; }
+  @media (max-width:820px) { #resume .cols { grid-template-columns:1fr; gap:7vh; } }
   @media (max-width:820px) { #me .in { grid-template-columns:1fr; align-items:start; padding-top:12vh; gap:6vh; } #me .pic { width:min(56vw, 260px); } #me h1 { font-size:40px; } }
   /* 3 · editorial: rows alternate wide and narrow on a 12-column grid, one height per row */
   html.l-editorial .grid { grid-template-columns:repeat(12, minmax(0, 1fr)); }
@@ -136,7 +166,6 @@
   .end { position:relative; margin:22vh -3vw 0; padding:0 3vw 28px; background:linear-gradient(#fff 30%, #eef0f3); }
   .end .top { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; }
   .end .invite { margin:0; max-width:17em; font:var(--dw) clamp(30px, 3.4vw, 52px)/1.08 var(--disp); letter-spacing:var(--dls); color:var(--ink); }
-  .end .clock { flex:none; padding:7px 14px; border:1px solid rgba(20,20,20,.18); border-radius:99px; font:500 var(--S)/1 Inter; letter-spacing:.07em; text-transform:uppercase; white-space:pre; color:var(--ink); }
   @media (max-width:820px) { .end .top { flex-direction:column; gap:18px; } }
   .end .links { display:flex; flex-wrap:wrap; gap:14px 34px; margin-top:5vh; }
   .end .links a { position:relative; font:500 var(--S)/1 Inter; letter-spacing:.07em; text-transform:uppercase; color:var(--ink); text-decoration:none; }
@@ -154,8 +183,8 @@
 </head>
 <body>
   <canvas id="gl"></canvas>
-  <div class="nav"><span class="who" id="who">Paul Jeon</span><span class="r"><a id="navMe" href="#me">Me</a></span></div>
-  <section id="me" aria-label="About Paul">
+  <div class="nav"><span class="who" id="who">Paul Jeon</span><span class="r"><a id="navMe" href="#me">Me</a><a id="navGallery" href="#gallery">Gallery</a><a id="navResume" href="#resume">Résumé</a></span></div>
+  <section class="pane" id="me" aria-label="About Paul">
     <span class="back" id="meBack">← Work</span>
     <div class="in">
       <div><div class="pic" id="mePic"><img src="m/portrait-front.webp" alt="Paul Jeon"><img class="b" src="m/portrait-back.webp" alt=""></div><div class="cap">Usually designing, sometimes snacking.</div></div>
@@ -174,15 +203,26 @@
       </div>
     </div>
   </section>
+  <section class="pane" id="gallery" aria-label="Gallery">
+    <span class="back">← Work</span>
+    <div class="in"><h1>Gallery</h1><div class="wall" id="wall"></div></div>
+  </section>
+  <section class="pane" id="resume" aria-label="Résumé">
+    <span class="back">← Work</span>
+    <div class="in"><h1>Résumé</h1><div class="cols"><div><h2>Experience</h2><div id="resRoles"></div></div><div><div class="side"><h2>Education</h2><div class="row"><b>Harvard College</b><i>2027</i><span>Computer Science, secondary in Visual Studies</span></div></div><div class="side"><h2>Links</h2><a href="mailto:pauljeon@college.harvard.edu">Email ↗</a><a href="https://www.linkedin.com/in/paul-j-jeon/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/pjeon18" target="_blank" rel="noopener">GitHub ↗</a></div></div></div></div>
+  </section>
+  <div id="view" aria-hidden="true"><img alt=""><p></p><span class="x">Close</span></div>
   <div id="track">
     <section class="intro"><div class="stack"><div class="big" id="name"><span class="row">Paul</span><span class="row">Jeon</span></div></div></section>
   </div>
   <div class="now out" id="now"><span class="row"><span class="t" id="nowT"></span></span><span class="row"><span class="m" id="nowM"></span></span></div>
 <script src="data.js"></script>
 <script src="cs.js"></script>
-<script src="detail2.js?v=17"></script>
+<script src="cases.js?v=4"></script>
+<script src="detail2.js?v=23"></script>
 <script>
 const LOOK = {   // the site's card thumbnail, the loop that plays on hover, the colour, the kind of work
+  'homework-helper': ['m/homework-helper-thumb.webp', 'm/homework-helper-loop.mp4', '#FF7A1A', 'Product design'],
   'core-zone': ['m/core-zone-thumb.webp', 'm/core-zone-loop.mp4', '#E8202F', 'Game'],
   'event-countdowns': ['m/event-countdowns-thumb.webp', 'm/event-countdowns-loop.mp4', '#D6005F', 'Product design'],
   pickup: ['m/pickup-thumb.webp', 'm/pickup-loop.mp4', '#2B4BFF', 'Product'],
@@ -194,11 +234,12 @@ const LOOK = {   // the site's card thumbnail, the loop that plays on hover, the
   prepio: ['m/faces/prepio.webp', 'm/prepio-loop.mp4', '#1F6B47', 'Product'], iso: ['m/faces/iso.webp', 'm/iso-v1-loop.mp4', '#F07800', 'Product'],
   pokemaps: ['m/faces/pokemaps.webp', null, '#B88A00', 'Game'], pokefinder: ['m/dev/pokefinder.webp', null, '#E3350D', 'Game'], island: ['m/dev/island.webp', null, '#1D4A7C', 'Game'], onapsis: ['m/onapsis.webp', null, '#0E6A6A', 'GTM engineering'],
 }
-const SHORT = { 'core-zone': 'A 3D flying and building game for the browser.', 'order-dial': 'A McDonald’s ordering concept built around a dial.', pickup: 'A ride-sharing app for a group of friends.', 'event-countdowns': 'An Instagram concept for posts with an end date.', 'queue-blocks': 'A redesign of the Spotify queue.', 'iso-redesign': 'The second version of ISO, redesigned end to end.', pathways: 'A campus-visit app for families, built in CS79.', tracker: 'A redesign of the Mac sound menu.', lila: 'Account intelligence for enterprise sales.', 'the-dot': 'An onboarding flow navigated by a single dot.', studdy: 'A live multiplayer study app.', prepio: 'Live career office hours.', iso: 'A real-time dating app, from PRD to prototype.', pokemaps: 'A daily location-guessing puzzle.', pokefinder: 'A Pokémon guessing game against the clock.', island: 'A Pokémon island that grows while you study.', onapsis: 'A scored lead pipeline for a BDR team.' }
-const LIVE = { 'core-zone': 'https://pauljeon.org/strata/', 'order-dial': 'order-dial/', pickup: 'pickup/', 'event-countdowns': 'event-countdowns/', 'queue-blocks': 'queue-blocks/', 'iso-redesign': 'https://pauljeon.org/classic/iso-chromatic/', tracker: 'https://pauljeon.org/tracker/', 'the-dot': 'https://pauljeon.org/dot-onboarding/', studdy: 'https://pauljeon.org/studdy/', prepio: 'https://pauljeon.org/prep-io/', iso: 'https://pauljeon.org/iso-prototype/', pokemaps: 'https://pauljeon.org/pokemaps/', pokefinder: 'https://pauljeon.org/pokefinder/', island: 'https://pauljeon.org/island/' }
+const SHORT = { 'homework-helper': 'A homework helper that makes kids think before the AI answers.', 'core-zone': 'A 3D flying and building game for the browser.', 'order-dial': 'A McDonald’s ordering concept built around a dial.', pickup: 'A ride-sharing app for a group of friends.', 'event-countdowns': 'An Instagram concept for posts with an end date.', 'queue-blocks': 'A redesign of the Spotify queue.', 'iso-redesign': 'The second version of ISO, redesigned end to end.', pathways: 'A campus-visit app for families, built in CS79.', tracker: 'A redesign of the Mac sound menu.', lila: 'Account intelligence for enterprise sales.', 'the-dot': 'An onboarding flow navigated by a single dot.', studdy: 'A live multiplayer study app.', prepio: 'Live career office hours.', iso: 'A real-time dating app, from PRD to prototype.', pokemaps: 'A daily location-guessing puzzle.', pokefinder: 'A Pokémon guessing game against the clock.', island: 'A Pokémon island that grows while you study.', onapsis: 'A scored lead pipeline for a BDR team.' }
+const LIVE = { 'homework-helper': 'homework-helper/', 'core-zone': 'https://pauljeon.org/strata/', 'order-dial': 'order-dial/', pickup: 'pickup/', 'event-countdowns': 'event-countdowns/', 'queue-blocks': 'queue-blocks/', 'iso-redesign': 'https://pauljeon.org/classic/iso-chromatic/', tracker: 'https://pauljeon.org/tracker/', 'the-dot': 'https://pauljeon.org/dot-onboarding/', studdy: 'https://pauljeon.org/studdy/', prepio: 'https://pauljeon.org/prep-io/', iso: 'https://pauljeon.org/iso-prototype/', pokemaps: 'https://pauljeon.org/pokemaps/', pokefinder: 'https://pauljeon.org/pokefinder/', island: 'https://pauljeon.org/island/' }
 // the brief: about a minute of context before the full case study (all of it from the site's own copy)
 const BRIEF = {
   'core-zone': ['Core Zone is a 3D flying game. A small core floats over an island sea, and you fly round it shooting blocks onto its faces.', 'Cover every open face and the layer seals, cements and scores, and each new layer is bigger than the last. Meteors and enemy planes try to crack it, so you shoot them down or build a protective layer first.', 'Four loadouts, a swoop that carries you to the next face, and a shockwave that clears the sky. Solo levels with stars, a daily run, Containment against bots, and online Versus with friends, on keyboard or touch.', 'Design and engineering, solo, in three.js. The film is rendered from the real game with scripted cameras.'],
+  'homework-helper': ['Students already use AI for homework. The trouble is that the answer arrives before the thinking does.', 'Robo is a homework helper for fourth to sixth graders that makes you try first. You guess, you build your question from blocks with a rule in it, and the hint shows the work one line at a time and stops before the answer. Hints are free and the answer costs coins, so every shortcut is allowed and every shortcut is counted.', 'Built in CS79 at Harvard with a team of three. I designed the four concept flows in Figma, built the coded prototype, and ran two rounds of testing with kids, which changed the copy, the contrast, the rewards and the way Robo moves.'],
   'order-dial': ['Ordering online today is a form. A Big Mac alone is a list of checkboxes, one row per ingredient.', 'Order Dial is designed so a kid can order. The burger sits in the middle and every choice is a ring of pictures around it: what’s inside, then the side, then the drink. Turn a ring to choose, tap minus or plus for how much, and the burger drawing updates as you go.', 'The whole order fits on one screen and reads back as one sentence, the way you’d say it at the counter. Every ring is also an accessible slider, so arrow keys turn it and a screen reader announces each choice.', 'Designed and built solo as a coded prototype, with a self-playing tour and a demo film. An unaffiliated concept.'],
   pickup: ['Pick Up is a ride-sharing app for a group of friends. Anyone can say they’re driving, and anyone can ask the group for a ride.', 'The driver gets a plan with a time for each pickup. Riders watch the car on a live map with a time to be outside, and each stop posts to the group chat with how long the driver waited.', 'Up to two cars can be out at once, and an open drive lets friends ask for a seat.', 'Product management, design and engineering, solo: 39 product decisions logged with their trade-offs, a design system in Figma, and a working prototype of both the driver’s and the rider’s side, running on a simulated city.'],
   'event-countdowns': ['Instagram can remind you when something starts. A post about a pop-up, a sale or a sign-up has no end date, so you find out it ended after it did.', 'This concept gives event posts one. A countdown sticker sits on the photo, Interested sends one reminder the night before, friends can see who is going, and the Map keeps the pin until it ends.', 'Built as a working prototype on the real Instagram app, from my own screen recordings, with fictional accounts and stock photos, a self-playing tour and a demo film. An unaffiliated concept.'],
@@ -223,7 +264,7 @@ const pad = n => String(n).padStart(2, '0')
 const JOBS = ['lila', 'onapsis']
 // the order on this page, mixed so phones never run back to back; the chapter's "Next" follows it too
 // the flagships lead (Core Zone second), then the rest; Prep.io, The Dot and Order Dial are no longer on the home page (their data stays)
-const ORDER = ['iso-redesign', 'core-zone', 'event-countdowns', 'pickup', 'queue-blocks', 'pathways', 'studdy', 'tracker', 'iso', 'pokemaps', 'pokefinder', 'island', 'lila', 'onapsis']
+const ORDER = ['homework-helper', 'iso-redesign', 'core-zone', 'event-countdowns', 'pickup', 'queue-blocks', 'pathways', 'studdy', 'tracker', 'iso', 'pokemaps', 'pokefinder', 'island', 'lila', 'onapsis']
 WORK.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id))
 const PROJ = WORK.filter(w => !JOBS.includes(w.id) && ORDER.includes(w.id))
 // an equal grid, two to a row; the three Pokémon games close it as one row of three small tiles
@@ -269,12 +310,13 @@ ROLES.forEach(([id, role, org, yr]) => jobs.insertAdjacentHTML('beforeend', `<sp
 jobs.querySelectorAll('.v[data-id]').forEach(v => v.onclick = () => { if (Chapter.isOpen()) return; const it = WORK.find(w => w.id === v.dataset.id); Chapter.open(it, v, { targetRect: () => v.getBoundingClientRect(), nextItem: () => null, next: nxt => { const j = PROJ.indexOf(nxt); if (j >= 0) { tx = clamp(centreOf(j)); setTimeout(() => openCard(j), 750) } } }) })
 // each project's light: three colours, soft blobs, a little grain (drawn small, shown large, so it stays soft)
 const GLOW = {
+  'homework-helper': ['#fde9d6', '#ffb070', '#ffd9a8'],
   'event-countdowns': ['#fde4dc', '#ff8fb1', '#ffc285'], pickup: ['#dfe4fa', '#8a9cff', '#c9d6f4'], 'order-dial': ['#fdf0d2', '#ffc94d', '#f6a493'],
   'queue-blocks': ['#cfe6dc', '#78cfa0', '#a9c9e6'], 'iso-redesign': ['#e3dcf7', '#f4c3ab', '#b6d0f6'], pathways: ['#f4d3d6', '#e7808f', '#f3bfa6'],
   tracker: ['#d9e3f7', '#9fbdf2', '#efc4a6'], iso: ['#fde3c4', '#ff9f45', '#ffc58c'], studdy: ['#d6e8f6', '#efb6cb', '#a9d3ef'],
   prepio: ['#d3e5da', '#6fae88', '#c3d8cb'], 'the-dot': ['#efe3e1', '#e79f94', '#a8d8bb'], pokemaps: ['#e2edd6', '#9fcf7f', '#efc98b'], pokefinder: ['#dcecd4', '#86c46f', '#f2c4b6'], island: ['#d8e5f3', '#7ea8d8', '#cfe7d6'],
 }
-const DEV = { 'core-zone': 'full', 'order-dial': 'phonev', pickup: 'icon', 'event-countdowns': 'full', 'queue-blocks': 'phone', 'iso-redesign': 'phone', pathways: 'winv', iso: 'full', tracker: 'panel', studdy: 'logo', prepio: 'win', 'the-dot': 'winv', pokemaps: 'pic', pokefinder: 'pic', island: 'pic' }
+const DEV = { 'homework-helper': 'phonev', 'core-zone': 'full', 'order-dial': 'phonev', pickup: 'icon', 'event-countdowns': 'full', 'queue-blocks': 'phone', 'iso-redesign': 'phone', pathways: 'winv', iso: 'full', tracker: 'panel', studdy: 'logo', prepio: 'win', 'the-dot': 'winv', pokemaps: 'pic', pokefinder: 'pic', island: 'pic' }
 const MEDIA = { 'core-zone': 'm/dev/core-zone.mp4', pickup: 'm/dev/pickup-icon.svg', 'event-countdowns': 'm/dev/event-countdowns-sticker.mp4', pathways: 'm/dev/pathways-stamp.mp4', iso: 'm/dev/iso-logo.mp4', 'the-dot': 'm/dev/the-dot.mp4', studdy: 'm/dev/studdy-logo.webp' }
 // a touch deeper and richer than the listed colours, so the palest tiles still read against the white page
 function deepen(hex, dl = 0.045, ks = 1.18) {
@@ -322,13 +364,11 @@ const cards = PROJ.map((it, i) => {
   grid.querySelectorAll('video').forEach(v => vio.observe(v)) }
 const end = document.createElement('section'); end.className = 'end'
 // the invite is Paul's own line (30 Nov 2026)
-end.innerHTML = `<div class="top"><p class="invite">Thanks for making it all the way down here, hope it was worth the trek (:</p><span class="clock" id="clock">Cambridge, MA</span></div>`
+end.innerHTML = `<div class="top"><p class="invite">Thanks for making it all the way down here, hope it was worth the trek (:</p></div>`
   + `<nav class="links">${[['Email', 'mailto:pauljeon@college.harvard.edu'], ['LinkedIn', ME.links.find(l => l[0] === 'LinkedIn')[1]], ['GitHub', 'https://github.com/pjeon18']].map(([t, h]) => `<a href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${t}<i>↗</i></a>`).join('')}</nav>`
   + `<div class="foot"><span>© ${new Date().getFullYear()} Paul Jeon</span><a href="#" id="toTop">Back to top ↑</a></div>`
 track.appendChild(end)
-{ const clock = document.getElementById('clock'), f = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' })
-  const tickClock = () => { clock.textContent = `Cambridge, MA  ${f.format(new Date())}` }; tickClock(); setInterval(tickClock, 20000)
-  document.getElementById('toTop').onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }) } }
+{ document.getElementById('toTop').onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }) } }
 meta.querySelectorAll('.v[data-i]').forEach(v => v.onclick = () => goTo(+v.dataset.i))
 
 // ---- scroll
@@ -337,24 +377,41 @@ let x = 0, tx = 0, maxX = 0, vel = 0
 const measure = () => { maxX = 0 }
 const clamp = v => Math.max(0, Math.min(maxX, v))
 const centreOf = i => { const r = cards[i].el.getBoundingClientRect(); return x + r.left + r.width / 2 - innerWidth / 2 }
-// Me swipes in over the work; the address becomes #me, so Back and shared links both work
-const meEl = document.getElementById('me')
-function showMe(on, push = true) {
-  if (on === document.documentElement.classList.contains('me') || Chapter.isOpen()) return
-  if (!on) { meEl.classList.add('closing'); setTimeout(() => meEl.classList.remove('closing'), 700) }
-  else meEl.scrollTop = 0
-  document.documentElement.classList.toggle('me', on)
-  if (on) flapAll(450)
-  if (push) history[on ? 'pushState' : 'replaceState'](null, '', on ? '#me' : location.pathname + location.search)
+// Me, Gallery and Résumé swipe in over the work; each has its own address (#me, #gallery, #resume), so Back and shared links work
+const PANES = ['me', 'gallery', 'resume'], root = document.documentElement
+const openPane = () => PANES.find(n => document.getElementById(n).classList.contains('open')) || null
+function showPane(name, push = true) {
+  const cur = openPane(); if (name === cur || Chapter.isOpen()) return
+  if (cur) { const el = document.getElementById(cur); el.classList.remove('open'); el.classList.add('closing'); setTimeout(() => el.classList.remove('closing'), 700) }
+  if (name) { const el = document.getElementById(name); el.scrollTop = 0; el.classList.add('open'); if (name === 'me') flapAll(450) }
+  root.classList.toggle('panel', !!name); root.classList.toggle('me', name === 'me')
+  if (push) history[name ? (cur ? 'replaceState' : 'pushState') : 'replaceState'](null, '', name ? '#' + name : location.pathname + location.search)
 }
-document.getElementById('navMe').onclick = e => { e.preventDefault(); showMe(true) }
-document.getElementById('meBack').onclick = () => { if (location.hash === '#me') history.back(); else showMe(false) }
-addEventListener('popstate', () => showMe(location.hash === '#me', false))
-addEventListener('keydown', e => { if (e.key === 'Escape' && document.documentElement.classList.contains('me')) document.getElementById('meBack').click() })
-if (location.hash === '#me') { document.documentElement.style.setProperty('--x', 0); meEl.style.transition = 'none'; document.documentElement.classList.add('me'); requestAnimationFrame(() => requestAnimationFrame(() => meEl.style.transition = '')) }
+const showMe = (on, push) => showPane(on ? 'me' : null, push)
+PANES.forEach(n => {
+  document.getElementById('nav' + n[0].toUpperCase() + n.slice(1)).onclick = e => { e.preventDefault(); showPane(n) }
+  document.querySelector(`#${n} .back`).onclick = () => { if (location.hash === '#' + n) history.back(); else showPane(null) }
+})
+const fromHash = () => PANES.includes(location.hash.slice(1)) ? location.hash.slice(1) : null
+addEventListener('popstate', () => showPane(fromHash(), false))
+addEventListener('keydown', e => { if (e.key === 'Escape' && openPane() && !document.getElementById('view').classList.contains('on')) document.querySelector(`#${openPane()} .back`).click() })
+if (fromHash()) { const el = document.getElementById(fromHash()); el.style.transition = 'none'; showPane(fromHash(), false); requestAnimationFrame(() => requestAnimationFrame(() => el.style.transition = '')) }
+
+// the gallery: Paul's art and photographs, each on a mat; a click opens it large ({ src, title, note })
+const GALLERY = []
+const wall = document.getElementById('wall'), view = document.getElementById('view')
+if (!GALLERY.length) document.getElementById('navGallery').hidden = true   // the link appears once there is something to show
+wall.innerHTML = GALLERY.length ? GALLERY.map((g, i) => `<figure data-i="${i}"><div class="mat"><img src="${g.src}" alt="${g.title || ''}" loading="lazy"></div>${g.title ? `<figcaption>${g.title}${g.note ? `<span>${g.note}</span>` : ''}</figcaption>` : ''}</figure>`).join('') : ''
+let viewing = -1
+const openView = i => { viewing = (i + GALLERY.length) % GALLERY.length; const g = GALLERY[viewing]; view.querySelector('img').src = g.src; view.querySelector('p').innerHTML = g.title ? `${g.title}${g.note ? `<span>${g.note}</span>` : ''}` : ''; view.classList.add('on') }
+const closeView = () => { view.classList.remove('on'); viewing = -1 }
+wall.onclick = e => { const f = e.target.closest('figure'); if (f) openView(+f.dataset.i) }
+view.onclick = closeView
+addEventListener('keydown', e => { if (viewing < 0) return; if (e.key === 'Escape') closeView(); if (e.key === 'ArrowRight') openView(viewing + 1); if (e.key === 'ArrowLeft') openView(viewing - 1) })
+// the résumé page reuses the roles already listed on Me
+document.getElementById('resRoles').innerHTML = ROLES.map(([, role, org, yr]) => `<div class="row"><b>${org}</b><i>${yr}</i><span>${role}</span></div>`).join('')
 ;(function meSwipe() {
-  const isMe = () => document.documentElement.classList.contains('me')
-  const go = dir => { if (dir < 0 && !isMe()) document.getElementById('navMe').click(); else if (dir > 0 && isMe()) document.getElementById('meBack').click() }
+  const go = dir => { const o = openPane(); if (dir < 0 && !o) showPane('me'); else if (dir > 0 && o) document.querySelector(`#${o} .back`).click() }
   let x0 = null, y0 = 0, axis = null, done = false
   addEventListener('touchstart', e => { if (e.touches.length !== 1 || Chapter.isOpen()) { x0 = null; return } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; axis = null; done = false }, { passive: true })
   addEventListener('touchmove', e => {
@@ -689,7 +746,7 @@ function openCard(i) {
   if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return
   document.documentElement.classList.add('has-cur')
   const c = document.getElementById('cur'); let x = -100, y = -100, cx = -100, cy = -100, sx = 1, ang = 0
-  const CLICK = 'a, button, .v, #name, .nav .r > *, #me .back, #me .pic, #ch .close, #ch .go, #ch .local [data-go], video[controls]'
+  const CLICK = 'a, button, .v, #name, .nav .r > *, .pane .back, #me .pic, #gallery figure, #view, #ch .close, #ch .go, #ch .local [data-go], video[controls]'
   addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; if (!c.classList.contains('on')) { cx = x; cy = y } c.classList.add('on'); const t = e.target
     const tile = !!(t.closest && t.closest('.grid .card'))
     c.classList.toggle('label', tile); c.classList.toggle('big', !tile && !!(t.closest && t.closest(CLICK))) }, { passive: true })
