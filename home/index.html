@@ -264,7 +264,7 @@ const pad = n => String(n).padStart(2, '0')
 const JOBS = ['lila', 'onapsis']
 // the order on this page, mixed so phones never run back to back; the chapter's "Next" follows it too
 // the flagships lead (Core Zone second), then the rest; Prep.io, The Dot and Order Dial are no longer on the home page (their data stays)
-const ORDER = ['homework-helper', 'iso-redesign', 'core-zone', 'event-countdowns', 'pickup', 'queue-blocks', 'pathways', 'studdy', 'tracker', 'iso', 'pokemaps', 'pokefinder', 'island', 'lila', 'onapsis']
+const ORDER = ['iso-redesign', 'core-zone', 'event-countdowns', 'pickup', 'queue-blocks', 'pathways', 'studdy', 'homework-helper', 'tracker', 'iso', 'pokemaps', 'pokefinder', 'island', 'lila', 'onapsis']
 WORK.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id))
 const PROJ = WORK.filter(w => !JOBS.includes(w.id) && ORDER.includes(w.id))
 // an equal grid, two to a row; the three Pokémon games close it as one row of three small tiles
