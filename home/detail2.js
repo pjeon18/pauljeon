@@ -124,7 +124,7 @@
   #ch .cs-quote small { display:block; margin-top:4vh; font:500 15px/1.4 Inter, sans-serif; color:#86868b; }
   /* an iPhone 16 Pro drawn in CSS (the same one Prep uses): metal band, side buttons, black bezel, Dynamic Island.
      Every size is a share of the frame's width (cqw), so it stays crisp and in proportion at any size */
-  #ch .cs-phone { width:min(100%, 330px); container-type:inline-size; }
+  #ch .cs-phone { width:min(100%, 330px); container-type:inline-size; justify-self:center; margin:0 auto; }
   #ch .cs-phone .dv { position:relative; width:100cqw; aspect-ratio:418 / 872; box-sizing:border-box; padding:calc(100cqw * 4 / 418); border-radius:calc(100cqw * 68 / 418);
     background:linear-gradient(150deg, #6b6b70 0%, #2b2b2e 12%, #3d3d41 30%, #1f1f22 48%, #3a3a3e 70%, #1b1b1d 86%, #5a5a5f 100%);
     box-shadow:0 0 0 .5px rgba(0,0,0,.7), inset 0 0 0 .5px rgba(255,255,255,.28), inset 0 1px 1px rgba(255,255,255,.3), 0 50px 90px -46px rgba(17,17,18,.5), 0 24px 40px -28px rgba(17,17,18,.3); }
@@ -172,7 +172,7 @@
   #ch .cs-clip video, #ch .cs-clip img { display:block; width:100%; height:auto; }
   #ch .cs-stage.k-bare { padding:5vh 2vw; }
   #ch .cs-stage.two { grid-template-columns:1fr 1fr; gap:2vw; align-items:start; }
-  #ch .cs-stage.two > div { display:grid; justify-items:center; gap:14px; min-width:0; }
+  #ch .cs-stage.two > div { display:grid; justify-items:center; gap:14px; min-width:0; width:100%; }
   #ch .cs-stage.two span { font:500 14px/1 Inter, sans-serif; color:#6e6e73; }
   #ch .cs-stage.two .cs-phone { width:min(100%, 240px); }
   #ch .cs-pair.n3 { grid-template-columns:repeat(3, 1fr); }
@@ -188,6 +188,10 @@
   #ch .cs-b > .cs-cards:first-child, #ch .cs-b > .cs-table:first-child, #ch .cs-b > .cs-tabs:first-child { margin-top:16vh; }
   #ch .cs-b.b-wide > .cs-wide { margin-top:10vh; }
   #ch .cs-h + .cs-wide { margin-top:5vh; }
+  #ch .cs-pts { margin:.2em 0 0; padding-left:1.15em; }
+  #ch .cs-pts li { margin:0 0 .55em; font:500 clamp(17px, 1.3vw, 20px)/1.5 Inter, sans-serif; letter-spacing:0; color:#424245; }
+  #ch .brief .cs-pts li { font:500 clamp(18px, 1.4vw, 22px)/1.5 Inter, sans-serif; letter-spacing:-.01em; }
+  #ch .cs-tabs .tx p, #ch .cs-row .tx p { color:#1d1d1f; }
   #ch .cs-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; }
   #ch .cs-card { display:grid; align-content:start; gap:8px; padding:24px; border-radius:20px; background:#f5f5f7; }
   #ch .cs-card .cs-stage { margin:-8px -8px 10px; padding:3vh 1vw; background:#fff; border-radius:14px; }
@@ -272,40 +276,6 @@
   #ch .next { margin-top:22vh; cursor:pointer; }
   #ch .next h2 { margin:0; font:700 clamp(48px, 7vw, 110px)/.95 Inter, sans-serif; letter-spacing:-.05em; color:#1d1d1f; }
   #ch .next h2 em { font-style:normal; color:#86868b; }
-  /* ---- type, after Glint: one display serif for the title, a regular-weight grotesk for everything you read
-     (headings are not bold), and a small mono for labels and facts ---- */
-  #ch { --sans:'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif; --mono:'Geist Mono', ui-monospace, Menlo, monospace; --serif:'Instrument Serif', Georgia, serif; --ink2:#1c1b1a; }
-  #ch .over h1 { font:400 clamp(44px, 5.4vw, 84px)/1 var(--serif); letter-spacing:-.01em; }
-  #ch .over small { font:400 12px/1 var(--mono); letter-spacing:.11em; text-transform:uppercase; }
-  #ch .body, #ch .body p, #ch .body li { font-family:var(--sans); }
-  #ch .cs-sum { margin:7vh 0 0; max-width:900px; font:400 clamp(24px, 2.2vw, 32px)/1.22 var(--sans); letter-spacing:.005em; color:var(--ink2); }
-  #ch .cs-line { display:flex; flex-wrap:wrap; gap:14px 44px; margin-top:4vh; font:400 13px/1.5 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--ink2); }
-  #ch .cs-line b { font-weight:400; color:#8a8784; margin-right:12px; }
-  #ch .cs-lab { margin:16vh 0 0; font:400 12px/1.3 var(--mono) !important; letter-spacing:.11em; text-transform:uppercase; color:var(--ink2) !important; }
-  #ch .cs-lab + .cs-h, #ch .cs-lab + div { margin-top:3vh !important; }
-  #ch .cs-ov { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 2fr); gap:6vw; margin-top:12vh; padding-top:4vh; border-top:1px solid #e6e4e1; }
-  #ch .cs-ov .cs-lab { margin:0 0 14px; }
-  #ch .cs-ov ul { list-style:none; margin:0 0 5vh; padding:0; }
-  #ch .cs-ov li { font:400 16px/1.7 var(--sans); color:var(--ink2); }
-  #ch .cs-ov h4 { margin:0 0 10px; font:400 20px/1.25 var(--sans); color:var(--ink2); }
-  #ch .cs-ov p { margin:0 0 1em; max-width:640px; font:400 16px/1.6 var(--sans); letter-spacing:.01em; color:#3b3a38; }
-  #ch .cs-ov p + h4 { margin-top:4vh; }
-  #ch .cs-text h3, #ch .cs-h, #ch .cs-try h3 { font:400 clamp(26px, 2.2vw, 33px)/1.16 var(--sans); letter-spacing:.004em; color:var(--ink2); }
-  #ch .cs-text p, #ch .cs-wide p, #ch .cs-b > .tx p, #ch .cs-row .tx p, #ch .cs-tabs .tx p, #ch .cs-pair figcaption { font:400 16.5px/1.6 var(--sans); letter-spacing:.01em; color:#3b3a38; }
-  #ch .cs-row p, #ch .cs-tabs .pane2 p { font:400 clamp(22px, 1.9vw, 28px)/1.28 var(--sans); letter-spacing:.004em; color:var(--ink2); }
-  #ch .cs-row .tx h4, #ch .cs-tabs .tx h4 { font:400 clamp(22px, 1.9vw, 28px)/1.24 var(--sans); letter-spacing:.004em; color:var(--ink2); }
-  #ch .cs-quote p { font:400 clamp(28px, 2.6vw, 40px)/1.2 var(--serif); letter-spacing:0; color:var(--ink2); }
-  #ch .cs-quote small { font:400 12px/1.4 var(--mono); letter-spacing:.1em; text-transform:uppercase; }
-  #ch .cs-tabs nav button { font:400 12px/1 var(--mono); letter-spacing:.09em; text-transform:uppercase; padding:11px 16px; }
-  #ch .cs-card b { font:500 17px/1.3 var(--sans); letter-spacing:0; color:var(--ink2); }
-  #ch .cs-card span { font:400 15px/1.5 var(--sans); color:#5f5d5a; }
-  #ch .cs-table .tr { font:400 16px/1.5 var(--sans); }
-  #ch .cs-table .th { font:400 12px/1 var(--mono); letter-spacing:.1em; }
-  #ch .cs-stage.two span { font:400 11px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; }
-  #ch .credit { font:400 13px/1.7 var(--sans); }
-  #ch .fork .go h3 { font:400 clamp(30px, 3vw, 46px)/1.05 var(--serif); letter-spacing:0; }
-  #ch .fork .go h3 em { font:400 12px/1 var(--mono); letter-spacing:.11em; text-transform:uppercase; }
-  @media (max-width:760px) { #ch .cs-ov { grid-template-columns:1fr; gap:3vh; } #ch .cs-lab { margin-top:11vh; } }
 `
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st)
   const root = document.createElement('div'); root.id = 'ch'
@@ -336,17 +306,9 @@
     const slug = tpl ? null : CASE[it.id], c = slug && window.CS && CS.caseStudies[slug], beats = slug && CS.caseBeats[slug]
     const nxt = hooks.nextItem ? hooks.nextItem() : null
     const cs0 = tpl ? CASES[it.id] : null
-    let h
-    if (cs0) {
-      // a case study opens the way Glint does: why it exists in one or two sentences, a mono line of facts, the film,
-      // then what I did and the tools on the left beside the overview and my role on the right
-      h = `<p class="cs-sum">${esc(cs0.lead || it.head)}</p>`
-      if (cs0.facts) h += `<div class="cs-line">${cs0.facts.filter(([k]) => !['My role', 'Tools', 'Stack'].includes(k)).map(([k, v]) => `<span><b>${esc(k)}</b>${esc(v)}</span>`).join('')}</div>`
-    } else {
-      h = `<div class="facts"><span><b>${esc(it.title)}</b></span><span>${esc(it.area)}</span><span>${esc(it.disc)}</span><span>${esc(it.year)}</span></div>
-      <p class="lead"><em>${esc(it.title)}.</em> ${esc(it.head)}</p>`
-      h += `<div class="brief">${(it.brief || [it.body]).map(t => `<p>${esc(t)}</p>`).join('')}</div>`
-    }
+    let h = `<div class="facts"><span><b>${esc(it.title)}</b></span><span>${esc(it.area)}</span><span>${esc(it.disc)}</span><span>${esc(it.year)}</span></div>
+      <p class="lead"><em>${esc(it.title)}.</em> ${esc((cs0 && cs0.lead) || it.head)}</p>`
+    h += `<div class="brief">${((cs0 && cs0.overview) || it.brief || [it.body]).map(t => `<p>${esc(t)}</p>`).join('')}${cs0 && cs0.points ? `<ul class="cs-pts">${cs0.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</div>`
     if (hooks.heroArt && FILM[it.id]) h += `<div class="filmp"><video class="film2" src="${FILM[it.id]}" playsinline controls preload="metadata"></video></div>`
     // the case study, in the same template for every flagship (cases.js); it takes the place of the separate full case study
     const cs = window.CASES && CASES[it.id]
@@ -362,14 +324,14 @@
       const stage = (x, extra = '') => x.src2
         ? `<div class="cs-stage two k-${kindOf(x)}"><div>${media(x)}${x.l1 ? `<span>${esc(x.l1)}</span>` : ''}</div><div>${media({ ...x, src: x.src2 })}${x.l2 ? `<span>${esc(x.l2)}</span>` : ''}</div></div>`
         : `<div class="cs-stage k-${kindOf(x)}${extra}">${media(x)}</div>`
-      const say = x => x.h ? `<div class="tx"><h4>${esc(x.h)}</h4>${[].concat(x.p).map(t => `<p>${esc(t)}</p>`).join('')}</div>` : `<p>${esc(x.p)}</p>`
-      const head = b => (b.label ? `<p class="cs-lab">/ ${esc(b.label)}</p>` : '') + (b.h && b.type !== 'text' ? `<h3 class="cs-h">${esc(b.h)}</h3>` : '')
-      const role = cs.role || (cs.facts && (cs.facts.find(([k]) => k === 'My role') || [])[1])
-      const list = (t, xs) => xs && xs.length ? `<p class="cs-lab">/ ${t}</p><ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''
-      h += `<div class="cs-ov"><div class="l">${list('What I did', cs.did)}${list('Tools', cs.tools)}</div><div class="r"><h4>Overview</h4>${(cs.overview || it.brief || [it.body]).map(t => `<p>${esc(t)}</p>`).join('')}${role ? `<h4>My role</h4><p>${esc(role)}</p>` : ''}</div></div>`
+      // the words beside a picture: one large sentence, or (with a heading, several paragraphs or points) a short paragraph and a few points
+      const pts = xs => xs && xs.length ? `<ul class="cs-pts">${xs.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''
+      const say = x => x.h || x.pts || Array.isArray(x.p) ? `<div class="tx">${x.h ? `<h4>${esc(x.h)}</h4>` : ''}${[].concat(x.p).map(t => `<p>${esc(t)}</p>`).join('')}${pts(x.pts)}</div>` : `<p>${esc(x.p)}</p>`
+      const head = b => b.h && b.type !== 'text' ? `<h3 class="cs-h">${esc(b.h)}</h3>` : ''
+      if (cs.facts) h += `<div class="cs-meta">${cs.facts.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>`
       cs.blocks.forEach(b => {
         h += `<section class="cs-b b-${b.type}">` + head(b)
-        if (b.type === 'text') h += `<div class="cs-text"><h3>${esc(b.h)}</h3><div>${b.p.map(t => `<p>${esc(t)}</p>`).join('')}</div></div>`
+        if (b.type === 'text') h += `<div class="cs-text"><h3>${esc(b.h)}</h3><div>${b.p.map(t => `<p>${esc(t)}</p>`).join('')}${pts(b.pts)}</div></div>`
         if (b.type === 'quote') h += `<div class="cs-quote"><p>${esc(b.q)}</p>${b.by ? `<small>${esc(b.by)}</small>` : ''}</div>`
         if (b.type === 'pair') h += `<div class="cs-pair n${b.items.length}">${b.items.map(x => `<figure>${stage(x)}${x.cap ? `<figcaption>${esc(x.cap)}</figcaption>` : ''}</figure>`).join('')}</div>`
         if (b.type === 'tabs') h += `<div class="cs-tabs"><nav>${b.items.map((x, i) => `<button data-i="${i}" class="${i ? '' : 'on'}">${esc(x.tab)}</button>`).join('')}</nav>`
@@ -378,7 +340,7 @@
         if (b.type === 'rows') h += `<div class="cs-rows">${b.items.map((x, i) => `<div class="cs-row${i % 2 ? ' flip' : ''}${x.h ? ' long' : ''}"><figure>${stage(x)}</figure>${say(x)}</div>`).join('')}</div>`
         if (b.type === 'cards') h += `${b.p ? `<div class="tx">${b.p.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}<div class="cs-cards${b.items.some(x => x.src) ? ' pics' : ''}">${b.items.map(x => `<div class="cs-card${x.on ? ' on' : ''}">${x.src ? stage(x) : ''}<b>${esc(x.t)}</b>${x.d ? `<span>${esc(x.d)}</span>` : ''}</div>`).join('')}</div>`
         if (b.type === 'table') h += `<div class="cs-table"><div class="tr th">${b.cols.map(c => `<span>${esc(c)}</span>`).join('')}</div>${b.rows.map(r => `<div class="tr">${r.map(c => `<span>${esc(c)}</span>`).join('')}</div>`).join('')}</div>`
-        if (b.type === 'wide') h += `<div class="cs-wide">${b.p ? `<div class="tx">${b.p.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}${b.imgs.map(x => `<div class="${x.strip ? 'strip' : ''}"><img src="${x.src}" alt="${esc(x.alt || '')}" loading="lazy"></div>`).join('')}</div>`
+        if (b.type === 'wide') h += `<div class="cs-wide">${b.p ? `<div class="tx">${b.p.map(t => `<p>${esc(t)}</p>`).join('')}${pts(b.pts)}</div>` : ''}${b.imgs.map(x => `<div class="${x.strip ? 'strip' : ''}"><img src="${x.src}" alt="${esc(x.alt || '')}" loading="lazy"></div>`).join('')}</div>`
         h += `</section>`
       })
       if (it.live) h += `<div class="cs-try"><h3>Try it</h3><div class="demo"><iframe title="${esc(it.title)} prototype" data-src="${it.live}" allow="autoplay; clipboard-write"></iframe></div></div>`
