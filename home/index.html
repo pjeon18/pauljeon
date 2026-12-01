@@ -70,6 +70,7 @@
   .card .dev.phonev .isl { position:absolute; top:1.4cqh; left:50%; width:15.6cqh; height:4.5cqh; transform:translateX(-50%); border-radius:3cqh; background:#000; }
   /* an app icon on its own (Pick Up) */
   .card .dev.icon { width:44cqh; top:50%; transform:translate(-50%, -50%); filter:drop-shadow(0 26px 34px rgba(28,52,228,.28)) drop-shadow(0 3px 6px rgba(10,24,144,.18)); }
+  .card.p-prepio .dev.icon { filter:drop-shadow(0 26px 34px rgba(15,92,59,.28)) drop-shadow(0 3px 6px rgba(8,60,38,.18)); }
   .card:hover .dev.icon { transform:translate(-50%, -50%) translateY(-8px); }
   .card .dev.win { width:min(84cqw, 128cqh); top:21cqh; }
   .card .dev.panel { height:84cqh; width:auto; top:9cqh; }
@@ -249,7 +250,7 @@ const BRIEF = {
   tracker: ['In the Mac sound menu, connected and playing look the same.', 'Tracker draws each app as a cable plugged into the device it plays on. Moving Zoom to the speaker is one drag, and an unplugged cable pauses its app.', 'Built on a real cable simulation, with a cyberdeck edition.'],
   iso: ['Most dating apps are built around many conversations at once.', 'ISO allows one live conversation at a time, and you only keep talking if you both say yes.', 'I wrote the PRD, built the design system, and shipped the working prototype, 31 screens.'],
   studdy: ['People already study with strangers: study-with-me videos, lofi radio, Discord voice rooms.', 'Studdy is a multiplayer study café. Real people, one shared 25/5 clock, and a room you furnish with focused minutes.', 'Product, design and engineering, solo. Shipped with real auth, live presence, and a server-verified economy, then field-tested.'],
-  prepio: ['People job hunting rarely get to ask someone who does the job. Recorded advice can’t answer their question, and a booked one-on-one costs money and assumes they already know what to ask.', 'Prep.io is a live streaming platform where recruiters and employees host sessions for people who are actively job hunting. Viewers watch for free, raise a hand to ask their own question, and get personal feedback from a real person in the hot seat.', 'Hosts are paid for their time through private breakouts and tips, so giving advice is worth their evening.', 'Product, design and engineering, solo, through six versions from the PRD to the live prototype.'],
+  prepio: ['People job hunting rarely get to ask someone who does the job. Recorded advice can’t answer their question, and a booked one-on-one costs money and assumes they already know what to ask.', 'Prep is a live video app where recruiters and employees host sessions for people looking for jobs. Viewers ask their own questions, the room upvotes them, and anyone can attach a resume for feedback the host gives live.', 'Hosts verify their employer with a work email and build a following. Every session is saved as a recording, chaptered by the questions answered.', 'Product, design and engineering, solo, through seven versions from the PRD to the live prototype.'],
   'the-dot': ['On this site’s old homepage, a dot walked first-time visitors around the page.', 'The Dot turns it into onboarding with no buttons. Red while it moves, black while it waits on you, green when you can go.', 'It teaches its own rules on the first screen and leaves a trail you can tap to go back. Tested against Duolingo’s five questions, side by side.'],
   pokemaps: ['A daily puzzle: guess the Pokémon in-game location from a series of clues.', 'Five region packs, 373 locations, a new one every day.'],
   pokefinder: ['A guessing game against a 60-second clock. Each Pokémon arrives as four hints in order: its level-up moves from Black 2 and White 2, its base stats, how it evolves, and finally its silhouette.', 'A right answer adds ten seconds, and a wrong one costs two and shows the next hint. Arcade runs until the clock reaches zero, and the Daily gives everyone the same six Pokémon, once a day.', 'Design and engineering, solo. All 649 Pokémon from the first five generations, with name matching that forgives typos.'],
@@ -263,8 +264,8 @@ const pad = n => String(n).padStart(2, '0')
 // ---- the row: projects as cards; jobs live in their own list on the left
 const JOBS = ['lila', 'onapsis']
 // the order on this page, mixed so phones never run back to back; the chapter's "Next" follows it too
-// the flagships lead (Core Zone second), then the rest; Prep.io, The Dot and Order Dial are no longer on the home page (their data stays)
-const ORDER = ['pickup', 'iso-redesign', 'core-zone', 'event-countdowns', 'queue-blocks', 'pathways', 'studdy', 'homework-helper', 'tracker', 'iso', 'pokemaps', 'pokefinder', 'island', 'lila', 'onapsis']
+// the flagships lead (Prep third), then the rest; The Dot and Order Dial are no longer on the home page (their data stays)
+const ORDER = ['pickup', 'iso-redesign', 'prepio', 'core-zone', 'event-countdowns', 'queue-blocks', 'pathways', 'studdy', 'homework-helper', 'tracker', 'iso', 'pokemaps', 'pokefinder', 'island', 'lila', 'onapsis']
 WORK.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id))
 const PROJ = WORK.filter(w => !JOBS.includes(w.id) && ORDER.includes(w.id))
 // an equal grid, two to a row; the three Pokémon games close it as one row of three small tiles
@@ -316,8 +317,8 @@ const GLOW = {
   tracker: ['#d9e3f7', '#9fbdf2', '#efc4a6'], iso: ['#fde3c4', '#ff9f45', '#ffc58c'], studdy: ['#d6e8f6', '#efb6cb', '#a9d3ef'],
   prepio: ['#d3e5da', '#6fae88', '#c3d8cb'], 'the-dot': ['#efe3e1', '#e79f94', '#a8d8bb'], pokemaps: ['#e2edd6', '#9fcf7f', '#efc98b'], pokefinder: ['#dcecd4', '#86c46f', '#f2c4b6'], island: ['#d8e5f3', '#7ea8d8', '#cfe7d6'],
 }
-const DEV = { 'homework-helper': 'phonev', 'core-zone': 'full', 'order-dial': 'phonev', pickup: 'icon', 'event-countdowns': 'full', 'queue-blocks': 'phone', 'iso-redesign': 'phone', pathways: 'winv', iso: 'full', tracker: 'panel', studdy: 'logo', prepio: 'win', 'the-dot': 'winv', pokemaps: 'pic', pokefinder: 'pic', island: 'pic' }
-const MEDIA = { 'core-zone': 'm/dev/core-zone.mp4', pickup: 'm/dev/pickup-icon.svg', 'event-countdowns': 'm/dev/event-countdowns-sticker.mp4', pathways: 'm/dev/pathways-stamp.mp4', iso: 'm/dev/iso-logo.mp4', 'the-dot': 'm/dev/the-dot.mp4', studdy: 'm/dev/studdy-logo.webp' }
+const DEV = { 'homework-helper': 'phonev', 'core-zone': 'full', 'order-dial': 'phonev', pickup: 'icon', 'event-countdowns': 'full', 'queue-blocks': 'phone', 'iso-redesign': 'phone', pathways: 'winv', iso: 'full', tracker: 'panel', studdy: 'logo', prepio: 'icon', 'the-dot': 'winv', pokemaps: 'pic', pokefinder: 'pic', island: 'pic' }
+const MEDIA = { 'core-zone': 'm/dev/core-zone.mp4', pickup: 'm/dev/pickup-icon.svg', prepio: 'm/dev/prep-icon.svg', 'event-countdowns': 'm/dev/event-countdowns-sticker.mp4', pathways: 'm/dev/pathways-stamp.mp4', iso: 'm/dev/iso-logo.mp4', 'the-dot': 'm/dev/the-dot.mp4', studdy: 'm/dev/studdy-logo.webp' }
 // a touch deeper and richer than the listed colours, so the palest tiles still read against the white page
 function deepen(hex, dl = 0.045, ks = 1.18) {
   const n = parseInt(hex.slice(1), 16), R = (n >> 16) / 255, G = (n >> 8 & 255) / 255, B = (n & 255) / 255
@@ -343,7 +344,7 @@ const layout = 'editorial'
 document.documentElement.classList.add('l-editorial')
 const cards = PROJ.map((it, i) => {
   const kind = DEV[it.id] || 'win'
-  const el = document.createElement('div'); el.className = 'card k-' + kind
+  const el = document.createElement('div'); el.className = 'card k-' + kind + ' p-' + it.id
   // an odd tile left over at the end of the two-up rows takes the whole row
   { const reg = PROJ.filter(p => !TRIO.includes(p.id)), last = reg.length % 2 === 1 && reg[reg.length - 1] === it
     TRIO.includes(it.id) ? el.classList.add('w4', 'small') : el.classList.add(last ? 'w12' : 'w6') }
