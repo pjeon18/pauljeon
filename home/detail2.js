@@ -234,6 +234,8 @@
   #ch .hero.tile .over { left:4vw; right:auto; top:9%; text-align:left; max-width:26vw; z-index:2; }
   #ch .hero.tile .over small { color:#1d1d1f; opacity:.55; }
   #ch .hero.tile .over h1 { font-size:clamp(26px, 2.5vw, 40px); }
+  #ch .hero.tile:has(.p-prepio) .over, #ch .hero.tile:has(.p-prepio) .over h1 span { color:#fff; }   /* Prep's hero is a photo, so its title is white */
+  #ch .hero.tile:has(.p-prepio) .over small { color:#fff; opacity:.8; }
   #ch .hero.tile .over h1 span { color:#fff; text-shadow:0 1px 20px rgba(60,30,10,.14); }
   /* where the headline would land on the work, it gets a band of its own: the work sits in a stage below it and,
      being sized to the stage, shrinks to fit. The stage slides down as the page opens, so the tile still grows into the hero. */
