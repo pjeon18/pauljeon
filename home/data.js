@@ -51,7 +51,7 @@ window.WORK_ALL = [
     body: 'Red while it moves, black while it waits on you, green when you can go. It teaches its own rules in the first screen and leaves a trail you can tap to go back. Tested against Duolingo’s five questions, side by side.',
     m: ['m/dot-hero.webp', 'm/dot-legend.webp', 'm/dot-shake.webp'] },
   { id: 'studdy', title: 'Studdy', area: 'Product', disc: 'Live multiplayer', year: '2026', cover: 'm/studdy-card.webp',
-    head: 'A multiplayer study café with live presence and a shared focus clock.',
+    head: 'A café you study in with other people, all on the same focus clock.',
     body: 'Real people, one shared 25/5 clock, and a room you furnish with focused minutes. Shipped with real auth, live presence, and a server-verified economy, then field-tested.',
     m: ['m/studdy-hero.webp', 'm/studdy-salon.webp', 'm/studdy-shop.webp'] },
   { id: 'prepio', title: 'Prep', area: 'Product', disc: 'Live office hours', year: '2026', cover: 'm/prepio.webp', loop: 'm/prepio-loop.mp4',

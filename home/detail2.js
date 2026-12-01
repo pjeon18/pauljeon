@@ -32,6 +32,7 @@
   /* sticky local nav, Apple's */
   #ch .local { position:fixed; left:0; right:0; top:0; height:52px; z-index:6; display:flex; align-items:center; justify-content:space-between; padding:0 76px 0 3vw; background:rgba(255,255,255,.78); -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%); border-bottom:1px solid rgba(0,0,0,.06); transform:translateY(-100%); transition:transform .45s cubic-bezier(.2,.8,.2,1); }
   #ch .local.show { transform:none; }
+  #ch .local { display:none; }   /* no bar follows you down the page; the close button stays */
   #ch .local b { font:600 19px Inter, sans-serif; letter-spacing:-.02em; }
   #ch .local nav { display:flex; align-items:center; gap:22px; font:500 12.5px Inter, sans-serif; color:#333; }
   #ch .local nav span { cursor:pointer; }
@@ -79,6 +80,7 @@
   #ch .fork .go:only-child { grid-column:1 / -1; }
   #ch .credit { margin:9vh 0 0; font:500 14px/1.7 Inter, sans-serif; color:#86868b; }
   #ch .credit a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+
   /* story: the logo big, then beats of two full-size sentences beside the Figma screens they describe */
   #ch .st-logo { margin-top:12vh; display:flex; align-items:center; justify-content:center; gap:4vw; padding:10vh 5vw; border-radius:28px; background:var(--tint); }
   #ch .st-logo img { width:min(34vw, 340px); height:auto; display:block; filter:drop-shadow(0 30px 50px rgba(43,75,255,.35)); }
@@ -120,8 +122,19 @@
   #ch .cs-quote { margin-top:16vh; padding:12vh 8vw; border-radius:28px; background:var(--tint); text-align:center; }
   #ch .cs-quote p { margin:0 auto; max-width:900px; font:600 clamp(26px, 2.5vw, 40px)/1.25 Inter, sans-serif; letter-spacing:-.025em; color:#1d1d1f; }
   #ch .cs-quote small { display:block; margin-top:4vh; font:500 15px/1.4 Inter, sans-serif; color:#86868b; }
-  #ch .cs-phone { width:min(100%, 300px); aspect-ratio:393 / 852; border-radius:46px / 46px; overflow:hidden; background:#fff; box-shadow:0 0 0 1px rgba(0,0,0,.06), 0 40px 70px -40px rgba(20,20,40,.45); }
-  #ch .cs-phone img { display:block; width:100%; height:100%; object-fit:cover; }
+  /* an iPhone 16 Pro drawn in CSS (the same one Prep uses): metal band, side buttons, black bezel, Dynamic Island.
+     Every size is a share of the frame's width (cqw), so it stays crisp and in proportion at any size */
+  #ch .cs-phone { width:min(100%, 330px); container-type:inline-size; }
+  #ch .cs-phone .dv { position:relative; width:100cqw; aspect-ratio:418 / 872; box-sizing:border-box; padding:calc(100cqw * 4 / 418); border-radius:calc(100cqw * 68 / 418);
+    background:linear-gradient(150deg, #6b6b70 0%, #2b2b2e 12%, #3d3d41 30%, #1f1f22 48%, #3a3a3e 70%, #1b1b1d 86%, #5a5a5f 100%);
+    box-shadow:0 0 0 .5px rgba(0,0,0,.7), inset 0 0 0 .5px rgba(255,255,255,.28), inset 0 1px 1px rgba(255,255,255,.3), 0 50px 90px -46px rgba(17,17,18,.5), 0 24px 40px -28px rgba(17,17,18,.3); }
+  #ch .cs-phone .bz { position:relative; height:100%; box-sizing:border-box; padding:calc(100cqw * 10 / 418); border-radius:calc(100cqw * 64 / 418); background:#040405; box-shadow:inset 0 0 0 1px #1a1a1c; }
+  #ch .cs-phone .scr { height:100%; border-radius:calc(100cqw * 54 / 418); overflow:hidden; background:#fff; }
+  #ch .cs-phone .scr img, #ch .cs-phone .scr video { display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
+  #ch .cs-phone .isl { position:absolute; left:50%; top:calc(100cqw * 21 / 418); width:calc(100cqw * 120 / 418); height:calc(100cqw * 35 / 418); transform:translateX(-50%); border-radius:99px; background:#000; }
+  #ch .cs-phone .hw { position:absolute; width:max(1.5px, calc(100cqw * 3 / 418)); border-radius:2px 0 0 2px; background:linear-gradient(90deg, #2a2a2d, #66666b 45%, #2a2a2d); }
+  #ch .cs-phone .hw.a { left:calc(100cqw * -3 / 418); top:14.7%; height:3.9%; } #ch .cs-phone .hw.b { left:calc(100cqw * -3 / 418); top:21.8%; height:7.1%; }
+  #ch .cs-phone .hw.c { left:calc(100cqw * -3 / 418); top:30.5%; height:7.1%; } #ch .cs-phone .hw.d { right:calc(100cqw * -3 / 418); top:24.5%; height:11.5%; border-radius:0 2px 2px 0; }
   #ch .cs-pair { display:grid; grid-template-columns:1fr 1fr; gap:2vw; margin-top:16vh; }
   #ch .cs-pair figure, #ch .cs-row figure { margin:0; }
   #ch .cs-stage { display:grid; place-items:center; padding:8vh 3vw; border-radius:28px; background:var(--tint); }
@@ -152,10 +165,12 @@
   #ch .cs-shot img, #ch .cs-shot video { display:block; width:100%; height:auto; }
   #ch .cs-stage.k-shot { padding:4vw; }
   #ch .cs-stage.k-clip { padding:0; overflow:hidden; }
+  #ch .cs-stage.k-ui { padding:6vh 3vw; }
+  #ch .cs-ui { display:grid; place-items:center; width:100%; }
+  #ch .cs-ui video, #ch .cs-ui img { display:block; max-width:100%; max-height:74vh; width:auto; height:auto; border-radius:22px; background:#fff; box-shadow:0 0 0 1px rgba(0,0,0,.05), 0 40px 70px -44px rgba(20,20,40,.4); }
   #ch .cs-clip { width:100%; }
   #ch .cs-clip video, #ch .cs-clip img { display:block; width:100%; height:auto; }
   #ch .cs-stage.k-bare { padding:5vh 2vw; }
-  #ch .cs-phone video { display:block; width:100%; height:100%; object-fit:cover; }
   #ch .cs-stage.two { grid-template-columns:1fr 1fr; gap:2vw; align-items:start; }
   #ch .cs-stage.two > div { display:grid; justify-items:center; gap:14px; min-width:0; }
   #ch .cs-stage.two span { font:500 14px/1 Inter, sans-serif; color:#6e6e73; }
@@ -170,6 +185,9 @@
   #ch .cs-rows:has(.long) { gap:9vh; }
   #ch .cs-tabs .pane2 > * { transition:opacity .17s ease; }
   #ch .cs-tabs .pane2.swap > * { opacity:0; }
+  #ch .cs-b > .cs-cards:first-child, #ch .cs-b > .cs-table:first-child, #ch .cs-b > .cs-tabs:first-child { margin-top:16vh; }
+  #ch .cs-b.b-wide > .cs-wide { margin-top:10vh; }
+  #ch .cs-h + .cs-wide { margin-top:5vh; }
   #ch .cs-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; }
   #ch .cs-card { display:grid; align-content:start; gap:8px; padding:24px; border-radius:20px; background:#f5f5f7; }
   #ch .cs-card .cs-stage { margin:-8px -8px 10px; padding:3vh 1vw; background:#fff; border-radius:14px; }
@@ -199,8 +217,7 @@
     #ch .cs-wide .strip img { width:auto; height:46vh; max-width:none; }
     #ch .cs-pair.n3 { grid-template-columns:repeat(3, 1fr); gap:2vw; }
     #ch .cs-pair.n4 { grid-template-columns:1fr 1fr; gap:4vh 3vw; }
-    #ch .cs-pair.n3 .cs-phone, #ch .cs-pair.n4 .cs-phone { width:100%; border-radius:28px; }
-    #ch .cs-stage.two .cs-phone { border-radius:26px; }
+    #ch .cs-pair.n3 .cs-phone, #ch .cs-pair.n4 .cs-phone { width:100%; }
     #ch .cs-stage.k-shot { padding:3vw; }
     #ch .cs-cards { grid-template-columns:1fr; }
     #ch .cs-cards.pics { grid-template-columns:1fr 1fr; gap:10px; }
@@ -254,7 +271,42 @@
   #ch .filmp video { display:block; width:100%; height:auto; }
   #ch .next { margin-top:22vh; cursor:pointer; }
   #ch .next h2 { margin:0; font:700 clamp(48px, 7vw, 110px)/.95 Inter, sans-serif; letter-spacing:-.05em; color:#1d1d1f; }
-  #ch .next h2 em { font-style:normal; color:#86868b; }`
+  #ch .next h2 em { font-style:normal; color:#86868b; }
+  /* ---- type, after Glint: one display serif for the title, a regular-weight grotesk for everything you read
+     (headings are not bold), and a small mono for labels and facts ---- */
+  #ch { --sans:'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif; --mono:'Geist Mono', ui-monospace, Menlo, monospace; --serif:'Instrument Serif', Georgia, serif; --ink2:#1c1b1a; }
+  #ch .over h1 { font:400 clamp(44px, 5.4vw, 84px)/1 var(--serif); letter-spacing:-.01em; }
+  #ch .over small { font:400 12px/1 var(--mono); letter-spacing:.11em; text-transform:uppercase; }
+  #ch .body, #ch .body p, #ch .body li { font-family:var(--sans); }
+  #ch .cs-sum { margin:7vh 0 0; max-width:900px; font:400 clamp(24px, 2.2vw, 32px)/1.22 var(--sans); letter-spacing:.005em; color:var(--ink2); }
+  #ch .cs-line { display:flex; flex-wrap:wrap; gap:14px 44px; margin-top:4vh; font:400 13px/1.5 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--ink2); }
+  #ch .cs-line b { font-weight:400; color:#8a8784; margin-right:12px; }
+  #ch .cs-lab { margin:16vh 0 0; font:400 12px/1.3 var(--mono) !important; letter-spacing:.11em; text-transform:uppercase; color:var(--ink2) !important; }
+  #ch .cs-lab + .cs-h, #ch .cs-lab + div { margin-top:3vh !important; }
+  #ch .cs-ov { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 2fr); gap:6vw; margin-top:12vh; padding-top:4vh; border-top:1px solid #e6e4e1; }
+  #ch .cs-ov .cs-lab { margin:0 0 14px; }
+  #ch .cs-ov ul { list-style:none; margin:0 0 5vh; padding:0; }
+  #ch .cs-ov li { font:400 16px/1.7 var(--sans); color:var(--ink2); }
+  #ch .cs-ov h4 { margin:0 0 10px; font:400 20px/1.25 var(--sans); color:var(--ink2); }
+  #ch .cs-ov p { margin:0 0 1em; max-width:640px; font:400 16px/1.6 var(--sans); letter-spacing:.01em; color:#3b3a38; }
+  #ch .cs-ov p + h4 { margin-top:4vh; }
+  #ch .cs-text h3, #ch .cs-h, #ch .cs-try h3 { font:400 clamp(26px, 2.2vw, 33px)/1.16 var(--sans); letter-spacing:.004em; color:var(--ink2); }
+  #ch .cs-text p, #ch .cs-wide p, #ch .cs-b > .tx p, #ch .cs-row .tx p, #ch .cs-tabs .tx p, #ch .cs-pair figcaption { font:400 16.5px/1.6 var(--sans); letter-spacing:.01em; color:#3b3a38; }
+  #ch .cs-row p, #ch .cs-tabs .pane2 p { font:400 clamp(22px, 1.9vw, 28px)/1.28 var(--sans); letter-spacing:.004em; color:var(--ink2); }
+  #ch .cs-row .tx h4, #ch .cs-tabs .tx h4 { font:400 clamp(22px, 1.9vw, 28px)/1.24 var(--sans); letter-spacing:.004em; color:var(--ink2); }
+  #ch .cs-quote p { font:400 clamp(28px, 2.6vw, 40px)/1.2 var(--serif); letter-spacing:0; color:var(--ink2); }
+  #ch .cs-quote small { font:400 12px/1.4 var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+  #ch .cs-tabs nav button { font:400 12px/1 var(--mono); letter-spacing:.09em; text-transform:uppercase; padding:11px 16px; }
+  #ch .cs-card b { font:500 17px/1.3 var(--sans); letter-spacing:0; color:var(--ink2); }
+  #ch .cs-card span { font:400 15px/1.5 var(--sans); color:#5f5d5a; }
+  #ch .cs-table .tr { font:400 16px/1.5 var(--sans); }
+  #ch .cs-table .th { font:400 12px/1 var(--mono); letter-spacing:.1em; }
+  #ch .cs-stage.two span { font:400 11px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+  #ch .credit { font:400 13px/1.7 var(--sans); }
+  #ch .fork .go h3 { font:400 clamp(30px, 3vw, 46px)/1.05 var(--serif); letter-spacing:0; }
+  #ch .fork .go h3 em { font:400 12px/1 var(--mono); letter-spacing:.11em; text-transform:uppercase; }
+  @media (max-width:760px) { #ch .cs-ov { grid-template-columns:1fr; gap:3vh; } #ch .cs-lab { margin-top:11vh; } }
+`
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st)
   const root = document.createElement('div'); root.id = 'ch'
   root.innerHTML = '<div class="bg"></div><div class="scroller"></div><div class="hero"></div><div class="local"></div><div class="close">✕</div>'
@@ -283,17 +335,27 @@
     const tpl = !!(window.CASES && CASES[it.id])
     const slug = tpl ? null : CASE[it.id], c = slug && window.CS && CS.caseStudies[slug], beats = slug && CS.caseBeats[slug]
     const nxt = hooks.nextItem ? hooks.nextItem() : null
-    let h = `<div class="facts"><span><b>${esc(it.title)}</b></span><span>${esc(it.area)}</span><span>${esc(it.disc)}</span><span>${esc(it.year)}</span></div>
+    const cs0 = tpl ? CASES[it.id] : null
+    let h
+    if (cs0) {
+      // a case study opens the way Glint does: why it exists in one or two sentences, a mono line of facts, the film,
+      // then what I did and the tools on the left beside the overview and my role on the right
+      h = `<p class="cs-sum">${esc(cs0.lead || it.head)}</p>`
+      if (cs0.facts) h += `<div class="cs-line">${cs0.facts.filter(([k]) => !['My role', 'Tools', 'Stack'].includes(k)).map(([k, v]) => `<span><b>${esc(k)}</b>${esc(v)}</span>`).join('')}</div>`
+    } else {
+      h = `<div class="facts"><span><b>${esc(it.title)}</b></span><span>${esc(it.area)}</span><span>${esc(it.disc)}</span><span>${esc(it.year)}</span></div>
       <p class="lead"><em>${esc(it.title)}.</em> ${esc(it.head)}</p>`
-    h += `<div class="brief">${(it.brief || [it.body]).map(t => `<p>${esc(t)}</p>`).join('')}</div>`
+      h += `<div class="brief">${(it.brief || [it.body]).map(t => `<p>${esc(t)}</p>`).join('')}</div>`
+    }
     if (hooks.heroArt && FILM[it.id]) h += `<div class="filmp"><video class="film2" src="${FILM[it.id]}" playsinline controls preload="metadata"></video></div>`
     // the case study, in the same template for every flagship (cases.js); it takes the place of the separate full case study
     const cs = window.CASES && CASES[it.id]
     if (cs) {
       // one picture of the product: a screen in a phone frame (default), a picture that already has its device (bare),
-      // or a desktop screenshot (shot); an .mp4 plays as a silent loop
+      // or a desktop screenshot (shot); an .mp4 plays as a silent loop. Screens drawn without a Dynamic Island get one from the frame (island)
       const media = (x, k = x.kind || cs.frame || 'phone') => {
         const el = /\.mp4$/.test(x.src) ? `<video src="${x.src}"${x.poster ? ` poster="${x.poster}"` : ''} muted loop autoplay playsinline preload="metadata"></video>` : `<img src="${x.src}" alt="${esc(x.alt || '')}" loading="lazy">`
+        if (k === 'phone') return `<div class="cs-phone"><div class="dv"><i class="hw a"></i><i class="hw b"></i><i class="hw c"></i><i class="hw d"></i><div class="bz"><div class="scr">${el}</div>${(x.island ?? cs.island) ? '<i class="isl"></i>' : ''}</div></div></div>`
         return `<div class="cs-${k}">${el}</div>`
       }
       const kindOf = x => x.kind || cs.frame || 'phone'
@@ -301,8 +363,10 @@
         ? `<div class="cs-stage two k-${kindOf(x)}"><div>${media(x)}${x.l1 ? `<span>${esc(x.l1)}</span>` : ''}</div><div>${media({ ...x, src: x.src2 })}${x.l2 ? `<span>${esc(x.l2)}</span>` : ''}</div></div>`
         : `<div class="cs-stage k-${kindOf(x)}${extra}">${media(x)}</div>`
       const say = x => x.h ? `<div class="tx"><h4>${esc(x.h)}</h4>${[].concat(x.p).map(t => `<p>${esc(t)}</p>`).join('')}</div>` : `<p>${esc(x.p)}</p>`
-      const head = b => b.h && b.type !== 'text' ? `<h3 class="cs-h">${esc(b.h)}</h3>` : ''
-      if (cs.facts) h += `<div class="cs-meta">${cs.facts.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>`
+      const head = b => (b.label ? `<p class="cs-lab">/ ${esc(b.label)}</p>` : '') + (b.h && b.type !== 'text' ? `<h3 class="cs-h">${esc(b.h)}</h3>` : '')
+      const role = cs.role || (cs.facts && (cs.facts.find(([k]) => k === 'My role') || [])[1])
+      const list = (t, xs) => xs && xs.length ? `<p class="cs-lab">/ ${t}</p><ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''
+      h += `<div class="cs-ov"><div class="l">${list('What I did', cs.did)}${list('Tools', cs.tools)}</div><div class="r"><h4>Overview</h4>${(cs.overview || it.brief || [it.body]).map(t => `<p>${esc(t)}</p>`).join('')}${role ? `<h4>My role</h4><p>${esc(role)}</p>` : ''}</div></div>`
       cs.blocks.forEach(b => {
         h += `<section class="cs-b b-${b.type}">` + head(b)
         if (b.type === 'text') h += `<div class="cs-text"><h3>${esc(b.h)}</h3><div>${b.p.map(t => `<p>${esc(t)}</p>`).join('')}</div></div>`

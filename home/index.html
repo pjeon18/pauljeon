@@ -7,7 +7,7 @@
 <meta name="description" content="Paul Jeon — product and engineering. Projects, work, and case studies." />
 <meta property="og:title" content="Paul Jeon" />
 <meta property="og:image" content="https://pauljeon.org/classic/og.png" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700;800&family=Inter+Tight:wght@300;500;600;700;800&family=Instrument+Serif&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700;800&family=Inter+Tight:wght@300;500;600;700;800&family=Instrument+Serif&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
 
 <style>
   /* Plain cards. The shader lives on the type: the name at the start and the
@@ -19,7 +19,7 @@
   html, body { margin:0; background:#fff; font-family:Inter, sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; }
   canvas#gl { position:fixed; inset:0; width:100vw; height:100vh; z-index:2; pointer-events:none; }
   html, body { overscroll-behavior-x:none; }
-  .nav { position:fixed; left:3vw; right:3vw; top:22px; display:flex; justify-content:space-between; z-index:10; font:500 var(--S)/1 Inter; letter-spacing:.06em; text-transform:uppercase; }
+  .nav { position:absolute; left:3vw; right:3vw; top:22px; display:flex; justify-content:space-between; z-index:10; font:500 var(--S)/1 Inter; letter-spacing:.06em; text-transform:uppercase; }
   .nav .who { opacity:0; transition:opacity .5s; font-weight:600; }
   .nav .who.on { opacity:1; }
   .nav .r { display:flex; gap:26px; }
@@ -163,7 +163,7 @@
     html.l-editorial .grid .card.small .slot { height:min(64vw, 280px); }
   }
   /* the top bar sits on a soft white so the tiles pass under it cleanly */
-  .nav::before { content:''; position:fixed; left:0; right:0; top:0; height:64px; z-index:-1; background:linear-gradient(#fff 55%, rgba(255,255,255,0)); pointer-events:none; }
+  .nav::before { display:none; content:''; position:fixed; left:0; right:0; top:0; height:64px; z-index:-1; background:linear-gradient(#fff 55%, rgba(255,255,255,0)); pointer-events:none; }
   .grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:1.6vw; row-gap:5vh; }
   .end { position:relative; margin:22vh -3vw 0; padding:0 3vw 28px; background:linear-gradient(#fff 30%, #eef0f3); }
   .end .top { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; }
@@ -220,8 +220,8 @@
   <div class="now out" id="now"><span class="row"><span class="t" id="nowT"></span></span><span class="row"><span class="m" id="nowM"></span></span></div>
 <script src="data.js"></script>
 <script src="cs.js"></script>
-<script src="cases.js?v=5"></script>
-<script src="detail2.js?v=24"></script>
+<script src="cases.js?v=7"></script>
+<script src="detail2.js?v=26"></script>
 <script>
 const LOOK = {   // the site's card thumbnail, the loop that plays on hover, the colour, the kind of work
   'homework-helper': ['m/homework-helper-thumb.webp', 'm/homework-helper-loop.mp4', '#FF7A1A', 'Product design'],
@@ -250,7 +250,7 @@ const BRIEF = {
   pathways: ['A five-question quiz turns a kid into a specific Harvard student.', 'Then the family walks that student’s day on campus, with a stamp card for every stop.', 'Four ideas narrowed to one, tested with families in Harvard Yard. CS79 at Harvard, a team of three with Carolyn Dorantes and Kim Cortes-Martinez.'],
   tracker: ['In the Mac sound menu, connected and playing look the same.', 'Tracker draws each app as a cable plugged into the device it plays on. Moving Zoom to the speaker is one drag, and an unplugged cable pauses its app.', 'Built on a real cable simulation, with a cyberdeck edition.'],
   iso: ['Most dating apps are built around many conversations at once.', 'ISO allows one live conversation at a time, and you only keep talking if you both say yes.', 'I wrote the PRD, built the design system, and shipped the working prototype, 31 screens.'],
-  studdy: ['People already study with strangers: study-with-me videos, lofi radio, Discord voice rooms.', 'Studdy is a multiplayer study café. Real people, one shared 25/5 clock, and a room you furnish with focused minutes.', 'Product, design and engineering, solo. Shipped with real auth, live presence, and a server-verified economy, then field-tested.'],
+  studdy: ['I study better when other people are around. Studdy is a café you sit in with them. Everyone shares one clock, 25 minutes of work and then 5 of break, and every minute you focus earns a bean you can spend on your room.', 'I built it on my own, from the product to the code, with real accounts, live presence and an economy the server checks. Then two friends studied in it every day and kept finding things for me to fix.'],
   prepio: ['People job hunting rarely get to ask someone who does the job. Recorded advice can’t answer their question, and a booked one-on-one costs money and assumes they already know what to ask.', 'Prep is a live video app where recruiters and employees host sessions for people looking for jobs. Viewers ask their own questions, the room upvotes them, and anyone can attach a resume for feedback the host gives live.', 'Hosts verify their employer with a work email and build a following. Every session is saved as a recording, chaptered by the questions answered.', 'Product, design and engineering, solo, through seven versions from the PRD to the live prototype.'],
   'the-dot': ['On this site’s old homepage, a dot walked first-time visitors around the page.', 'The Dot turns it into onboarding with no buttons. Red while it moves, black while it waits on you, green when you can go.', 'It teaches its own rules on the first screen and leaves a trail you can tap to go back. Tested against Duolingo’s five questions, side by side.'],
   pokemaps: ['A daily puzzle: guess the Pokémon in-game location from a series of clues.', 'Five region packs, 373 locations, a new one every day.'],
@@ -318,8 +318,8 @@ const GLOW = {
   tracker: ['#d9e3f7', '#9fbdf2', '#efc4a6'], iso: ['#fde3c4', '#ff9f45', '#ffc58c'], studdy: ['#d6e8f6', '#efb6cb', '#a9d3ef'],
   prepio: ['#d3e5da', '#6fae88', '#c3d8cb'], 'the-dot': ['#efe3e1', '#e79f94', '#a8d8bb'], pokemaps: ['#e2edd6', '#9fcf7f', '#efc98b'], pokefinder: ['#dcecd4', '#86c46f', '#f2c4b6'], island: ['#d8e5f3', '#7ea8d8', '#cfe7d6'],
 }
-const DEV = { 'homework-helper': 'phonev', 'core-zone': 'full', 'order-dial': 'phonev', pickup: 'icon', 'event-countdowns': 'full', 'queue-blocks': 'phone', 'iso-redesign': 'phone', pathways: 'winv', iso: 'full', tracker: 'panel', studdy: 'logo', prepio: 'icon', 'the-dot': 'winv', pokemaps: 'pic', pokefinder: 'pic', island: 'pic' }
-const MEDIA = { 'core-zone': 'm/dev/core-zone.mp4', pickup: 'm/dev/pickup-icon.svg', prepio: 'm/dev/prep-icon.svg', 'event-countdowns': 'm/dev/event-countdowns-sticker.mp4', pathways: 'm/dev/pathways-stamp.mp4', iso: 'm/dev/iso-logo.mp4', 'the-dot': 'm/dev/the-dot.mp4', studdy: 'm/dev/studdy-logo.webp' }
+const DEV = { 'homework-helper': 'full', 'core-zone': 'full', 'order-dial': 'phonev', pickup: 'icon', 'event-countdowns': 'full', 'queue-blocks': 'phone', 'iso-redesign': 'phone', pathways: 'winv', iso: 'full', tracker: 'panel', studdy: 'logo', prepio: 'icon', 'the-dot': 'winv', pokemaps: 'pic', pokefinder: 'pic', island: 'pic' }
+const MEDIA = { 'homework-helper': 'm/dev/robo-loop.mp4', 'core-zone': 'm/dev/core-zone.mp4', pickup: 'm/dev/pickup-icon.svg', prepio: 'm/dev/prep-icon.svg', 'event-countdowns': 'm/dev/event-countdowns-sticker.mp4', pathways: 'm/dev/pathways-stamp.mp4', iso: 'm/dev/iso-logo.mp4', 'the-dot': 'm/dev/the-dot.mp4', studdy: 'm/dev/studdy-logo.webp' }
 // a touch deeper and richer than the listed colours, so the palest tiles still read against the white page
 function deepen(hex, dl = 0.045, ks = 1.18) {
   const n = parseInt(hex.slice(1), 16), R = (n >> 16) / 255, G = (n >> 8 & 255) / 255, B = (n & 255) / 255
@@ -723,10 +723,10 @@ function openCard(i) {
   const d = Math.abs(centreOf(i) - x); goTo(i); setTimeout(go, d > 40 ? 650 : 0)
 }
 </script>
-<div id="cur" aria-hidden="true"><span>View project</span></div>
+<div id="cur" aria-hidden="true"></div>
 <style>
-  /* the cursor: a thin ring that inverts what it's over, stretches the way it moves, grows on links,
-     tightens on press, and becomes a labelled pill over a project tile */
+  /* the cursor: a thin ring that inverts what it's over and stretches the way it moves; over anything
+     clickable (links, buttons, project tiles) it closes into a small solid black dot, and tightens on press */
   @media (hover:hover) and (pointer:fine) {
     html.has-cur, html.has-cur * { cursor:none !important; }
     html.has-cur iframe { cursor:auto !important; }
@@ -734,12 +734,9 @@ function openCard(i) {
       display:grid; place-items:center; pointer-events:none; opacity:0; will-change:transform;
       transition:width .38s cubic-bezier(.2,1.3,.4,1), height .38s cubic-bezier(.2,1.3,.4,1), background-color .2s, border-color .2s, opacity .3s; }
     #cur.on { opacity:1; }
-    #cur.big { width:54px; height:54px; }
     #cur.down { width:26px; height:26px; }
-    #cur.big.down { width:44px; height:44px; }
-    #cur span { font:500 11px/1 Inter, sans-serif; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; color:var(--ink); opacity:0; transition:opacity .1s ease-out; }
-    #cur.label { width:146px; height:38px; background:#fff; border:1px solid var(--ink); mix-blend-mode:normal; }
-    #cur.label span { opacity:1; transition:opacity .2s ease-out .12s; }
+    #cur.hot { width:16px; height:16px; background-color:var(--ink); border-color:var(--ink); mix-blend-mode:normal; box-shadow:0 0 0 1.5px rgba(255,255,255,.9); }
+    #cur.hot.down { width:12px; height:12px; }
   }
   @media not ((hover:hover) and (pointer:fine)) { #cur { display:none; } }
 </style>
@@ -750,8 +747,7 @@ function openCard(i) {
   const c = document.getElementById('cur'); let x = -100, y = -100, cx = -100, cy = -100, sx = 1, ang = 0
   const CLICK = 'a, button, .v, #name, .nav .r > *, .pane .back, #me .pic, #gallery figure, #view, #ch .close, #ch .go, #ch .local [data-go], video[controls]'
   addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; if (!c.classList.contains('on')) { cx = x; cy = y } c.classList.add('on'); const t = e.target
-    const tile = !!(t.closest && t.closest('.grid .card'))
-    c.classList.toggle('label', tile); c.classList.toggle('big', !tile && !!(t.closest && t.closest(CLICK))) }, { passive: true })
+    c.classList.toggle('hot', !!(t.closest && t.closest(CLICK + ', .grid .card'))) }, { passive: true })
   addEventListener('pointerdown', () => c.classList.add('down')); addEventListener('pointerup', () => c.classList.remove('down'))
   document.addEventListener('pointerleave', () => c.classList.remove('on'))
   // over an embedded page the browser's own cursor takes over, so the ring steps aside
@@ -765,12 +761,11 @@ function openCard(i) {
     const dt = Math.min(4, (now - lt) / 16.67); lt = now
     const k = 1 - Math.pow(1 - 0.42, dt)
     const dx = (x - cx) * k, dy = (y - cy) * k; cx += dx; cy += dy
-    const v = Math.hypot(dx, dy) / Math.max(dt, .25), pill = c.classList.contains('label')
+    const v = Math.hypot(dx, dy) / Math.max(dt, .25), pill = c.classList.contains('hot')
     const want = pill ? 1 : 1 + Math.min(v / 55, 0.42)
     sx += (want - sx) * (1 - Math.pow(1 - 0.3, dt))
     if (v > 0.6 && !pill) ang = Math.atan2(dy, dx)
     c.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) rotate(${pill ? 0 : ang}rad) scaleX(${sx.toFixed(3)}) scaleY(${(1 / Math.sqrt(sx)).toFixed(3)})`
-    c.firstChild.style.transform = pill ? '' : `scaleX(${(1 / sx).toFixed(3)})`
     requestAnimationFrame(loop)
   })()
 })()
