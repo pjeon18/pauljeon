@@ -17,6 +17,10 @@ html, body { margin: 0; height: 100%; background: #ECEAE3; font-family: var(--bo
 /* on a real phone the app fills the screen; in a short window (a laptop, or the portfolio's embed) it stays a phone and only gets shorter */
 @media (max-width: 420px) { #stage { padding: 0; } #phone { width: 100vw; height: 100dvh; border-radius: 0; } }
 @media (min-width: 421px) and (max-height: 900px) { #stage { padding: 12px 0; } #phone { height: calc(100dvh - 24px); } }
+/* ?bare: the portfolio draws the phone around this frame, so the app fills it edge to edge */
+html.bare, html.bare body { background: #fff; }
+html.bare #stage { padding: 0; }
+html.bare #phone { width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; }
 #status { position: absolute; left: 0; right: 0; top: 0; height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 14px 30px 0; font: 800 16px var(--body); z-index: 5; pointer-events: none; }
 #status i { width: 26px; height: 12px; border-radius: 4px; background: var(--ink); }
 #screens { position: absolute; inset: 0; }

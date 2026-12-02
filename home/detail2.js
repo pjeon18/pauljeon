@@ -110,6 +110,7 @@
   @media (max-width:820px) {
     #ch .moments { grid-template-columns:repeat(2, minmax(0, 1fr)); }
     #ch .demo { height:78vh; margin-left:-2vw; margin-right:-2vw; border-radius:22px; }
+    #ch .demo.ph { height:auto; margin-left:0; margin-right:0; border-radius:0; }
     #ch .body { padding-left:5vw; padding-right:5vw; }
   }
   /* the case study: one template for every flagship (data in cases.js), read inside the project page */
@@ -209,6 +210,12 @@
   #ch .cs-try { margin-top:16vh; }
   #ch .cs-try h3 { margin:0; font:600 clamp(28px, 2.6vw, 42px)/1.12 Inter, sans-serif; letter-spacing:-.03em; color:#1d1d1f; }
   #ch .cs-try .demo { margin-top:5vh; }
+  /* a prototype that renders bare (?bare) gets a real phone: the same bezel as the moments phones, on the white page, as tall as the window allows */
+  #ch .demo.ph { height:auto; margin:5vh 0 0; padding:0; border-radius:0; overflow:visible; background:none; box-shadow:none; display:grid; justify-items:center; }
+  #ch .demo.ph .mph { width:min(100%, 470px, calc(94vh * 422 / 876)); aspect-ratio:422 / 876; box-sizing:border-box; padding:4.8%; border-radius:16.5% / 8%; background:#050505; box-shadow:0 0 0 1px #2a2a2c, 0 0 0 2px #77777c, 0 0 0 3px #2c2c2e, 0 50px 90px -50px rgba(0,0,0,.5); }
+  #ch .demo.ph .scr { position:relative; width:100%; height:100%; border-radius:13.5% / 6.3%; overflow:hidden; background:#fff; }
+  #ch .demo.ph .isl { position:absolute; top:1.7%; left:50%; width:33%; height:3.6%; transform:translateX(-50%); border-radius:99px; background:#000; pointer-events:none; }
+  #ch .demo.ph::before { display:none; }
   /* merchandise and marketing work: photographs in a grid, a proof beside its finished product, proofs as sheets, long emails in windows */
   #ch .cs-photos { display:grid; grid-template-columns:repeat(var(--n, 4), minmax(0, 1fr)); gap:1.1vw; }
   #ch .cs-photos figure { margin:0; aspect-ratio:3/4; border-radius:18px; overflow:hidden; background:var(--tint); }
@@ -484,7 +491,9 @@
         if (b.credit) h += `<p class="cs-note">${esc(b.credit)}</p>`
         h += `</section>`
       })
-      if (it.live) h += `<div class="cs-try"><h3>Try it</h3><div class="demo"><iframe title="${esc(it.title)} prototype" data-src="${it.live}" allow="autoplay; clipboard-write"></iframe></div></div>`
+      if (it.live) h += `<div class="cs-try"><h3>Try it</h3>${it.bare
+        ? `<div class="demo ph"><div class="mph"><div class="scr"><iframe title="${esc(it.title)} prototype" data-src="${it.live}" allow="autoplay; clipboard-write"></iframe><i class="isl"></i></div></div></div>`
+        : `<div class="demo"><iframe title="${esc(it.title)} prototype" data-src="${it.live}" allow="autoplay; clipboard-write"></iframe></div>`}</div>`
       if (cs.credit) h += `<p class="credit">${cs.credit}</p>`
     }
     // the working prototype, already loaded, before the long read (Queue Blocks and the ISO redesign carry theirs inside the case study)

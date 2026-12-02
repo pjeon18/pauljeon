@@ -70,7 +70,7 @@
   .card .dev.phonev .isl { position:absolute; top:1.4cqh; left:50%; width:15.6cqh; height:4.5cqh; transform:translateX(-50%); border-radius:3cqh; background:#000; }
   /* an app icon on its own (Pick Up) */
   .card .dev.icon { width:44cqh; top:50%; transform:translate(-50%, -50%); filter:drop-shadow(0 26px 34px rgba(28,52,228,.28)) drop-shadow(0 3px 6px rgba(10,24,144,.18)); }
-  .p-prepio .art { background:linear-gradient(rgba(10,30,20,.15), rgba(10,30,20,.15)), url(m/dev/prep-bg.jpg) center / cover no-repeat !important; }   /* a street crossing behind the icon, dimmed 15% */
+  .p-prepio .art { background:linear-gradient(rgba(10,30,20,.3), rgba(10,30,20,.3)), url(m/dev/prep-bg.jpg) center / cover no-repeat !important; }   /* a street crossing behind the icon, dimmed 30% */
   .card.p-prepio .dev.icon { filter:drop-shadow(0 26px 34px rgba(15,92,59,.28)) drop-shadow(0 3px 6px rgba(8,60,38,.18)); }
   .card:hover .dev.icon { transform:translate(-50%, -50%) translateY(-8px); }
   .card .dev.win { width:min(84cqw, 128cqh); top:21cqh; }
@@ -224,7 +224,7 @@
 <script src="data.js"></script>
 <script src="cs.js"></script>
 <script src="cases.js?v=11"></script>
-<script src="detail2.js?v=32"></script>
+<script src="detail2.js?v=33"></script>
 <script>
 const LOOK = {   // the site's card thumbnail, the loop that plays on hover, the colour, the kind of work
   'homework-helper': ['m/homework-helper-thumb.webp', 'm/homework-helper-loop.mp4', '#FF7A1A', 'Product design'],
@@ -241,7 +241,8 @@ const LOOK = {   // the site's card thumbnail, the loop that plays on hover, the
   pokemaps: ['m/faces/pokemaps.webp', null, '#B88A00', 'Game'], pokefinder: ['m/dev/pokefinder.webp', null, '#E3350D', 'Game'], island: ['m/dev/island.webp', null, '#1D4A7C', 'Game'], onapsis: ['m/onapsis.webp', null, '#0E6A6A', 'GTM engineering'],
 }
 const SHORT = { 'harvard-shop': 'Merchandise, art proofs and email campaigns for a student-run store.', 'homework-helper': 'A homework helper that makes kids think before the AI answers.', 'core-zone': 'A 3D flying and building game for the browser.', 'order-dial': 'A McDonald’s ordering concept built around a dial.', pickup: 'A ride-sharing app for a group of friends.', 'event-countdowns': 'An Instagram concept for posts with an end date.', 'queue-blocks': 'A redesign of the Spotify queue.', 'iso-redesign': 'The second version of ISO, redesigned end to end.', pathways: 'A campus-visit app for families, built in CS79.', tracker: 'A redesign of the Mac sound menu.', lila: 'Account intelligence for enterprise sales.', 'the-dot': 'An onboarding flow navigated by a single dot.', studdy: 'A live multiplayer study app.', prepio: 'Live career office hours.', iso: 'A real-time dating app, from PRD to prototype.', pokemaps: 'A daily location-guessing puzzle.', pokefinder: 'A Pokémon guessing game against the clock.', island: 'A Pokémon island that grows while you study.', onapsis: 'A scored lead pipeline for a BDR team.' }
-const LIVE = { 'homework-helper': 'homework-helper/', 'core-zone': 'https://pauljeon.org/strata/', 'order-dial': 'order-dial/', pickup: 'pickup/?demo', 'event-countdowns': 'event-countdowns/', 'queue-blocks': 'queue-blocks/', 'iso-redesign': 'https://pauljeon.org/classic/iso-chromatic/', tracker: 'https://pauljeon.org/tracker/', 'the-dot': 'https://pauljeon.org/dot-onboarding/', studdy: 'https://pauljeon.org/studdy/', prepio: 'https://pauljeon.org/prep-io/?demo', iso: 'https://pauljeon.org/iso-prototype/', pokemaps: 'https://pauljeon.org/pokemaps/', pokefinder: 'https://pauljeon.org/pokefinder/', island: 'https://pauljeon.org/island/' }
+const LIVE = { 'homework-helper': 'homework-helper/?bare', 'core-zone': 'https://pauljeon.org/strata/', 'order-dial': 'order-dial/', pickup: 'pickup/?demo', 'event-countdowns': 'event-countdowns/', 'queue-blocks': 'queue-blocks/', 'iso-redesign': 'https://pauljeon.org/classic/iso-chromatic/', tracker: 'https://pauljeon.org/tracker/', 'the-dot': 'https://pauljeon.org/dot-onboarding/', studdy: 'https://pauljeon.org/studdy/', prepio: 'https://pauljeon.org/prep-io/?demo', iso: 'https://pauljeon.org/iso-prototype/', pokemaps: 'https://pauljeon.org/pokemaps/', pokefinder: 'https://pauljeon.org/pokefinder/', island: 'https://pauljeon.org/island/' }
+const BARE = { 'homework-helper': true }   // prototypes that render edge to edge, so the case study draws the phone around them
 const SITE = { 'harvard-shop': ['theharvardshop.com', 'https://www.theharvardshop.com/'] }   // a real store or company site, opened in a new tab
 // the brief: about a minute of context before the full case study (all of it from the site's own copy)
 const BRIEF = {
@@ -311,7 +312,7 @@ const STORY = {
     ],
   },
 }
-WORK.forEach(it => { const [thumb, , acc] = LOOK[it.id]; Object.assign(it, { tile: thumb, kind: 'cover', acc, tint: tint(acc), short: SHORT[it.id], live: LIVE[it.id], site: SITE[it.id], brief: BRIEF[it.id], moments: MOMENTS[it.id], story: STORY[it.id] }) })
+WORK.forEach(it => { const [thumb, , acc] = LOOK[it.id]; Object.assign(it, { tile: thumb, kind: 'cover', acc, tint: tint(acc), short: SHORT[it.id], live: LIVE[it.id], bare: BARE[it.id], site: SITE[it.id], brief: BRIEF[it.id], moments: MOMENTS[it.id], story: STORY[it.id] }) })
 const jobs = meta
 ROLES.forEach(([id, role, org, yr]) => jobs.insertAdjacentHTML('beforeend', `<span class="${id ? 'v' : 'p'}"${id ? ` data-id="${id}"` : ''}><b>${org}</b><span class="k">${role}</span>${yr ? `<i>${yr}</i>` : ''}</span>`))
 jobs.querySelectorAll('.v[data-id]').forEach(v => v.onclick = () => { if (Chapter.isOpen()) return; const it = WORK.find(w => w.id === v.dataset.id); const pj = PROJ.indexOf(it); if (pj >= 0) { goTo(pj); setTimeout(() => openCard(pj), 750); return }   /* a role with its own tile (The Harvard Shop) opens from the tile */
