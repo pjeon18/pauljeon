@@ -180,6 +180,7 @@
   #ch .cs-pair.n4 { grid-template-columns:repeat(4, 1fr); }
   #ch .cs-pair.n3 .cs-stage, #ch .cs-pair.n4 .cs-stage { padding:5vh 1.6vw; }
   #ch .cs-pair.n4 figcaption, #ch .cs-pair.n3 figcaption { font-size:16px; }
+  #ch .cs-pair.cs-first { margin:7vh 0 9vh; }
   #ch .cs-row .tx h4 { margin:0 0 14px; font:600 clamp(22px, 1.9vw, 30px)/1.2 Inter, sans-serif; letter-spacing:-.025em; color:#1d1d1f; }
   #ch .cs-row .tx p, #ch .cs-tabs .tx p { margin:0 0 .8em; font:500 clamp(17px, 1.3vw, 20px)/1.55 Inter, sans-serif; letter-spacing:0; color:#424245; }
   #ch .cs-tabs .tx h4 { margin:0 0 14px; font:600 clamp(24px, 2.2vw, 36px)/1.25 Inter, sans-serif; letter-spacing:-.025em; color:#1d1d1f; }
@@ -436,7 +437,7 @@
     const nxt = hooks.nextItem ? hooks.nextItem() : null
     const cs0 = tpl ? CASES[it.id] : null
     let h = `<div class="facts"><span><b>${esc(it.title)}</b></span><span>${esc(it.area)}</span><span>${esc(it.disc)}</span><span>${esc(it.year)}</span></div>
-      <p class="lead"><em>${esc(it.title)}.</em> ${esc((cs0 && cs0.lead) || it.head)}</p>`
+      <p class="lead"><em>${esc(it.title)}.</em> ${esc((cs0 && cs0.lead) || it.head)}</p>${cs0 && cs0.first ? '<!--cs-first-->' : ''}`
     h += `<div class="brief">${((cs0 && cs0.overview) || it.brief || [it.body]).map(t => `<p>${esc(t)}</p>`).join('')}${cs0 && cs0.points ? `<ul class="cs-pts">${cs0.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</div>`
     if (hooks.heroArt && FILM[it.id]) h += `<div class="filmp"><video class="film2" src="${FILM[it.id]}" playsinline controls preload="metadata"></video></div>`
     // the case study, in the same template for every flagship (cases.js); it takes the place of the separate full case study
@@ -459,6 +460,8 @@
       // [[$8,623,280]] in a paragraph marks a figure that counts up when it is reached
       const nm = t => esc(t).replace(/\[\[(.+?)\]\]/g, '<b class="num">$1</b>')
       const head = b => b.h && b.type !== 'text' ? `<h3 class="cs-h">${esc(b.h)}</h3>` : ''
+      // first: a few screens straight under the lead, so the product is seen before the overview
+      if (cs.first) h = h.replace('<!--cs-first-->', `<div class="cs-pair cs-first n${cs.first.length}">${cs.first.map(x => `<figure>${stage(x)}</figure>`).join('')}</div>`)
       if (cs.facts) h += `<div class="cs-meta">${cs.facts.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>`
       cs.blocks.forEach(b => {
         h += `<section class="cs-b b-${b.type}">` + head(b)
