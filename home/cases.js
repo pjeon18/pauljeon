@@ -46,7 +46,7 @@ window.CASES = {
         { src: 'm/shop/proof-sunglasses.webp', t: 'Sunglasses', d: 'Anthem Branding' },
         { src: 'm/shop/proof-tumbler.webp', t: 'Nova tumbler', d: 'MCM' },
         { src: 'm/shop/proof-bear.webp', t: 'Traditional bear', d: 'MCM' } ] },
-      { type: 'text', stack: true, h: 'Procurement', p: ['As procurement manager, The Harvard Shop was able to increase margins to a record 60% for FY25, with OOS (Out-of-Stock) orders and refunds at an all time low.'] },
+      { type: 'text', stack: true, big: true, h: 'Procurement', p: ['As procurement manager, The Harvard Shop was able to increase margins to a record [[60%]] for FY25, with OOS (Out-of-Stock) orders and refunds at an all time low.', 'From February 2023 to February 2025, the store made [[$8,623,280]] in net sales from [[151,425]] orders, [[403,807]] items and [[1,698]] product variants.'] },
       { type: 'cards', n: 3, h: 'How I managed ordering', items: [
         { t: 'Receiving', d: 'All of the shop’s receiving, about 500 purchase orders. Each delivery was checked against its purchase order and the vendor’s invoice before the stock went on sale.' },
         { t: 'Weekly replenishment', d: 'Sales were refreshed from the point-of-sale system every week, and the products closest to running out were ordered first.' },
@@ -71,7 +71,7 @@ window.CASES = {
         { src: 'm/shop/d-h-adams.webp', alt: 'Adams House gate' }, { src: 'm/shop/d-h-dunster.webp', alt: 'Dunster House tower' }, { src: 'm/shop/d-h-pfoho.webp', alt: 'Pforzheimer House tower' }, { src: 'm/shop/d-h-mather.webp', alt: 'Mather House tower' }, { src: 'm/shop/d-plate.webp', w: 2, alt: 'A Massachusetts licence plate reading Harvard' } ] },
       { type: 'photos', h: 'The tote bag and the tumbler', p: ['The Widener tumbler has made $20,734 in net sales and the campus tote bag $17,801.'], n: 3, art: true, items: [
         { src: 'm/shop/p-9249.webp', flush: true, alt: 'Illustrated tote bag' }, { src: 'm/shop/d-tumbler.webp', alt: 'Engraved tumbler' }, { src: 'm/shop/proof-tumbler.webp', alt: 'The tumbler’s art proof' } ] },
-      { type: 'mail', h: 'Email campaigns for the shop’s list', p: ['Each email is one long image built around a theme, such as a holiday sale, graduation or move-in week, with a section for every product it features.', 'Each one was made for web using Adobe Photoshop, and each section of the email had a unique trackable link via Klaviyo for tracking KPIs in our marketing campaign.'], note: 'Hover over an email to scroll through it, or tap it on a phone.', items: [
+      { type: 'mail', h: 'Email campaigns for the shop’s list', p: ['Each email is one long image built around a theme, such as a holiday sale, graduation or move-in week, with a section for every product it features.', 'Each one was made for web using Adobe Photoshop, and each section of the email had a unique trackable link via Klaviyo for tracking KPIs in our marketing campaign.', 'From February 2023 to February 2025, orders that came through Klaviyo made [[$220,304]] in net sales from [[3,331]] orders.'], note: 'Hover over an email to scroll through it, or tap it on a phone.', items: [
         { src: 'm/shop/email-1.webp', t: 'Fourth of July sale' },
         { src: 'm/shop/email-2.webp', t: 'Find a style for you' },
         { src: 'm/shop/email-3.webp', t: 'The Harvard Shop on film' },

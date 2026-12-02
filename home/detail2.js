@@ -262,6 +262,9 @@
   @media (min-width:761px) { #ch .cs-cards.n3 { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
   #ch .cs-say h3 { margin:0 0 4vh; font:600 clamp(28px, 2.6vw, 42px)/1.12 Inter, sans-serif; letter-spacing:-.03em; color:#1d1d1f; }
   #ch .cs-say p { margin:0 0 .9em; max-width:38em; font:500 clamp(17px, 1.3vw, 20px)/1.55 Inter, sans-serif; color:#424245; }
+  #ch .cs-say.lg p { max-width:none; margin-bottom:.7em; font:500 clamp(22px, 2vw, 32px)/1.32 Inter, sans-serif; letter-spacing:-.02em; color:#1d1d1f; }
+  #ch .num { display:inline-block; font-weight:600; color:#1d1d1f; font-variant-numeric:tabular-nums; transition:color .6s ease; }
+  #ch .num.done { color:#1c9a50; animation:csPop .55s cubic-bezier(.3, 1.5, .5, 1); }
   #ch .cs-say p:first-of-type { max-width:none; font:500 clamp(22px, 2vw, 32px)/1.32 Inter, sans-serif; letter-spacing:-.02em; color:#1d1d1f; }
   #ch .b-text + .b-photos > .cs-photos:first-child, #ch .b-text + .b-cards > .cs-h { margin-top:7vh; }
   #ch .cs-products b, #ch .cs-products dd, #ch .cs-rank em { font-variant-numeric:tabular-nums; }
@@ -446,11 +449,13 @@
       // the words beside a picture: one large sentence, or (with a heading, several paragraphs or points) a short paragraph and a few points
       const pts = xs => xs && xs.length ? `<ul class="cs-pts">${xs.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''
       const say = x => x.h || x.pts || Array.isArray(x.p) ? `<div class="tx">${x.h ? `<h4>${esc(x.h)}</h4>` : ''}${[].concat(x.p).map(t => `<p>${esc(t)}</p>`).join('')}${pts(x.pts)}</div>` : `<p>${esc(x.p)}</p>`
+      // [[$8,623,280]] in a paragraph marks a figure that counts up when it is reached
+      const nm = t => esc(t).replace(/\[\[(.+?)\]\]/g, '<b class="num">$1</b>')
       const head = b => b.h && b.type !== 'text' ? `<h3 class="cs-h">${esc(b.h)}</h3>` : ''
       if (cs.facts) h += `<div class="cs-meta">${cs.facts.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>`
       cs.blocks.forEach(b => {
         h += `<section class="cs-b b-${b.type}">` + head(b)
-        if (b.type === 'text' && b.stack) h += `<div class="cs-say"><h3>${esc(b.h)}</h3>${b.p.map(t => `<p>${esc(t)}</p>`).join('')}</div>`
+        if (b.type === 'text' && b.stack) h += `<div class="cs-say${b.big ? ' lg' : ''}"><h3>${esc(b.h)}</h3>${b.p.map(t => `<p>${nm(t)}</p>`).join('')}</div>`
         else if (b.type === 'text') h += `<div class="cs-text"><h3>${esc(b.h)}</h3><div>${b.p.map(t => `<p>${esc(t)}</p>`).join('')}${pts(b.pts)}</div></div>`
         if (b.type === 'quote') h += `<div class="cs-quote"><p>${esc(b.q)}</p>${b.by ? `<small>${esc(b.by)}</small>` : ''}</div>`
         if (b.type === 'pair') h += `<div class="cs-pair n${b.items.length}">${b.items.map(x => `<figure>${stage(x)}${x.cap ? `<figcaption>${esc(x.cap)}</figcaption>` : ''}</figure>`).join('')}</div>`
@@ -462,7 +467,7 @@
         if (b.type === 'table') h += `<div class="cs-table"><div class="tr th">${b.cols.map(c => `<span>${esc(c)}</span>`).join('')}</div>${b.rows.map(r => `<div class="tr">${r.map(c => `<span>${esc(c)}</span>`).join('')}</div>`).join('')}</div>`
         if (b.type === 'wide') h += `<div class="cs-wide">${b.p ? `<div class="tx">${b.p.map(t => `<p>${esc(t)}</p>`).join('')}${pts(b.pts)}</div>` : ''}${b.imgs.map(x => `<div class="${x.strip ? 'strip' : ''}"><img src="${x.src}" alt="${esc(x.alt || '')}" loading="lazy"></div>`).join('')}</div>`
         // photos: a grid of photographs (w: 2 for a landscape; art: artwork shown whole on a mat); b.tx puts the paragraph first
-        const tx = b => b.p && ['photos', 'match', 'sheets', 'mail', 'products', 'rank', 'wall'].includes(b.type) ? `<div class="tx">${b.p.map(t => `<p>${esc(t)}</p>`).join('')}${pts(b.pts)}</div>` : ''
+        const tx = b => b.p && ['photos', 'match', 'sheets', 'mail', 'products', 'rank', 'wall'].includes(b.type) ? `<div class="tx">${b.p.map(t => `<p>${nm(t)}</p>`).join('')}${pts(b.pts)}</div>` : ''
         h += tx(b)
         if (b.link) h += `<p class="cs-link"><a href="${b.link[1]}" target="_blank" rel="noopener">${esc(b.link[0])} ↗</a></p>`
         if (b.type === 'stats') h += `<div class="cs-stats">${b.items.map(x => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`
@@ -694,6 +699,7 @@
         requestAnimationFrame(step) }
       const once = (els, fn, opt) => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); fn(e.target) } }), opt); els.forEach(el => io.observe(el)) }
       once(scroller.querySelectorAll('.cs-products figcaption'), f => { count(f.querySelector('b'), 1600, true); f.querySelectorAll('dd').forEach(d => count(d, 1200)) }, { threshold: .5 })
+      once(scroller.querySelectorAll('.num'), n => count(n, 1500, true), { threshold: 1, rootMargin: '0px 0px -8% 0px' })
       scroller.querySelectorAll('.cs-rank').forEach(r => r.classList.add('anim'))
       once(scroller.querySelectorAll('.cs-rank'), r => { r.classList.add('in'); r.querySelectorAll('em').forEach((e, i) => setTimeout(() => count(e, 900), i * 45)) }, { threshold: .12 })
       scroller.querySelectorAll('.cs-wall').forEach(w => w.classList.add('anim'))
