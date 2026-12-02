@@ -87,6 +87,9 @@
   .card .lab { margin-top:16px; font:500 14px/1.35 Inter; color:var(--ink); letter-spacing:-.005em; transition:opacity .4s; }
   .card .lab span { display:block; font-weight:400; color:var(--mute); }
   .card.away .lab { opacity:0; }
+  .card .lab a.ext { display:inline-block; margin-top:6px; color:var(--ink); text-decoration:underline; text-decoration-color:rgba(0,0,0,.25); text-underline-offset:3px; }
+  .card .lab a.ext:hover { text-decoration-color:currentColor; }
+  .card .lab a.ext i { font-style:normal; margin-left:4px; color:var(--mute); }
   .card.hid .slot { visibility:hidden; }
   /* the last thing on the row, pinned to its right edge */
   .grid .card { margin:0; }
@@ -231,13 +234,15 @@ const LOOK = {   // the site's card thumbnail, the loop that plays on hover, the
   'order-dial': ['m/order-dial-thumb.webp', 'm/order-dial-loop.mp4', '#DA291C', 'Product design'],
   'queue-blocks': ['m/faces/queue-blocks.webp', 'm/queue-blocks-loop.mp4', '#1ED760', 'Product design'],
   'iso-redesign': ['m/faces/iso-redesign.webp', 'm/iso-features-loop.mp4', '#6E56CF', 'Product design'], pathways: ['m/faces/pathways.webp', 'm/pathways-loop.mp4', '#D21F4F', 'Product design'],
+  'harvard-shop': ['m/dev/harvard-shop.mp4', null, '#A51C30', 'Merchandise'],
   tracker: ['m/faces/tracker.webp', 'm/tracker-loop.mp4', '#2F6FE4', 'Interaction'], lila: ['m/thumb-lila.webp', null, '#141414', 'GTM engineering'],
   'the-dot': ['m/faces/the-dot.webp', null, '#D9342B', 'Interaction'], studdy: ['m/faces/studdy.webp', null, '#C9741E', 'Product'],
   prepio: ['m/faces/prepio.webp', 'm/prepio-loop.mp4', '#1F6B47', 'Product'], iso: ['m/faces/iso.webp', 'm/iso-v1-loop.mp4', '#F07800', 'Product'],
   pokemaps: ['m/faces/pokemaps.webp', null, '#B88A00', 'Game'], pokefinder: ['m/dev/pokefinder.webp', null, '#E3350D', 'Game'], island: ['m/dev/island.webp', null, '#1D4A7C', 'Game'], onapsis: ['m/onapsis.webp', null, '#0E6A6A', 'GTM engineering'],
 }
-const SHORT = { 'homework-helper': 'A homework helper that makes kids think before the AI answers.', 'core-zone': 'A 3D flying and building game for the browser.', 'order-dial': 'A McDonald’s ordering concept built around a dial.', pickup: 'A ride-sharing app for a group of friends.', 'event-countdowns': 'An Instagram concept for posts with an end date.', 'queue-blocks': 'A redesign of the Spotify queue.', 'iso-redesign': 'The second version of ISO, redesigned end to end.', pathways: 'A campus-visit app for families, built in CS79.', tracker: 'A redesign of the Mac sound menu.', lila: 'Account intelligence for enterprise sales.', 'the-dot': 'An onboarding flow navigated by a single dot.', studdy: 'A live multiplayer study app.', prepio: 'Live career office hours.', iso: 'A real-time dating app, from PRD to prototype.', pokemaps: 'A daily location-guessing puzzle.', pokefinder: 'A Pokémon guessing game against the clock.', island: 'A Pokémon island that grows while you study.', onapsis: 'A scored lead pipeline for a BDR team.' }
+const SHORT = { 'harvard-shop': 'Merchandise, art proofs and email campaigns for a student-run store.', 'homework-helper': 'A homework helper that makes kids think before the AI answers.', 'core-zone': 'A 3D flying and building game for the browser.', 'order-dial': 'A McDonald’s ordering concept built around a dial.', pickup: 'A ride-sharing app for a group of friends.', 'event-countdowns': 'An Instagram concept for posts with an end date.', 'queue-blocks': 'A redesign of the Spotify queue.', 'iso-redesign': 'The second version of ISO, redesigned end to end.', pathways: 'A campus-visit app for families, built in CS79.', tracker: 'A redesign of the Mac sound menu.', lila: 'Account intelligence for enterprise sales.', 'the-dot': 'An onboarding flow navigated by a single dot.', studdy: 'A live multiplayer study app.', prepio: 'Live career office hours.', iso: 'A real-time dating app, from PRD to prototype.', pokemaps: 'A daily location-guessing puzzle.', pokefinder: 'A Pokémon guessing game against the clock.', island: 'A Pokémon island that grows while you study.', onapsis: 'A scored lead pipeline for a BDR team.' }
 const LIVE = { 'homework-helper': 'homework-helper/', 'core-zone': 'https://pauljeon.org/strata/', 'order-dial': 'order-dial/', pickup: 'pickup/?demo', 'event-countdowns': 'event-countdowns/', 'queue-blocks': 'queue-blocks/', 'iso-redesign': 'https://pauljeon.org/classic/iso-chromatic/', tracker: 'https://pauljeon.org/tracker/', 'the-dot': 'https://pauljeon.org/dot-onboarding/', studdy: 'https://pauljeon.org/studdy/', prepio: 'https://pauljeon.org/prep-io/?demo', iso: 'https://pauljeon.org/iso-prototype/', pokemaps: 'https://pauljeon.org/pokemaps/', pokefinder: 'https://pauljeon.org/pokefinder/', island: 'https://pauljeon.org/island/' }
+const SITE = { 'harvard-shop': ['theharvardshop.com', 'https://www.theharvardshop.com/'] }   // a real store or company site, opened in a new tab
 // the brief: about a minute of context before the full case study (all of it from the site's own copy)
 const BRIEF = {
   'core-zone': ['Core Zone is a 3D flying game. A small core floats over an island sea, and you fly round it shooting blocks onto its faces.', 'Cover every open face and the layer seals, cements and scores, and each new layer is bigger than the last. Meteors and enemy planes try to crack it, so you shoot them down or build a protective layer first.', 'Four loadouts, a swoop that carries you to the next face, and a shockwave that clears the sky. Solo levels with stars, a daily run, Containment against bots, and online Versus with friends, on keyboard or touch.', 'Design and engineering, solo, in three.js. The film is rendered from the real game with scripted cameras.'],
@@ -266,7 +271,7 @@ const pad = n => String(n).padStart(2, '0')
 const JOBS = ['lila', 'onapsis']
 // the order on this page, mixed so phones never run back to back; the chapter's "Next" follows it too
 // the flagships lead (Prep third), then the rest; The Dot and Order Dial are no longer on the home page (their data stays)
-const ORDER = ['pickup', 'iso-redesign', 'prepio', 'homework-helper', 'core-zone', 'event-countdowns', 'queue-blocks', 'pathways', 'studdy', 'tracker', 'iso', 'pokemaps', 'pokefinder', 'island', 'lila', 'onapsis']
+const ORDER = ['pickup', 'harvard-shop', 'iso-redesign', 'prepio', 'homework-helper', 'core-zone', 'event-countdowns', 'queue-blocks', 'pathways', 'studdy', 'tracker', 'iso', 'pokemaps', 'pokefinder', 'island', 'lila', 'onapsis']
 WORK.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id))
 const PROJ = WORK.filter(w => !JOBS.includes(w.id) && ORDER.includes(w.id))
 // an equal grid, two to a row; the three Pokémon games close it as one row of three small tiles
@@ -275,8 +280,8 @@ const ROLES = [
   ['lila', 'Enterprise GTM Co-op', 'Lila Sciences', 'Now'],
   ['onapsis', 'AI GTM Intern', 'Onapsis', '2026'],
   [null, 'UI/UX Designer', 'Tech for Social Good', '2025'],
-  [null, 'Procurement Manager', 'The Harvard Shop', '2023–2025'],
-  [null, 'Marketing Analytics Intern', 'The Harvard Shop', '2023'],
+  ['harvard-shop', 'Procurement Manager', 'The Harvard Shop', '2023–2025'],
+  ['harvard-shop', 'Marketing Analytics Intern', 'The Harvard Shop', '2023'],
 ]
 const meta = document.getElementById('lists')
 const projRows = () => PROJ.forEach((it, i) => meta.insertAdjacentHTML('beforeend', `<span class="v" data-i="${i}"><b>${it.title}</b><span class="k">${LOOK[it.id][3]}</span><i>${it.year}</i></span>`))
@@ -306,10 +311,11 @@ const STORY = {
     ],
   },
 }
-WORK.forEach(it => { const [thumb, , acc] = LOOK[it.id]; Object.assign(it, { tile: thumb, kind: 'cover', acc, tint: tint(acc), short: SHORT[it.id], live: LIVE[it.id], brief: BRIEF[it.id], moments: MOMENTS[it.id], story: STORY[it.id] }) })
+WORK.forEach(it => { const [thumb, , acc] = LOOK[it.id]; Object.assign(it, { tile: thumb, kind: 'cover', acc, tint: tint(acc), short: SHORT[it.id], live: LIVE[it.id], site: SITE[it.id], brief: BRIEF[it.id], moments: MOMENTS[it.id], story: STORY[it.id] }) })
 const jobs = meta
 ROLES.forEach(([id, role, org, yr]) => jobs.insertAdjacentHTML('beforeend', `<span class="${id ? 'v' : 'p'}"${id ? ` data-id="${id}"` : ''}><b>${org}</b><span class="k">${role}</span>${yr ? `<i>${yr}</i>` : ''}</span>`))
-jobs.querySelectorAll('.v[data-id]').forEach(v => v.onclick = () => { if (Chapter.isOpen()) return; const it = WORK.find(w => w.id === v.dataset.id); Chapter.open(it, v, { targetRect: () => v.getBoundingClientRect(), nextItem: () => null, next: nxt => { const j = PROJ.indexOf(nxt); if (j >= 0) { tx = clamp(centreOf(j)); setTimeout(() => openCard(j), 750) } } }) })
+jobs.querySelectorAll('.v[data-id]').forEach(v => v.onclick = () => { if (Chapter.isOpen()) return; const it = WORK.find(w => w.id === v.dataset.id); const pj = PROJ.indexOf(it); if (pj >= 0) { goTo(pj); setTimeout(() => openCard(pj), 750); return }   /* a role with its own tile (The Harvard Shop) opens from the tile */
+  Chapter.open(it, v, { targetRect: () => v.getBoundingClientRect(), nextItem: () => null, next: nxt => { const j = PROJ.indexOf(nxt); if (j >= 0) { tx = clamp(centreOf(j)); setTimeout(() => openCard(j), 750) } } }) })
 // each project's light: three colours, soft blobs, a little grain (drawn small, shown large, so it stays soft)
 const GLOW = {
   'homework-helper': ['#fde9d6', '#ffb070', '#ffd9a8'],
@@ -318,8 +324,8 @@ const GLOW = {
   tracker: ['#d9e3f7', '#9fbdf2', '#efc4a6'], iso: ['#fde3c4', '#ff9f45', '#ffc58c'], studdy: ['#d6e8f6', '#efb6cb', '#a9d3ef'],
   prepio: ['#d3e5da', '#6fae88', '#c3d8cb'], 'the-dot': ['#efe3e1', '#e79f94', '#a8d8bb'], pokemaps: ['#e2edd6', '#9fcf7f', '#efc98b'], pokefinder: ['#dcecd4', '#86c46f', '#f2c4b6'], island: ['#d8e5f3', '#7ea8d8', '#cfe7d6'],
 }
-const DEV = { 'homework-helper': 'full', 'core-zone': 'full', 'order-dial': 'phonev', pickup: 'icon', 'event-countdowns': 'full', 'queue-blocks': 'phone', 'iso-redesign': 'phone', pathways: 'winv', iso: 'full', tracker: 'panel', studdy: 'logo', prepio: 'icon', 'the-dot': 'winv', pokemaps: 'pic', pokefinder: 'pic', island: 'pic' }
-const MEDIA = { 'homework-helper': 'm/dev/robo-loop.mp4', 'iso-redesign': 'm/dev/iso-redesign.mp4', 'core-zone': 'm/dev/core-zone.mp4', pickup: 'm/dev/pickup-icon.svg', prepio: 'm/dev/prep-icon.svg', 'event-countdowns': 'm/dev/event-countdowns-sticker.mp4', pathways: 'm/dev/pathways-stamp.mp4', iso: 'm/dev/iso-logo.mp4', 'the-dot': 'm/dev/the-dot.mp4', studdy: 'm/dev/studdy-logo.webp' }
+const DEV = { 'harvard-shop': 'full', 'homework-helper': 'full', 'core-zone': 'full', 'order-dial': 'phonev', pickup: 'icon', 'event-countdowns': 'full', 'queue-blocks': 'phone', 'iso-redesign': 'phone', pathways: 'winv', iso: 'full', tracker: 'panel', studdy: 'logo', prepio: 'icon', 'the-dot': 'winv', pokemaps: 'pic', pokefinder: 'pic', island: 'pic' }
+const MEDIA = { 'harvard-shop': 'm/dev/harvard-shop.mp4', 'homework-helper': 'm/dev/robo-loop.mp4', 'iso-redesign': 'm/dev/iso-redesign.mp4', 'core-zone': 'm/dev/core-zone.mp4', pickup: 'm/dev/pickup-icon.svg', prepio: 'm/dev/prep-icon.svg', 'event-countdowns': 'm/dev/event-countdowns-sticker.mp4', pathways: 'm/dev/pathways-stamp.mp4', iso: 'm/dev/iso-logo.mp4', 'the-dot': 'm/dev/the-dot.mp4', studdy: 'm/dev/studdy-logo.webp' }
 // a touch deeper and richer than the listed colours, so the palest tiles still read against the white page
 function deepen(hex, dl = 0.045, ks = 1.18) {
   const n = parseInt(hex.slice(1), 16), R = (n >> 16) / 255, G = (n >> 8 & 255) / 255, B = (n & 255) / 255
@@ -356,8 +362,8 @@ const cards = PROJ.map((it, i) => {
     : kind === 'logo' ? `<img class="dev logo" src="${MEDIA[it.id]}" alt="${it.title}">`
     : kind === 'icon' ? `<img class="dev icon" src="${MEDIA[it.id]}" alt="${it.title}">`
     : `<img class="dev ${kind}" src="m/dev/${it.id}.webp" alt="${it.title}">`
-  el.innerHTML = `<div class="slot"><div class="art" style="${kind === 'full' ? '' : `background-image:url(${glow(it.id, i)})`}">${media}</div></div><div class="lab">${it.title}<span>${it.short || ''}</span></div>`
-  el.onclick = () => openCard(i)
+  el.innerHTML = `<div class="slot"><div class="art" style="${kind === 'full' ? '' : `background-image:url(${glow(it.id, i)})`}">${media}</div></div><div class="lab">${it.title}<span>${it.short || ''}</span>${it.site ? `<a class="ext" href="${it.site[1]}" target="_blank" rel="noopener">${it.site[0]}<i>↗</i></a>` : ''}</div>`
+  el.onclick = e => { if (!e.target.closest('a.ext')) openCard(i) }
   grid.appendChild(el)
   return { el, slot: el.querySelector('.slot'), up: true }
 })

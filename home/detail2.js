@@ -209,7 +209,103 @@
   #ch .cs-try { margin-top:16vh; }
   #ch .cs-try h3 { margin:0; font:600 clamp(28px, 2.6vw, 42px)/1.12 Inter, sans-serif; letter-spacing:-.03em; color:#1d1d1f; }
   #ch .cs-try .demo { margin-top:5vh; }
+  /* merchandise and marketing work: photographs in a grid, a proof beside its finished product, proofs as sheets, long emails in windows */
+  #ch .cs-photos { display:grid; grid-template-columns:repeat(var(--n, 4), minmax(0, 1fr)); gap:1.1vw; }
+  #ch .cs-photos figure { margin:0; aspect-ratio:3/4; border-radius:18px; overflow:hidden; background:var(--tint); }
+  #ch .cs-photos figure.w2 { grid-column:span 2; aspect-ratio:auto; }
+  #ch .cs-photos img { display:block; width:100%; height:100%; object-fit:cover; }
+  #ch .cs-photos.art figure { background:#fff; box-shadow:inset 0 0 0 1px rgba(0,0,0,.07); }
+  #ch .cs-photos.art img { object-fit:contain; padding:9%; box-sizing:border-box; }
+  #ch .cs-photos.art figure.flush img { padding:0; object-fit:cover; }
+  #ch .cs-match { display:grid; grid-template-columns:1fr 1fr; gap:1.4vw; }
+  #ch .cs-match figure { margin:0; padding:1.4vw 1.4vw 0; border-radius:28px; background:var(--tint); }
+  #ch .cs-match .duo { display:grid; grid-template-columns:1fr 1fr; gap:1.1vw; }
+  #ch .cs-match .duo img { display:block; width:100%; aspect-ratio:3/4; border-radius:14px; object-fit:cover; }
+  #ch .cs-match .duo img:first-child { object-fit:contain; background:#fff; box-shadow:0 0 0 1px rgba(0,0,0,.05); }
+  #ch .cs-match figcaption { display:flex; justify-content:space-between; gap:16px; padding:18px 4px 22px; font:600 clamp(16px, 1.25vw, 19px)/1.3 Inter, sans-serif; letter-spacing:-.01em; color:#1d1d1f; }
+  #ch .cs-match figcaption span { font-weight:500; color:#6e6e73; text-align:right; }
+  #ch .cs-sheets { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:1.1vw; padding:1.4vw; border-radius:28px; background:#f5f5f7; }
+  #ch .cs-photos.sq figure { aspect-ratio:1; border-radius:14px; }
+  #ch .cs-photos.sq.art img { padding:7%; }
+  #ch .cs-masonry { columns:4; column-gap:1.1vw; }
+  #ch .cs-masonry img { display:block; width:100%; margin:0 0 1.1vw; border-radius:16px; break-inside:avoid; background:var(--tint); }
+  #ch .cs-logos { overflow:hidden; padding:1vw 0; -webkit-mask-image:linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image:linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+  #ch .cs-logos .run { display:flex; align-items:center; width:max-content; animation:csLogos 46s linear infinite; }
+  #ch .cs-logos:hover .run { animation-play-state:paused; }
+  #ch .cs-logos .run > * { flex:none; margin-right:clamp(44px, 5.4vw, 92px); }
+  #ch .cs-logos img { display:block; height:calc(clamp(22px, 2.2vw, 32px) * var(--k, 1)); width:auto; opacity:.86; }
+  #ch .cs-logos img[src$='.svg'] { filter:brightness(0); }
+  #ch .cs-logos span { font:800 clamp(16px, 1.6vw, 23px)/1 'Inter Tight', Inter, sans-serif; letter-spacing:.06em; text-transform:uppercase; color:#1d1d1f; opacity:.86; white-space:nowrap; }
+  @keyframes csLogos { to { transform:translateX(-50%); } }
+  @media (prefers-reduced-motion:reduce) { #ch .cs-logos .run { animation:none; } }
+  #ch .cs-b > .cs-logos:first-child { margin-top:4vh; }
+  #ch .cs-h + .cs-masonry, #ch .cs-h + .cs-logos { margin-top:5vh; }
+  #ch .cs-link { margin:18px 0 0; font:500 15px/1.4 Inter, sans-serif; } #ch .cs-link a { color:#1d1d1f; text-underline-offset:3px; }
+  @media (max-width:820px) { #ch .cs-masonry { columns:2; column-gap:2.4vw; } #ch .cs-masonry img { margin-bottom:2.4vw; border-radius:12px; } #ch .cs-photos.sq { grid-template-columns:repeat(3, 1fr); } }
+  #ch .cs-link { margin-bottom:5vh; }
+  #ch .cs-stats { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:1.1vw; }
+  #ch .cs-stats div { padding:2.2vw 2vw 2vw; border-radius:24px; background:#f5f5f7; }
+  #ch .cs-stats b { display:block; font:600 clamp(40px, 5.2vw, 84px)/1 'Inter Tight', Inter, sans-serif; letter-spacing:-.035em; color:#1d1d1f; }
+  #ch .cs-stats span { display:block; margin-top:14px; font:500 15px/1.4 Inter, sans-serif; color:#6e6e73; }
+  #ch .cs-products { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:1.1vw; }
+  #ch .cs-products figure { margin:0; border-radius:24px; overflow:hidden; background:#f5f5f7; }
+  #ch .cs-products img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 20%; }
+  #ch .cs-products figcaption { padding:1.6vw 1.6vw 1.4vw; }
+  #ch .cs-products h4 { margin:0; font:600 clamp(17px, 1.4vw, 21px)/1.25 Inter, sans-serif; color:#1d1d1f; }
+  #ch .cs-products h4 + span { display:block; margin-top:4px; font:500 15px/1.4 Inter, sans-serif; color:#6e6e73; }
+  #ch .cs-products b { display:block; margin:1.6vw 0 4px; font:600 clamp(34px, 3.6vw, 58px)/1 'Inter Tight', Inter, sans-serif; letter-spacing:-.03em; color:#1d1d1f; }
+  #ch .cs-products b + small { font:500 14px/1.3 Inter, sans-serif; color:#6e6e73; }
+  #ch .cs-products dl { margin:1.4vw 0 0; }
+  #ch .cs-products dl div { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-top:1px solid #dcdce0; font:500 15px/1.35 Inter, sans-serif; }
+  #ch .cs-products dt { color:#6e6e73; } #ch .cs-products dd { margin:0; color:#1d1d1f; text-align:right; }
+  #ch .cs-rank { border-top:1px solid #d2d2d7; }
+  #ch .cs-rank div { display:grid; grid-template-columns:2.2em minmax(0, 22em) minmax(0, 1fr) 6.5em; align-items:center; gap:1.2vw; padding:11px 0; border-bottom:1px solid #e8e8ed; font:500 clamp(14px, 1.1vw, 17px)/1.3 Inter, sans-serif; color:#424245; }
+  #ch .cs-rank div > i:first-child { font-style:normal; color:#86868b; font-variant-numeric:tabular-nums; }
+  #ch .cs-rank div > u { display:block; height:10px; width:calc(var(--v) * 100%); border-radius:5px; background:#c7c7cc; text-decoration:none; }
+  #ch .cs-rank div.on { color:#1d1d1f; font-weight:600; } #ch .cs-rank div.on > u { background:#A51C30; }
+  #ch .cs-rank div > em { font-style:normal; text-align:right; color:#1d1d1f; font-variant-numeric:tabular-nums; }
+  #ch .cs-wall { display:grid; }
+  #ch .cs-wall img { display:block; width:100%; }
+  #ch .cs-wall.flat { grid-template-columns:repeat(8, minmax(0, 1fr)); gap:2.4vw 2vw; }
+  #ch .cs-wall.flat img { aspect-ratio:1; object-fit:contain; background:#fff; box-shadow:0 0 0 1px rgba(0,0,0,.09); }
+  #ch .cs-wall.model { grid-template-columns:repeat(12, minmax(0, 1fr)); gap:1vw; }
+  #ch .cs-wall.model img { aspect-ratio:3/4; object-fit:cover; background:var(--tint); }
+  #ch .cs-h + .cs-stats, #ch .cs-h + .cs-products, #ch .cs-h + .cs-rank, #ch .cs-h + .cs-wall, #ch .cs-b > .tx + .cs-products, #ch .cs-b > .tx + .cs-rank, #ch .cs-b > .tx + .cs-wall { margin-top:5vh; }
+  #ch .cs-b > .cs-stats:first-child { margin-top:10vh; }
+  @media (max-width:820px) { #ch .cs-stats { grid-template-columns:1fr 1fr; gap:2.4vw; } #ch .cs-stats div { padding:18px 16px; border-radius:18px; } #ch .cs-stats span { font-size:13px; margin-top:8px; }
+    #ch .cs-products { grid-template-columns:1fr; gap:14px; } #ch .cs-products figcaption { padding:18px; } #ch .cs-products b { margin-top:16px; } #ch .cs-products dl { margin-top:14px; }
+    #ch .cs-rank div { grid-template-columns:1.6em minmax(0, 1fr) 5.5em; } #ch .cs-rank div > u { display:none; }
+    #ch .cs-wall.flat { grid-template-columns:repeat(4, minmax(0, 1fr)); gap:3.4vw 3vw; } #ch .cs-wall.model { grid-template-columns:repeat(6, minmax(0, 1fr)); gap:1.6vw; } }
+  #ch .cs-sheets.n3 { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  #ch .cs-sheets figure { margin:0; }
+  #ch .cs-bars { padding:2.2vw 2.2vw 1.6vw; border-radius:28px; background:#f5f5f7; }
+  #ch .cs-bars .plot { display:flex; align-items:flex-end; gap:.45vw; height:clamp(160px, 22vw, 300px); }
+  #ch .cs-bars .plot i { flex:1; min-width:0; height:calc(var(--v) * 100%); border-radius:5px 5px 0 0; background:#1d1d1f; }
+  #ch .cs-bars .plot i.top { background:#A51C30; }
+  #ch .cs-bars .ax { display:flex; justify-content:space-between; margin-top:12px; padding-top:12px; border-top:1px solid #d2d2d7; font:500 14px/1.3 Inter, sans-serif; color:#6e6e73; }
+  #ch .cs-h + .cs-bars, #ch .cs-b > .tx + .cs-bars { margin-top:5vh; }
+  #ch .cs-sheets img { display:block; width:100%; aspect-ratio:3/4; object-fit:contain; background:#fff; border-radius:12px; box-shadow:0 0 0 1px rgba(0,0,0,.05); }
+  #ch .cs-sheets figcaption { padding:12px 2px 10px; font:500 15px/1.35 Inter, sans-serif; color:#1d1d1f; }
+  #ch .cs-sheets figcaption span { display:block; color:#6e6e73; }
+  #ch .cs-mail { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5vh 1.4vw; }
+  #ch .cs-mail figure { margin:0; }
+  #ch .cs-mail .win { aspect-ratio:10/17; border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 0 0 1px rgba(0,0,0,.08), 0 18px 36px -18px rgba(20,16,10,.22); container-type:size; cursor:ns-resize; }
+  #ch .cs-mail .win img { display:block; width:100%; height:auto; transition:transform 1.1s cubic-bezier(.3,.7,.2,1); will-change:transform; }
+  #ch .cs-mail figure.go .win img { transform:translateY(calc(-100% + 100cqh)); transition:transform var(--d, 9s) cubic-bezier(.45,.05,.55,.95); }
+  #ch .cs-mail figcaption { padding:14px 2px 0; font:500 clamp(15px, 1.15vw, 17px)/1.35 Inter, sans-serif; color:#1d1d1f; }
+  #ch .cs-note { margin:22px 0 0; font:500 15px/1.4 Inter, sans-serif; color:#86868b; }
+  #ch .cs-h + .cs-photos, #ch .cs-h + .cs-match, #ch .cs-h + .cs-sheets, #ch .cs-h + .cs-mail { margin-top:5vh; }
+  #ch .cs-b > .tx + .cs-photos, #ch .cs-b > .tx + .cs-match, #ch .cs-b > .tx + .cs-sheets, #ch .cs-b > .tx + .cs-mail { margin-top:5vh; }
+  #ch .cs-b > .cs-photos:first-child, #ch .cs-b > .cs-match:first-child, #ch .cs-b > .cs-sheets:first-child { margin-top:10vh; }
+  #ch .cs-b > .cs-photos + .cs-photos { margin-top:1.1vw; }
   @media (max-width:820px) {
+    #ch .cs-photos { grid-template-columns:1fr 1fr; gap:2.4vw; }
+    #ch .cs-photos figure { border-radius:12px; }
+    #ch .cs-match { grid-template-columns:1fr; gap:3vh; }
+    #ch .cs-match figure { padding:3vw 3vw 0; border-radius:20px; }
+    #ch .cs-match .duo { gap:2.4vw; }
+    #ch .cs-sheets { grid-template-columns:1fr 1fr; gap:2.4vw; padding:3vw; border-radius:20px; }
+    #ch .cs-mail { grid-template-columns:1fr 1fr; gap:4vh 3vw; }
     #ch .cs-meta { grid-template-columns:1fr 1fr; gap:4vh 6vw; }
     #ch .cs-text, #ch .cs-tabs .pane2, #ch .cs-row { grid-template-columns:1fr; gap:4vh; }
     #ch .cs-row.flip figure { order:0; }
@@ -258,6 +354,7 @@
   #ch .hero.tile:has(.p-prepio) .over, #ch .hero.tile:has(.p-prepio) .over h1 span { color:#fff; }   /* Prep's hero is a photo, so its title is white */
   #ch .hero.tile:has(.p-prepio) .over small { color:#fff; opacity:.8; }
   #ch .hero.tile .over h1 span { color:#fff; text-shadow:0 1px 20px rgba(60,30,10,.14); }
+  #ch .hero.tile:has(.p-harvard-shop) .over h1 span { color:#6e6e73; text-shadow:none; }   /* a pale studio backdrop, so the second line is grey, not white */
   /* where the headline would land on the work, it gets a band of its own: the work sits in a stage below it and,
      being sized to the stage, shrinks to fit. The stage slides down as the page opens, so the tile still grows into the hero. */
   #ch .hero .hero-tile .stage { position:absolute; left:0; right:0; top:0; bottom:0; container-type:size; transition:top .9s cubic-bezier(.2,.8,.2,1); }
@@ -271,6 +368,12 @@
   #ch .hero.roomy .hero-tile .stage .dev.panel { top:calc(9cqh - 6cqh * var(--band, 1)); height:calc(84cqh + 6cqh * var(--band, 1)); }
   #ch .hero .hero-tile .dev.panel { margin:0; padding:0; background:none; border-radius:0; display:block; overflow:visible; }   /* not the gallery's .panel box */
   @media (max-width:820px) { #ch .hero.tile .over { max-width:none; width:92vw; } }
+  /* on a phone the photo has no empty side for the title, so the title gets a band of the backdrop's own grey and the photo fades in below it */
+  @media (max-width:820px) {
+    #ch .hero.tile:has(.p-harvard-shop) { background:#cbc6c2; }
+    #ch .hero.tile:has(.p-harvard-shop) .hero-tile video.full { top:24%; height:76%; -webkit-mask-image:linear-gradient(transparent, #000 16%); mask-image:linear-gradient(transparent, #000 16%); }
+    #ch .hero.tile:has(.p-harvard-shop) .over h1 span { color:#55514e; }
+  }
   #ch .filmp { margin-top:10vh; border-radius:20px; overflow:hidden; background:#111; }
   #ch .filmp video { display:block; width:100%; height:auto; }
   #ch .next { margin-top:22vh; cursor:pointer; }
@@ -341,6 +444,22 @@
         if (b.type === 'cards') h += `${b.p ? `<div class="tx">${b.p.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}<div class="cs-cards${b.items.some(x => x.src) ? ' pics' : ''}">${b.items.map(x => `<div class="cs-card${x.on ? ' on' : ''}">${x.src ? stage(x) : ''}<b>${esc(x.t)}</b>${x.d ? `<span>${esc(x.d)}</span>` : ''}</div>`).join('')}</div>`
         if (b.type === 'table') h += `<div class="cs-table"><div class="tr th">${b.cols.map(c => `<span>${esc(c)}</span>`).join('')}</div>${b.rows.map(r => `<div class="tr">${r.map(c => `<span>${esc(c)}</span>`).join('')}</div>`).join('')}</div>`
         if (b.type === 'wide') h += `<div class="cs-wide">${b.p ? `<div class="tx">${b.p.map(t => `<p>${esc(t)}</p>`).join('')}${pts(b.pts)}</div>` : ''}${b.imgs.map(x => `<div class="${x.strip ? 'strip' : ''}"><img src="${x.src}" alt="${esc(x.alt || '')}" loading="lazy"></div>`).join('')}</div>`
+        // photos: a grid of photographs (w: 2 for a landscape; art: artwork shown whole on a mat); b.tx puts the paragraph first
+        const tx = b => b.p && ['photos', 'match', 'sheets', 'mail', 'products', 'rank', 'wall'].includes(b.type) ? `<div class="tx">${b.p.map(t => `<p>${esc(t)}</p>`).join('')}${pts(b.pts)}</div>` : ''
+        h += tx(b)
+        if (b.link) h += `<p class="cs-link"><a href="${b.link[1]}" target="_blank" rel="noopener">${esc(b.link[0])} ↗</a></p>`
+        if (b.type === 'stats') h += `<div class="cs-stats">${b.items.map(x => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`
+        if (b.type === 'products') h += `<div class="cs-products">${b.items.map(x => `<figure><img src="${x.src}" alt="${esc(x.t)}" loading="lazy"><figcaption><h4>${esc(x.t)}</h4><span>${esc(x.d)}</span><b>${esc(x.big)}</b><small>Net sales</small><dl>${x.stats.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></figcaption></figure>`).join('')}</div>`
+        if (b.type === 'rank') { const mx = Math.max(...b.items.map(x => x[1])); h += `<div class="cs-rank">${b.items.map((x, i) => `<div class="${x[2] ? 'on' : ''}"><i>${i + 1}</i><span>${esc(x[0])}</span><u style="--v:${(x[1] / mx).toFixed(3)}"></u><em>$${x[1].toLocaleString('en-US')}</em></div>`).join('')}</div>` }
+        if (b.type === 'wall') h += `<div class="cs-wall ${b.kind}">${b.ids.map(id => `<img src="m/shop/w/${id}.webp" alt="" loading="lazy">`).join('')}</div>`
+        if (b.type === 'masonry') h += `<div class="cs-masonry">${b.items.map(x => `<img src="${x.src}" alt="${esc(x.alt || '')}" loading="lazy">`).join('')}</div>`
+        if (b.type === 'logos') { const row = b.items.map(x => x.src ? `<img src="${x.src}" alt="${esc(x.alt)}" style="--k:${x.k || 1}">` : `<span>${esc(x.t)}</span>`).join(''); h += `<div class="cs-logos"><div class="run">${row}${row.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"')}</div></div>` }
+        if (b.type === 'photos') h += `<div class="cs-photos${b.art ? ' art' : ''}${b.sq ? ' sq' : ''}" style="--n:${b.n || 4}">${b.items.map(x => `<figure class="${x.w === 2 ? 'w2' : ''}${x.flush ? ' flush' : ''}"><img src="${x.src}" alt="${esc(x.alt || '')}" loading="lazy"></figure>`).join('')}</div>`
+        if (b.type === 'match') h += `<div class="cs-match">${b.items.map(x => `<figure><div class="duo"><img src="${x.proof}" alt="${esc(x.t)}, the vendor’s art proof" loading="lazy"><img src="${x.src}" alt="${esc(x.t)}, the finished product" loading="lazy"></div><figcaption>${esc(x.t)}<span>${esc(x.d || '')}</span></figcaption></figure>`).join('')}</div>`
+        if (b.type === 'bars') { const mx = Math.max(...b.items.map(x => x[1])); h += `${b.p ? `<div class="tx">${b.p.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}<div class="cs-bars" role="img" aria-label="${esc(b.alt || '')}"><div class="plot">${b.items.map(x => `<i class="${x[1] === mx ? 'top' : ''}" style="--v:${(x[1] / mx).toFixed(3)}" title="${esc(x[0])}: ${x[1]}"></i>`).join('')}</div><div class="ax"><span>${esc(b.items[0][0])}</span><span>${esc(b.items[b.items.length - 1][0])}</span></div></div>${b.note ? `<p class="cs-note">${esc(b.note)}</p>` : ''}` }
+        if (b.type === 'sheets') h += `<div class="cs-sheets${b.n === 3 ? ' n3' : ''}">${b.items.map(x => `<figure><img src="${x.src}" alt="${esc(x.t)}, art proof" loading="lazy"><figcaption>${esc(x.t)}<span>${esc(x.d || '')}</span></figcaption></figure>`).join('')}</div>`
+        if (b.type === 'mail') h += `<div class="cs-mail">${b.items.map(x => `<figure style="--d:${x.d || 9}s"><div class="win"><img src="${x.src}" alt="${esc(x.t)} email" loading="lazy"></div><figcaption>${esc(x.t)}</figcaption></figure>`).join('')}</div>${b.note ? `<p class="cs-note">${esc(b.note)}</p>` : ''}`
+        if (b.credit) h += `<p class="cs-note">${esc(b.credit)}</p>`
         h += `</section>`
       })
       if (it.live) h += `<div class="cs-try"><h3>Try it</h3><div class="demo"><iframe title="${esc(it.title)} prototype" data-src="${it.live}" allow="autoplay; clipboard-write"></iframe></div></div>`
@@ -547,6 +666,13 @@
     // story images arrive after the page is measured; re-measure as each one lands so the page can scroll to its end
     scroller.querySelectorAll('.body img').forEach(i => { if (!i.complete) i.addEventListener('load', measure) })
     scroller.querySelectorAll('.body video').forEach(v => v.addEventListener('loadedmetadata', measure))
+    // a long email scrolls through its window while the pointer is on it (a tap starts and stops it on a phone)
+    scroller.querySelectorAll('.cs-mail figure').forEach(f => {
+      const on = () => { const im = f.querySelector('img'), w = f.querySelector('.win'); f.style.setProperty('--d', Math.max(3, (im.offsetHeight - w.offsetHeight) / 240).toFixed(1) + 's'); f.classList.add('go') }
+      f.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') on() })
+      f.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') f.classList.remove('go') })
+      f.addEventListener('click', () => f.classList.contains('go') ? f.classList.remove('go') : on())
+    })
     scroller.querySelectorAll('.cs-tabs').forEach(t => { const items = JSON.parse(t.querySelector('script').textContent), pane = t.querySelector('.pane2')
       t.querySelectorAll('nav button').forEach(btn => btn.onclick = () => {
         if (btn.classList.contains('on')) return
@@ -554,7 +680,7 @@
         const [st, tx] = items[+btn.dataset.i]; pane.classList.add('swap')
         setTimeout(() => { pane.innerHTML = st + tx; requestAnimationFrame(() => pane.classList.remove('swap')); measure() }, 170)
       }) })
-    local.innerHTML = `<b>${esc(it.title)}</b><nav><span data-go="0">Overview</span>${CASE[it.id] && !(window.CASES && CASES[it.id]) ? '<span data-go="1">Full case study</span>' : ''}${it.live ? `<a href="${it.live}" target="_blank">Try it</a>` : ''}</nav>`
+    local.innerHTML = `<b>${esc(it.title)}</b><nav><span data-go="0">Overview</span>${CASE[it.id] && !(window.CASES && CASES[it.id]) ? '<span data-go="1">Full case study</span>' : ''}${it.live ? `<a href="${it.live}" target="_blank">Try it</a>` : ''}${it.site ? `<a href="${it.site[1]}" target="_blank" rel="noopener">${esc(it.site[0])}</a>` : ''}</nav>`
     local.querySelectorAll('[data-go]').forEach(n => n.onclick = () => { ty = n.dataset.go === '0' ? 0 : maxY })
     fillMedia(it)
     const F = full(), ov = hero.querySelector('.over')
