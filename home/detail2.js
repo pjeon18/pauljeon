@@ -258,6 +258,22 @@
   #ch .cs-products dl { margin:1.4vw 0 0; }
   #ch .cs-products dl div { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-top:1px solid #dcdce0; font:500 15px/1.35 Inter, sans-serif; }
   #ch .cs-products dt { color:#6e6e73; } #ch .cs-products dd { margin:0; color:#1d1d1f; text-align:right; }
+  #ch .cs-say { margin-top:16vh; max-width:1040px; }
+  @media (min-width:761px) { #ch .cs-cards.n3 { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  #ch .cs-say h3 { margin:0 0 4vh; font:600 clamp(28px, 2.6vw, 42px)/1.12 Inter, sans-serif; letter-spacing:-.03em; color:#1d1d1f; }
+  #ch .cs-say p { margin:0 0 .9em; max-width:38em; font:500 clamp(17px, 1.3vw, 20px)/1.55 Inter, sans-serif; color:#424245; }
+  #ch .cs-say p:first-of-type { max-width:none; font:500 clamp(22px, 2vw, 32px)/1.32 Inter, sans-serif; letter-spacing:-.02em; color:#1d1d1f; }
+  #ch .b-text + .b-photos > .cs-photos:first-child, #ch .b-text + .b-cards > .cs-h { margin-top:7vh; }
+  #ch .cs-products b, #ch .cs-products dd, #ch .cs-rank em { font-variant-numeric:tabular-nums; }
+  #ch .cs-products b { transform-origin:0 70%; transition:color .6s ease; }
+  #ch .cs-products b.done { color:#1c9a50; animation:csPop .55s cubic-bezier(.3, 1.5, .5, 1); }
+  @keyframes csPop { 0% { transform:scale(1); } 45% { transform:scale(1.07); } 100% { transform:scale(1); } }
+  #ch .cs-rank.anim u { transform-origin:0 50%; transform:scaleX(0); transition:transform 1s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * 45ms); }
+  #ch .cs-rank.anim.in u { transform:none; }
+  #ch .cs-wall.anim img { opacity:0; transform:translateY(16px) scale(.97); transition:opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
+  #ch .cs-wall.anim img.in { opacity:1; transform:none; }
+  #ch .rv { opacity:0; transform:translateY(22px); transition:opacity .8s ease, transform 1s cubic-bezier(.2, .7, .2, 1); }
+  #ch .rv.in { opacity:1; transform:none; }
   #ch .cs-rank { border-top:1px solid #d2d2d7; }
   #ch .cs-rank div { display:grid; grid-template-columns:2.2em minmax(0, 22em) minmax(0, 1fr) 6.5em; align-items:center; gap:1.2vw; padding:11px 0; border-bottom:1px solid #e8e8ed; font:500 clamp(14px, 1.1vw, 17px)/1.3 Inter, sans-serif; color:#424245; }
   #ch .cs-rank div > i:first-child { font-style:normal; color:#86868b; font-variant-numeric:tabular-nums; }
@@ -434,14 +450,15 @@
       if (cs.facts) h += `<div class="cs-meta">${cs.facts.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>`
       cs.blocks.forEach(b => {
         h += `<section class="cs-b b-${b.type}">` + head(b)
-        if (b.type === 'text') h += `<div class="cs-text"><h3>${esc(b.h)}</h3><div>${b.p.map(t => `<p>${esc(t)}</p>`).join('')}${pts(b.pts)}</div></div>`
+        if (b.type === 'text' && b.stack) h += `<div class="cs-say"><h3>${esc(b.h)}</h3>${b.p.map(t => `<p>${esc(t)}</p>`).join('')}</div>`
+        else if (b.type === 'text') h += `<div class="cs-text"><h3>${esc(b.h)}</h3><div>${b.p.map(t => `<p>${esc(t)}</p>`).join('')}${pts(b.pts)}</div></div>`
         if (b.type === 'quote') h += `<div class="cs-quote"><p>${esc(b.q)}</p>${b.by ? `<small>${esc(b.by)}</small>` : ''}</div>`
         if (b.type === 'pair') h += `<div class="cs-pair n${b.items.length}">${b.items.map(x => `<figure>${stage(x)}${x.cap ? `<figcaption>${esc(x.cap)}</figcaption>` : ''}</figure>`).join('')}</div>`
         if (b.type === 'tabs') h += `<div class="cs-tabs"><nav>${b.items.map((x, i) => `<button data-i="${i}" class="${i ? '' : 'on'}">${esc(x.tab)}</button>`).join('')}</nav>`
           + `<div class="pane2">${stage(b.items[0])}${say(b.items[0])}</div>`
           + `<script type="application/json">${JSON.stringify(b.items.map(x => [stage(x), say(x)])).replace(/</g, '\\u003c')}</script></div>`
         if (b.type === 'rows') h += `<div class="cs-rows">${b.items.map((x, i) => `<div class="cs-row${i % 2 ? ' flip' : ''}${x.h ? ' long' : ''}"><figure>${stage(x)}</figure>${say(x)}</div>`).join('')}</div>`
-        if (b.type === 'cards') h += `${b.p ? `<div class="tx">${b.p.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}<div class="cs-cards${b.items.some(x => x.src) ? ' pics' : ''}">${b.items.map(x => `<div class="cs-card${x.on ? ' on' : ''}">${x.src ? stage(x) : ''}<b>${esc(x.t)}</b>${x.d ? `<span>${esc(x.d)}</span>` : ''}</div>`).join('')}</div>`
+        if (b.type === 'cards') h += `${b.p ? `<div class="tx">${b.p.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}<div class="cs-cards${b.items.some(x => x.src) ? ' pics' : ''}${b.n ? ' n' + b.n : ''}">${b.items.map(x => `<div class="cs-card${x.on ? ' on' : ''}">${x.src ? stage(x) : ''}<b>${esc(x.t)}</b>${x.d ? `<span>${esc(x.d)}</span>` : ''}</div>`).join('')}</div>`
         if (b.type === 'table') h += `<div class="cs-table"><div class="tr th">${b.cols.map(c => `<span>${esc(c)}</span>`).join('')}</div>${b.rows.map(r => `<div class="tr">${r.map(c => `<span>${esc(c)}</span>`).join('')}</div>`).join('')}</div>`
         if (b.type === 'wide') h += `<div class="cs-wide">${b.p ? `<div class="tx">${b.p.map(t => `<p>${esc(t)}</p>`).join('')}${pts(b.pts)}</div>` : ''}${b.imgs.map(x => `<div class="${x.strip ? 'strip' : ''}"><img src="${x.src}" alt="${esc(x.alt || '')}" loading="lazy"></div>`).join('')}</div>`
         // photos: a grid of photographs (w: 2 for a landscape; art: artwork shown whole on a mat); b.tx puts the paragraph first
@@ -450,7 +467,7 @@
         if (b.link) h += `<p class="cs-link"><a href="${b.link[1]}" target="_blank" rel="noopener">${esc(b.link[0])} ↗</a></p>`
         if (b.type === 'stats') h += `<div class="cs-stats">${b.items.map(x => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`
         if (b.type === 'products') h += `<div class="cs-products">${b.items.map(x => `<figure><img src="${x.src}" alt="${esc(x.t)}" loading="lazy"><figcaption><h4>${esc(x.t)}</h4><span>${esc(x.d)}</span><b>${esc(x.big)}</b><small>Net sales</small><dl>${x.stats.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></figcaption></figure>`).join('')}</div>`
-        if (b.type === 'rank') { const mx = Math.max(...b.items.map(x => x[1])); h += `<div class="cs-rank">${b.items.map((x, i) => `<div class="${x[2] ? 'on' : ''}"><i>${i + 1}</i><span>${esc(x[0])}</span><u style="--v:${(x[1] / mx).toFixed(3)}"></u><em>$${x[1].toLocaleString('en-US')}</em></div>`).join('')}</div>` }
+        if (b.type === 'rank') { const mx = Math.max(...b.items.map(x => x[1])); h += `<div class="cs-rank">${b.items.map((x, i) => `<div class="${x[2] ? 'on' : ''}"><i>${i + 1}</i><span>${esc(x[0])}</span><u style="--v:${(x[1] / mx).toFixed(3)};--i:${i}"></u><em>$${x[1].toLocaleString('en-US')}</em></div>`).join('')}</div>` }
         if (b.type === 'wall') h += `<div class="cs-wall ${b.kind}">${b.ids.map(id => `<img src="m/shop/w/${id}.webp" alt="" loading="lazy">`).join('')}</div>`
         if (b.type === 'masonry') h += `<div class="cs-masonry">${b.items.map(x => `<img src="${x.src}" alt="${esc(x.alt || '')}" loading="lazy">`).join('')}</div>`
         if (b.type === 'logos') { const row = b.items.map(x => x.src ? `<img src="${x.src}" alt="${esc(x.alt)}" style="--k:${x.k || 1}">` : `<span>${esc(x.t)}</span>`).join(''); h += `<div class="cs-logos"><div class="run">${row}${row.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"')}</div></div>` }
@@ -667,6 +684,24 @@
     scroller.querySelectorAll('.body img').forEach(i => { if (!i.complete) i.addEventListener('load', measure) })
     scroller.querySelectorAll('.body video').forEach(v => v.addEventListener('loadedmetadata', measure))
     // a long email scrolls through its window while the pointer is on it (a tap starts and stops it on a phone)
+    // the Harvard Shop page: figures count up and settle green, rank bars grow, wall frames and sections rise in as they are reached
+    if (scroller.querySelector('.cs-wall') && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const count = (el, ms, done) => { const m = el.textContent.match(/^(\D*)([\d,]+(?:\.\d+)?)([\s\S]*)$/); if (!m) return
+        const end = parseFloat(m[2].replace(/,/g, '')), dec = (m[2].split('.')[1] || '').length, t0 = performance.now()
+        const step = now => { const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3)
+          el.textContent = m[1] + (end * e).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[3]
+          if (k < 1) requestAnimationFrame(step); else if (done) el.classList.add('done') }
+        requestAnimationFrame(step) }
+      const once = (els, fn, opt) => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); fn(e.target) } }), opt); els.forEach(el => io.observe(el)) }
+      once(scroller.querySelectorAll('.cs-products figcaption'), f => { count(f.querySelector('b'), 1600, true); f.querySelectorAll('dd').forEach(d => count(d, 1200)) }, { threshold: .5 })
+      scroller.querySelectorAll('.cs-rank').forEach(r => r.classList.add('anim'))
+      once(scroller.querySelectorAll('.cs-rank'), r => { r.classList.add('in'); r.querySelectorAll('em').forEach((e, i) => setTimeout(() => count(e, 900), i * 45)) }, { threshold: .12 })
+      scroller.querySelectorAll('.cs-wall').forEach(w => w.classList.add('anim'))
+      once(scroller.querySelectorAll('.cs-wall img'), im => { im.style.transitionDelay = Math.round(im.offsetLeft / Math.max(1, im.parentNode.offsetWidth) * 360) + 'ms'; im.classList.add('in') }, { rootMargin: '0px 0px -4% 0px' })
+      const rv = scroller.querySelectorAll('.cs-h, .cs-say, .cs-text, .cs-products figure, .cs-card, .cs-sheets figure, .cs-match > *, .cs-mail figure, .cs-photos > *, .cs-masonry > *')
+      rv.forEach(el => el.classList.add('rv'))
+      once(rv, el => { el.style.transitionDelay = Math.round(el.offsetLeft / Math.max(1, scroller.clientWidth) * 280) + 'ms'; el.classList.add('in'); setTimeout(() => { el.classList.remove('rv', 'in'); el.style.transitionDelay = '' }, 1700) }, { rootMargin: '0px 0px -6% 0px' })
+    }
     scroller.querySelectorAll('.cs-mail figure').forEach(f => {
       const on = () => { const im = f.querySelector('img'), w = f.querySelector('.win'); f.style.setProperty('--d', Math.max(3, (im.offsetHeight - w.offsetHeight) / 240).toFixed(1) + 's'); f.classList.add('go') }
       f.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') on() })
