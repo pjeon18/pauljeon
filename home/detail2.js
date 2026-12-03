@@ -213,7 +213,7 @@
   #ch .cs-try .demo { margin-top:5vh; }
   /* a prototype that renders bare (?bare) gets a real phone: the same bezel as the moments phones, on the white page, as tall as the window allows */
   #ch .demo.ph { height:auto; margin:5vh 0 0; padding:0; border-radius:0; overflow:visible; background:none; box-shadow:none; display:grid; justify-items:center; }
-  #ch .demo.ph .mph { width:min(100%, 470px, calc(94vh * 422 / 876)); aspect-ratio:422 / 876; box-sizing:border-box; padding:4.8%; border-radius:16.5% / 8%; background:#050505; box-shadow:0 0 0 1px #2a2a2c, 0 0 0 2px #77777c, 0 0 0 3px #2c2c2e, 0 50px 90px -50px rgba(0,0,0,.5); }
+  #ch .demo.ph .mph { width:min(100%, 470px, calc(94vh * 422 / 876)); aspect-ratio:422 / 876; box-sizing:border-box; padding:calc(min(100%, 470px, 94vh * 422 / 876) * .048); border-radius:16.5% / 8%; background:#050505; box-shadow:0 0 0 1px #2a2a2c, 0 0 0 2px #77777c, 0 0 0 3px #2c2c2e, 0 50px 90px -50px rgba(0,0,0,.5); }
   #ch .demo.ph .scr { position:relative; width:100%; height:100%; border-radius:13.5% / 6.3%; overflow:hidden; background:#fff; }
   #ch .demo.ph .isl { position:absolute; top:1.7%; left:50%; width:33%; height:3.6%; transform:translateX(-50%); border-radius:99px; background:#000; pointer-events:none; }
   #ch .demo.ph::before { display:none; }
