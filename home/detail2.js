@@ -296,8 +296,8 @@
   #ch .cs-rank div > em { font-style:normal; text-align:right; color:#1d1d1f; font-variant-numeric:tabular-nums; }
   #ch .cs-wall { display:grid; }
   #ch .cs-wall img { display:block; width:100%; }
-  #ch .cs-wall.flat { grid-template-columns:repeat(8, minmax(0, 1fr)); gap:2.4vw 2vw; }
-  #ch .cs-wall.flat img { aspect-ratio:1; object-fit:contain; background:#fff; box-shadow:0 0 0 1px rgba(0,0,0,.09); }
+  #ch .cs-wall.flat { grid-template-columns:repeat(10, minmax(0, 1fr)); gap:3.4vw 2.9vw; }   /* small tiles with air between them, so more of the line shows at once */
+  #ch .cs-wall.flat img { aspect-ratio:1; object-fit:contain; background:#fff; }
   #ch .cs-wall.model { grid-template-columns:repeat(12, minmax(0, 1fr)); gap:1vw; }
   #ch .cs-wall.model img { aspect-ratio:3/4; object-fit:cover; background:var(--tint); }
   #ch .cs-h + .cs-stats, #ch .cs-h + .cs-products, #ch .cs-h + .cs-rank, #ch .cs-h + .cs-wall, #ch .cs-b > .tx + .cs-products, #ch .cs-b > .tx + .cs-rank, #ch .cs-b > .tx + .cs-wall { margin-top:5vh; }
@@ -305,7 +305,7 @@
   @media (max-width:820px) { #ch .cs-stats { grid-template-columns:1fr 1fr; gap:2.4vw; } #ch .cs-stats div { padding:18px 16px; border-radius:18px; } #ch .cs-stats span { font-size:13px; margin-top:8px; }
     #ch .cs-products { grid-template-columns:1fr; gap:14px; } #ch .cs-products figcaption { padding:18px; } #ch .cs-products b { margin-top:16px; } #ch .cs-products dl { margin-top:14px; }
     #ch .cs-rank div { grid-template-columns:1.6em minmax(0, 1fr) 5.5em; } #ch .cs-rank div > u { display:none; }
-    #ch .cs-wall.flat { grid-template-columns:repeat(4, minmax(0, 1fr)); gap:3.4vw 3vw; } #ch .cs-wall.model { grid-template-columns:repeat(6, minmax(0, 1fr)); gap:1.6vw; } }
+    #ch .cs-wall.flat { grid-template-columns:repeat(5, minmax(0, 1fr)); gap:4.6vw 4vw; } #ch .cs-wall.model { grid-template-columns:repeat(6, minmax(0, 1fr)); gap:1.6vw; } }
   #ch .cs-sheets.n3 { grid-template-columns:repeat(3, minmax(0, 1fr)); }
   #ch .cs-sheets figure { margin:0; }
   #ch .cs-bars { padding:2.2vw 2.2vw 1.6vw; border-radius:28px; background:#f5f5f7; }
