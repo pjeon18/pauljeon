@@ -8,6 +8,9 @@
   const MOTIVATE = ['Motivate Me by Mixaund', 'https://mixaund.bandcamp.com', 'mixaund.bandcamp.com']
   const MUSIC = { 'event-countdowns': MOTIVATE, 'order-dial': MOTIVATE, 'core-zone': ['Journey Ahead (Loop) by Corporate Music Zone', 'https://corporate-music-zone.bandcamp.com', 'corporate-music-zone.bandcamp.com'] }
   const FILM = { 'core-zone': 'm/core-zone.mp4', 'order-dial': 'm/order-dial.mp4', 'event-countdowns': 'm/event-countdowns.mp4', 'queue-blocks': 'm/queue-blocks.mp4', 'iso-redesign': 'm/iso-features.mp4', pathways: 'm/pathways.mp4', tracker: 'm/tracker.mp4', iso: 'm/iso-v1.mp4', media: 'm/media.mp4' }
+  // a game that is a whole page of its own: the embed is drawn at the size the game needs ([width, height] for desktop and for phones)
+  // and scaled to the column, so nothing is cropped and nothing scrolls inside it; a button under it opens the real page
+  const FIT = { pokefinder: { d: [1280, 1060], m: [390, 1480], label: 'Play PokéFinder on its own page' } }
   const css = `
   #ch { position:fixed; inset:0; z-index:50; pointer-events:none; }
   #ch.on { pointer-events:auto; }
@@ -356,6 +359,11 @@
   }
   #ch .demo { position:relative; height:86vh; margin-top:10vh; border-radius:28px; overflow:hidden; background:var(--tint); box-shadow:0 30px 70px -45px rgba(0,0,0,.4); }
   #ch .demo iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+  #ch .demo.fit { height:auto; background:#fff; }
+  #ch .demo.fit iframe { inset:auto; left:0; top:0; transform-origin:0 0; }
+  #ch .open-live { margin:28px 0 0; text-align:center; }
+  #ch .open-live a { display:inline-block; padding:15px 26px; border-radius:99px; background:var(--acc); color:#fff; font:600 16px/1 Inter, sans-serif; letter-spacing:-.005em; text-decoration:none; transition:transform .25s cubic-bezier(.2,.8,.2,1), filter .25s; }
+  #ch .open-live a:hover { transform:translateY(-2px); filter:brightness(1.06); }
   #ch .demo iframe, #ch .full iframe { opacity:0; transition:opacity .7s ease; }
   #ch .demo iframe.ready, #ch .full iframe.ready { opacity:1; }
   /* a slow, soft shimmer stands in for a frame that is still booting */
@@ -509,7 +517,9 @@
     if (it.moments && !tpl) h += `<div class="moments">${it.moments.map(([label, src]) => `<figure><div class="mph"><div class="scr"><video src="${src}.mp4" poster="${src}.webp" muted loop autoplay playsinline preload="metadata"></video><i class="isl"></i></div></div><figcaption>${esc(label)}</figcaption></figure>`).join('')}</div>`
     if (st && st.after) h += st.after.map(beat).join('')
     const demo = !tpl && it.live && !it.moments && !['queue-blocks', 'iso-redesign'].includes(it.id) ? it.live : null
-    if (demo) h += `<div class="demo"><iframe title="${esc(it.title)} prototype" data-src="${demo}" allow="autoplay; clipboard-write"></iframe></div>`
+    const fit = demo && FIT[it.id]
+    if (demo) h += `<div class="demo${fit ? ' fit' : ''}"${fit ? ` data-fit='${JSON.stringify([fit.d, fit.m])}'` : ''}><iframe title="${esc(it.title)} prototype" data-src="${demo}" allow="autoplay; clipboard-write"></iframe></div>`
+      + (fit ? `<p class="open-live"><a href="${demo}" target="_blank" rel="noopener">${esc(fit.label)} <span aria-hidden="true">↗</span></a></p>` : '')
     if (c && c.stats.length) h += `<div class="stats">${c.stats.map((s, i) => `<div><b>${esc(s.value)}</b>${esc(beats && beats.stats && beats.stats[i] || s.label)}</div>`).join('')}</div>`
     if (!slug && !tpl) h += `<div class="media"></div>`
     // after a minute: move on to the next card, or keep going into the whole story
@@ -696,6 +706,14 @@
     })
     if (frame) wireFrame(frame)
     const demoF = scroller.querySelector('.demo iframe'); if (demoF) wireDemo(demoF)
+    // a fitted embed: keep the frame at the game's own size and scale it to the box, on load and whenever the column changes width
+    scroller.querySelectorAll('.demo.fit').forEach(box => {
+      const [dsk, mob] = JSON.parse(box.dataset.fit), fr = box.querySelector('iframe')
+      const fitNow = () => { const [w, h] = matchMedia('(max-width: 760px)').matches ? mob : dsk, s = box.clientWidth / w
+        if (!s) return
+        box.style.height = Math.round(h * s) + 'px'; fr.style.width = w + 'px'; fr.style.height = h + 'px'; fr.style.transform = `scale(${s})`; measure() }
+      fitNow(); if (window.ResizeObserver) new ResizeObserver(fitNow).observe(box)
+    })
     scroller.querySelectorAll('iframe').forEach(f => f.addEventListener('load', () => f.classList.add('ready')))
     // story images arrive after the page is measured; re-measure as each one lands so the page can scroll to its end
     scroller.querySelectorAll('.body img').forEach(i => { if (!i.complete) i.addEventListener('load', measure) })
