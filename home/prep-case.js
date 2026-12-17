@@ -1,7 +1,6 @@
-// Prep's case study: five drawn sections (the room, the flow at low fidelity, before and after, the brand, the roadmap).
+// Prep's case study: four drawn sections (the room, the flow at low fidelity, before and after, the roadmap).
 // Each is an html block in cases.js. A section gets .in the first time it is reached (detail2.js), which plays its motion once.
 ;(() => {
-const ICON = `<svg class="pp-ic" viewBox="0 0 120 120" role="img" aria-label="Prep" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ppi0" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="120"><stop stop-color="#5cc08c"></stop><stop offset=".44" stop-color="#1b7d4f"></stop><stop offset="1" stop-color="#0b5133"></stop></linearGradient><radialGradient id="ppi1" gradientUnits="userSpaceOnUse" cx="66" cy="130" r="74"><stop stop-color="#a6f2c8" stop-opacity=".75"></stop><stop offset="1" stop-color="#a6f2c8" stop-opacity="0"></stop></radialGradient><radialGradient id="ppi2" gradientUnits="userSpaceOnUse" cx="34" cy="-6" r="102"><stop stop-color="#fff" stop-opacity=".5"></stop><stop offset=".6" stop-color="#fff" stop-opacity="0"></stop></radialGradient><linearGradient id="ppi3" gradientUnits="userSpaceOnUse" x1="0" y1="26" x2="0" y2="92"><stop stop-color="#ffffff"></stop><stop offset="1" stop-color="#e6f6ed"></stop></linearGradient><clipPath id="ppi4"><rect width="120" height="120" rx="27.6"></rect></clipPath><filter id="ppi5" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.9"></feGaussianBlur></filter><filter id="ppi6" x="-40%" y="-60%" width="180%" height="220%"><feComponentTransfer in="SourceAlpha"><feFuncA type="table" tableValues="1 0"></feFuncA></feComponentTransfer><feGaussianBlur stdDeviation=".75"></feGaussianBlur><feOffset dy="1.2" result="sh"></feOffset><feFlood flood-color="#053a22" flood-opacity=".4"></feFlood><feComposite in2="sh" operator="in"></feComposite><feComposite in2="SourceAlpha" operator="in" result="inner"></feComposite><feMerge><feMergeNode in="SourceGraphic"></feMergeNode><feMergeNode in="inner"></feMergeNode></feMerge></filter><filter id="ppi7" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.4" stdDeviation="2.4" flood-color="#053a22" flood-opacity=".42"></feDropShadow></filter></defs><g class="i-tile" clip-path="url(#ppi4)"><rect width="120" height="120" fill="url(#ppi0)"></rect><rect width="120" height="120" fill="url(#ppi1)"></rect><rect width="120" height="120" fill="url(#ppi2)"></rect><rect x="2.2" y="2.2" width="115.6" height="115.6" rx="25.8" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4.1" filter="url(#ppi5)"></rect></g><g transform="translate(0 2.5)"><g class="i-mug"><g filter="url(#ppi7)"><path d="M39.5 48h34a5 5 0 0 1 5 5v22a15 15 0 0 1-15 15h-14a15 15 0 0 1-15-15V53a5 5 0 0 1 5-5Z" fill="url(#ppi3)"></path><path d="M77 58a8 10 0 0 1 0 20" fill="none" stroke="url(#ppi3)" stroke-width="6.5"></path><path class="i-st" pathLength="1" d="M49.5 41.5C43.6 38.7 55.4 35.3 49.5 32.5" fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"></path><path class="i-st b" pathLength="1" d="M63.5 41.5C57.6 38.7 69.4 35.3 63.5 32.5" fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"></path></g><g class="i-sm" fill="none" stroke-width="3.6" stroke-linecap="round" filter="url(#ppi6)"><path d="M48.5 57.5q8 7.2 16 0" stroke="url(#ppi0)"></path><path d="M48.5 57.5q8 7.2 16 0" stroke="url(#ppi1)"></path><path d="M48.5 57.5q8 7.2 16 0" stroke="url(#ppi2)"></path></g></g></g></svg>`
 const phone = inner => `<div class="cs-phone"><div class="dv"><i class="hw a"></i><i class="hw b"></i><i class="hw c"></i><i class="hw d"></i><div class="bz"><div class="scr">${inner}</div><i class="isl"></i></div></div></div>`
 const VER = `<svg class="ver" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.4" fill="currentColor"/><path fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 8.3l2 2 4-4.3"/></svg>`
 const UP = `<svg viewBox="0 0 12 12"><path d="M6 10V2.5M2.5 5.8 6 2.3l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
@@ -62,31 +61,47 @@ const CSS = `<style>
 #ch .pp-rv .line { margin:0; font:500 15.5px/1.45 Figtree, sans-serif; color:var(--ink2); }
 @media (max-width:900px) { #ch .pp-room { grid-template-columns:1fr; justify-items:center; } #ch .pp-room .cs-phone { order:-1; width:min(70vw, 280px); } #ch .pp-room .side.l, #ch .pp-room .side.r { justify-self:center; transform:translateY(24px); } }
 
-/* 2 the flow, low fidelity */
-#ch .pp-flowwrap { overflow-x:auto; padding:clamp(64px, 10vh, 92px) clamp(18px, 3vw, 44px) clamp(48px, 8vh, 72px); }
-#ch .pp-flow { --w:clamp(70px, 7.4vw, 112px); --h:calc(var(--w) * 2.08); --gap:calc(var(--w) * .34); --lab:44px; --rg:36px; --half:calc(var(--h) / 2 + var(--lab) / 2 + var(--rg) / 2 + 5px); display:flex; gap:var(--gap); width:max-content; margin:0 auto; font-family:Inter, sans-serif; }
+/* 2 the flow, low fidelity: every screen is drawn with its real words, in grey */
+#ch .pp-flowwrap { overflow-x:auto; padding:clamp(64px, 10vh, 92px) clamp(18px, 3vw, 44px) clamp(40px, 7vh, 64px); }
+#ch .pp-flow { --w:clamp(132px, 11.3vw, 178px); --h:calc(var(--w) * 2.1); --gap:calc(var(--w) * .2); --lab:92px; --rg:40px; --half:calc(var(--h) / 2 + var(--lab) / 2 + var(--rg) / 2 + 5px); --ln:#bdbdc5; --k:#34343a; display:flex; gap:var(--gap); width:max-content; margin:0 auto; font-family:Inter, sans-serif; }
 #ch .pp-flow .start { display:flex; gap:var(--gap); padding-top:var(--half); }
 #ch .pp-flow .rows { display:flex; flex-direction:column; gap:var(--rg); }
 #ch .pp-flow .row { display:flex; gap:var(--gap); position:relative; }
 #ch .pp-flow .wf { position:relative; width:var(--w); opacity:0; transform:translateY(14px); transition:opacity .6s ease calc(var(--i) * 70ms), transform .8s var(--pop) calc(var(--i) * 70ms); }
 #ch .pp-flow.in .wf { opacity:1; transform:none; }
-#ch .pp-flow .fr { height:var(--h); box-sizing:border-box; padding:calc(var(--w) * .16) calc(var(--w) * .1) calc(var(--w) * .1); border-radius:calc(var(--w) * .17); border:1.5px solid #c4c4cb; background:#fff; display:flex; flex-direction:column; gap:calc(var(--w) * .06); overflow:hidden; }
-#ch .pp-flow .fr > i { flex:none; display:block; border-radius:calc(var(--w) * .035); background:#e4e4e9; }
-#ch .pp-flow .fr.dk { background:#cfcfd6; border-color:#b4b4bc; } #ch .pp-flow .fr.dk > i { background:rgba(255,255,255,.9); }
-#ch .pp-flow .fr > .T { height:calc(var(--w) * .1); width:62%; background:#b9b9c1; } #ch .pp-flow .fr > .L { height:calc(var(--w) * .05); width:88%; } #ch .pp-flow .fr > .S { height:calc(var(--w) * .05); width:54%; }
-#ch .pp-flow .fr > .I { height:calc(var(--w) * .58); border-radius:calc(var(--w) * .08); } #ch .pp-flow .fr > .I2 { height:calc(var(--w) * .34); border-radius:calc(var(--w) * .08); }
-#ch .pp-flow .fr > .B { height:calc(var(--w) * .17); border-radius:99px; background:#8a8a93; margin-top:auto; } #ch .pp-flow .fr > .B + .B { margin-top:0; background:#e4e4e9; } #ch .pp-flow .fr.dk > .B { background:#fff; }
-#ch .pp-flow .fr > .R { height:calc(var(--w) * .17); border-radius:calc(var(--w) * .05); background:linear-gradient(90deg, #c4c4cb 0 20%, #fff 20% 27%, #e4e4e9 27%); } #ch .pp-flow .fr.dk > .R { background:linear-gradient(90deg, #fff 0 20%, transparent 20% 27%, rgba(255,255,255,.9) 27%); }
-#ch .pp-flow .fr > .C { height:calc(var(--w) * .12); width:80%; border-radius:99px; background:linear-gradient(90deg, #b9b9c1 0 46%, #fff 46% 54%, #e4e4e9 54%); } #ch .pp-flow .fr.dk > .C { background:linear-gradient(90deg, #fff 0 46%, transparent 46% 54%, rgba(255,255,255,.6) 54%); }
-#ch .pp-flow .fr > .O { width:calc(var(--w) * .34); height:calc(var(--w) * .34); border-radius:calc(var(--w) * .09); align-self:center; background:#b9b9c1; margin-bottom:calc(var(--w) * .05); }
-#ch .pp-flow .fr > .D { height:calc(var(--w) * .16); width:76%; align-self:center; background:repeating-linear-gradient(90deg, #c4c4cb 0 20%, transparent 20% 26.6%); border-radius:0; margin-top:calc(var(--w) * .08); }
-#ch .pp-flow .fr > .P { height:calc(var(--w) * .62); width:48%; align-self:center; background:#fff !important; border-radius:calc(var(--w) * .04); box-shadow:0 0 0 1.5px #b4b4bc; }
-#ch .pp-flow .fr > .G { flex:1 1 auto; background:none !important; }
-#ch .pp-flow .wf p { height:var(--lab); margin:10px -8px 0; text-align:center; font:500 clamp(11px, .9vw, 13px)/1.3 Inter, sans-serif; color:#424245; }
-#ch .pp-flow .wf + .wf::before, #ch .pp-flow .start .wf:last-child::after { content:''; position:absolute; top:calc(var(--h) / 2); height:1.5px; background:#b4b4bc; transform:scaleX(0); transform-origin:left; transition:transform .5s ease calc(var(--i) * 70ms + 80ms); }
+#ch .pp-flow .fr { position:relative; height:var(--h); box-sizing:border-box; font-size:calc(var(--w) * .058); line-height:1.25; color:var(--k); padding:2.3em 1.15em 1.1em; border-radius:calc(var(--w) * .15); border:1.5px solid var(--ln); background:#fff; display:flex; flex-direction:column; gap:.75em; overflow:hidden; text-align:left; }
+#ch .pp-flow .fr * { box-sizing:border-box; margin:0; font-style:normal; }
+#ch .pp-flow .x, #ch .pp-flow .fr.v { background:linear-gradient(to top right, transparent calc(50% - .6px), #cdcdd4 calc(50% - .6px), #cdcdd4 calc(50% + .6px), transparent calc(50% + .6px)), linear-gradient(to bottom right, transparent calc(50% - .6px), #cdcdd4 calc(50% - .6px), #cdcdd4 calc(50% + .6px), transparent calc(50% + .6px)), #f0f0f3; }
+#ch .pp-flow .x { border:1.2px solid var(--ln); border-radius:.9em; flex:none; }
+#ch .pp-flow .t { font-weight:700; font-size:1.32em; line-height:1.15; letter-spacing:-.015em; }
+#ch .pp-flow .s { color:#85858e; font-size:.86em; }
+#ch .pp-flow .h { font-weight:650; font-size:.95em; }
+#ch .pp-flow .sp { flex:1 1 auto; min-height:0; }
+#ch .pp-flow .b { flex:none; border-radius:99px; background:#4c4c53; color:#fff; text-align:center; padding:.8em .5em; font-weight:600; font-size:.95em; }
+#ch .pp-flow .b.o { background:#fff; color:var(--k); box-shadow:inset 0 0 0 1.2px var(--ln); }
+#ch .pp-flow .b + .b { margin-top:-.2em; }
+#ch .pp-flow .av { flex:none; width:2.1em; height:2.1em; border-radius:50%; border:1.2px solid var(--ln); background:#f0f0f3; } #ch .pp-flow .av.sq { border-radius:.55em; }
+#ch .pp-flow .r { display:flex; align-items:center; gap:.6em; } #ch .pp-flow .r > div { flex:1 1 auto; min-width:0; } #ch .pp-flow .r b { display:block; font-weight:600; font-size:.92em; } #ch .pp-flow .r small { display:block; font-size:.78em; color:#85858e; }
+#ch .pp-flow .pl { flex:none; padding:.35em .7em; border-radius:99px; background:#fff; box-shadow:inset 0 0 0 1.2px var(--ln); font-weight:600; font-size:.78em; white-space:nowrap; } #ch .pp-flow .pl.f { background:#4c4c53; color:#fff; box-shadow:none; }
+#ch .pp-flow .ch { display:flex; gap:.4em; flex-wrap:wrap; }
+#ch .pp-flow .g2 { display:grid; grid-template-columns:1fr 1fr; gap:.55em; } #ch .pp-flow .g2 span { height:3.7em; padding:.6em; border-radius:.8em; border:1.2px solid var(--ln); display:flex; align-items:flex-end; font-weight:600; font-size:.88em; } #ch .pp-flow .g2 span.on { border-color:var(--k); box-shadow:inset 0 0 0 1px var(--k); }
+#ch .pp-flow .g4 { display:grid; grid-template-columns:repeat(4, 1fr); gap:.7em .3em; text-align:center; font-size:.68em; color:#85858e; } #ch .pp-flow .g4 .av { display:block; margin:0 auto .3em; width:2.9em; height:2.9em; }
+#ch .pp-flow .in { border-radius:.7em; background:#f0f0f3; padding:.7em .8em; color:#85858e; font-size:.88em; flex:none; }
+#ch .pp-flow .cd { border:1.2px solid var(--ln); border-radius:.9em; padding:.8em; background:#fff; } #ch .pp-flow .cd b { display:block; font-weight:650; font-size:.98em; margin-bottom:.3em; } #ch .pp-flow .cd small { display:block; font-size:.8em; color:#85858e; line-height:1.3; }
+#ch .pp-flow .cp { align-self:center; text-align:center; padding:.3em .6em; border-radius:.4em; background:#4c4c53; color:#fff; font-weight:600; font-size:.86em; line-height:1.35; }
+#ch .pp-flow .ct { font-size:.8em; line-height:1.5; } #ch .pp-flow .ct b { font-weight:650; margin-right:.3em; }
+#ch .pp-flow .sh { margin:0 -1.15em -1.1em; padding:1em 1.15em 1.1em; background:#fff; border-top:1.2px solid var(--ln); border-radius:1.4em 1.4em 0 0; display:flex; flex-direction:column; gap:.7em; }
+#ch .pp-flow .vt { flex:none; width:2.3em; padding:.3em 0; border-radius:.55em; background:#f0f0f3; text-align:center; font-weight:700; font-size:.8em; } #ch .pp-flow .vt.f { background:#4c4c53; color:#fff; }
+#ch .pp-flow .cd6 { display:grid; grid-template-columns:repeat(6, 1fr); gap:.35em; } #ch .pp-flow .cd6 i { height:2.4em; border-radius:.5em; background:#f0f0f3; }
+#ch .pp-flow .sg { display:grid; grid-template-columns:.8fr 1.2fr; gap:.3em; font-size:.7em; white-space:nowrap; font-weight:600; text-align:center; } #ch .pp-flow .sg span { padding:.6em .2em; border-radius:99px; box-shadow:inset 0 0 0 1.2px var(--ln); background:#fff; } #ch .pp-flow .sg span.on { background:#4c4c53; color:#fff; box-shadow:none; }
+#ch .pp-flow .tb { display:flex; align-items:center; gap:.5em; margin-top:auto; } #ch .pp-flow .tb div { flex:1; display:flex; justify-content:space-around; padding:.7em .3em; border-radius:99px; box-shadow:inset 0 0 0 1.2px var(--ln); font-size:.7em; font-weight:600; color:#85858e; } #ch .pp-flow .tb div b { color:var(--k); } #ch .pp-flow .tb > i { flex:none; width:2.9em; height:2.9em; border-radius:50%; background:#4c4c53; }
+#ch .pp-flow .pg { align-self:flex-end; width:3.2em; height:4.2em; border-radius:.3em; background:repeating-linear-gradient(180deg, transparent 0 .42em, #d6d6dc .42em .58em) content-box, #fff; padding:.5em .4em; border:1.2px solid var(--ln); flex:none; }
+#ch .pp-flow .nb { font-weight:700; font-size:2em; line-height:1; letter-spacing:-.03em; } 
+#ch .pp-flow .wf p { height:var(--lab); margin:12px -4px 0; text-align:left; font:500 13px/1.38 Inter, sans-serif !important; letter-spacing:0 !important; color:#6e6e73; } #ch .pp-flow .wf p b { display:block; font-weight:600; color:#1d1d1f; }
+#ch .pp-flow .wf + .wf::before, #ch .pp-flow .start .wf:last-child::after { content:''; position:absolute; top:calc(var(--h) / 2); height:1.5px; background:var(--ln); transform:scaleX(0); transform-origin:left; transition:transform .5s ease calc(var(--i) * 70ms + 80ms); }
 #ch .pp-flow .wf + .wf::before { right:100%; width:var(--gap); } #ch .pp-flow .start .wf:last-child::after { left:100%; width:calc(var(--gap) / 2); transition-delay:.2s; }
 #ch .pp-flow.in .wf + .wf::before, #ch .pp-flow.in .start .wf:last-child::after { transform:none; }
-#ch .pp-flow .row::before { content:''; position:absolute; right:100%; width:calc(var(--gap) / 2); height:var(--half); border:1.5px solid #b4b4bc; border-right:0; box-sizing:border-box; opacity:0; transition:opacity .6s ease .32s; }
+#ch .pp-flow .row::before { content:''; position:absolute; right:100%; width:calc(var(--gap) / 2); height:var(--half); border:1.5px solid var(--ln); border-right:0; box-sizing:border-box; opacity:0; transition:opacity .6s ease .32s; }
 #ch .pp-flow .row.s::before { top:calc(var(--h) / 2); border-bottom:0; border-radius:12px 0 0 0; } #ch .pp-flow .row.p::before { top:calc(var(--h) / 2 - var(--half) + 1.5px); border-top:0; border-radius:0 0 0 12px; }
 #ch .pp-flow.in .row::before { opacity:1; }
 #ch .pp-flow .row h5 { position:absolute; left:0; margin:0; font:600 clamp(14px, 1.1vw, 17px)/1 Inter, sans-serif; letter-spacing:-.01em; color:#1d1d1f; white-space:nowrap; } #ch .pp-flow .row.s h5 { bottom:calc(100% + 14px); } #ch .pp-flow .row.p h5 { top:calc(100% + 2px); }
@@ -108,39 +123,7 @@ const CSS = `<style>
 #ch .pp-ba figcaption p { margin:0; font:500 clamp(15px, 1.1vw, 17px)/1.5 Inter, sans-serif; color:#424245; }
 @media (max-width:820px) { #ch .pp-ba .three { grid-template-columns:1fr; gap:7vh; }  #ch .pp-ba .sw button { padding:11px 13px; font-size:14px; } }
 
-/* 4 the brand */
-#ch .pp-brand { display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:16px; }
-#ch .pp-brand > div { border-radius:28px; background:#f5f5f7; position:relative; overflow:hidden; box-sizing:border-box; }
-#ch .pp-brand .mark { grid-column:span 5; grid-row:span 2; min-height:min(68vh, 620px); display:grid; place-items:center; background:radial-gradient(120% 60% at 50% 112%, rgba(166,242,200,.5), transparent 60%), linear-gradient(180deg, #187a50 0%, #0f5c3b 52%, #0b4a2f 100%); }
-#ch .pp-brand .mark .pp-ic { width:46%; height:auto; overflow:visible; filter:drop-shadow(0 34px 38px rgba(3,40,24,.5)) drop-shadow(0 4px 8px rgba(3,40,24,.3)); }
-#ch .pp-brand .mark h5 { position:absolute; left:32px; bottom:26px; margin:0; font:650 clamp(30px, 3vw, 46px)/1 Figtree, sans-serif; letter-spacing:-.03em; color:#fff; }
-#ch .pp-ic .i-tile { transform-box:fill-box; transform-origin:center; transform:scale(.82); opacity:0; transition:transform 1s var(--pop), opacity .5s ease; }
-#ch .pp-ic .i-mug { transform:translateY(9px); opacity:0; transition:transform .9s var(--pop) .3s, opacity .5s ease .3s; }
-#ch .pp-ic .i-st { stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset .6s ease .8s; } #ch .pp-ic .i-st.b { transition-delay:.92s; }
-#ch .pp-ic .i-sm { opacity:0; transition:opacity .5s ease 1.2s; }
-#ch .pp-brand.in .pp-ic .i-tile, #ch .pp-brand.in .pp-ic .i-mug { transform:none; opacity:1; } #ch .pp-brand.in .pp-ic .i-st { stroke-dashoffset:0; } #ch .pp-brand.in .pp-ic .i-sm { opacity:1; }
-#ch .pp-brand .cols { grid-column:span 7; display:grid; grid-template-columns:1.7fr 1fr 1fr .8fr; gap:10px; padding:16px; min-height:250px; }
-#ch .pp-brand .cols div { border-radius:16px; padding:16px; display:flex; flex-direction:column; justify-content:flex-end; transform:translateY(16px); opacity:0; transition:transform .8s var(--pop) calc(var(--i) * 80ms + .2s), opacity .6s ease calc(var(--i) * 80ms + .2s); }
-#ch .pp-brand.in .cols div { transform:none; opacity:1; }
-#ch .pp-brand .cols b { font:650 17px/1.2 Figtree, sans-serif; } #ch .pp-brand .cols span { margin-top:4px; font:500 13.5px/1.35 Figtree, sans-serif; opacity:.82; }
-#ch .pp-brand .type { grid-column:span 7; padding:30px 32px; display:grid; grid-template-columns:auto 1fr; gap:4vw; align-items:end; }
-#ch .pp-brand .type .aa { font:650 clamp(90px, 11vw, 168px)/.82 Figtree, sans-serif; letter-spacing:-.05em; }
-#ch .pp-brand .type p { margin:0; font:650 clamp(22px, 2.2vw, 34px)/1.12 Figtree, sans-serif; letter-spacing:-.02em; } #ch .pp-brand .type small { display:block; margin-bottom:12px; font:500 15px Figtree, sans-serif; color:var(--ink2); letter-spacing:0; }
-#ch .pp-brand .logos { grid-column:span 7; padding:30px 32px; } #ch .pp-brand .logos .rw { display:grid; grid-template-columns:repeat(8, minmax(0,1fr)); gap:clamp(8px, 1vw, 14px); container-type:inline-size; }
-#ch .pp-brand .logos .lg { --s:calc((100cqw - 7 * clamp(8px, 1vw, 14px)) / 8); width:100%; aspect-ratio:1; border-radius:26%; background:var(--bg); padding:calc(var(--s) * var(--pad)); box-sizing:border-box; overflow:hidden; transform:scale(.6); opacity:0; transition:transform .7s var(--pop) calc(var(--i) * 55ms), opacity .4s ease calc(var(--i) * 55ms); }
-#ch .pp-brand .logos .lg.w { box-shadow:inset 0 0 0 1px rgba(17,17,18,.08); } #ch .pp-brand .logos .lg img { display:block; width:100%; height:100%; object-fit:contain; }
-#ch .pp-brand.in .logos .lg { transform:none; opacity:1; }
-#ch .pp-brand .logos p { margin:20px 0 0; max-width:30em; font:500 16px/1.45 Figtree, sans-serif; color:var(--ink2); }
-#ch .pp-brand .ui { grid-column:span 5; padding:30px 32px; display:flex; flex-wrap:wrap; gap:16px 14px; align-items:center; align-content:center; justify-content:center; }
-#ch .pp-brand .ui .lv { display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:99px; background:#e5484d; color:#fff; font:700 13px/1 Figtree, sans-serif; letter-spacing:.04em; } #ch .pp-brand .ui .lv i { width:7px; height:7px; border-radius:50%; background:#fff; animation:ppBreathe 2.4s ease-in-out infinite; }
-#ch .pp-brand .ui .btn { border:0; cursor:pointer; padding:15px 26px; border-radius:99px; color:#fff; font:650 16px/1 Figtree, sans-serif; background:linear-gradient(180deg, #187a50, #0d5536); box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 10px 22px -14px rgba(15,92,59,.85); transition:transform .18s ease; } #ch .pp-brand .ui .btn:active, #ch .pp-brand .ui .fo:active { transform:scale(.96); }
-#ch .pp-brand .ui .fo { border:0; cursor:pointer; height:40px; padding:0 18px; border-radius:99px; background:#111112; color:#fff; font:650 15px/1 Figtree, sans-serif; overflow:hidden; transition:transform .18s ease, background .3s, color .3s; } #ch .pp-brand .ui .fo span { display:block; height:40px; line-height:40px; transition:transform .45s var(--pop); }
-#ch .pp-brand .ui .fo.on { background:#e7f1eb; color:var(--g); } #ch .pp-brand .ui .fo.on span { transform:translateY(-40px); }
-#ch .pp-brand .ui .nm { display:inline-flex; align-items:center; gap:6px; font:650 17px/1 Figtree, sans-serif; }
-#ch .pp-brand .ui .upc { display:inline-block; width:48px; padding:7px 0 6px; border-radius:13px; background:var(--g); color:#fff; text-align:center; font:700 15px/1.2 Figtree, sans-serif; } #ch .pp-brand .ui .upc svg { display:block; width:12px; height:12px; margin:0 auto 2px; }
-@media (max-width:900px) { #ch .pp-brand > div { grid-column:1 / -1 !important; } #ch .pp-brand .mark { min-height:52vh; } #ch .pp-brand .cols { grid-template-columns:1fr 1fr; } #ch .pp-brand .logos .rw { grid-template-columns:repeat(4, minmax(0,1fr)); } #ch .pp-brand .logos .lg { --s:calc((100cqw - 3 * clamp(8px, 1vw, 14px)) / 4); } #ch .pp-brand .cols div { min-height:110px; } #ch .pp-brand .type { grid-template-columns:1fr; } }
-
-/* 5 the roadmap */
+/* 4 the roadmap */
 #ch .pp-road { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0 4vw; position:relative; padding-top:38px; margin-top:8vh; font-family:Inter, sans-serif; }
 #ch .pp-road::before { content:''; position:absolute; left:0; right:0; top:7px; height:1.5px; background:#d2d2d7; transform:scaleX(0); transform-origin:left; transition:transform 1.4s cubic-bezier(.5,0,.2,1); } #ch .pp-road.in::before { transform:none; }
 #ch .pp-road > div { position:relative; opacity:0; transform:translateY(14px); transition:opacity .7s ease calc(var(--i) * .28s + .15s), transform .9s var(--pop) calc(var(--i) * .28s + .15s); } #ch .pp-road.in > div { opacity:1; transform:none; }
@@ -163,15 +146,29 @@ const room = CSS + `<div class="pp pp-room">
     <p class="line">“Your bullets say what you worked on. Say what changed because of you.”</p></div>
 </div>`
 
-// 2 the flow at low fidelity. Each screen is a few grey blocks: T title, L line, S short line, I picture, I2 small picture,
-//   R list row, C chips, B button, O icon, D code boxes, P page, G gap. A dark frame is a screen the camera fills.
-const wf = (label, spec, i, dk) => `<div class="wf" style="--i:${i}"><div class="fr${dk ? ' dk' : ''}">${spec.split(' ').map(k => `<i class="${k}"></i>`).join('')}</div><p>${label}</p></div>`
-const seeker = [['What you’re looking for', 'T S C C C B'], ['Companies to follow', 'T S R R R R B'], ['Live now', 'T C I R R'], ['The live room', 'S C G L L B', 1], ['Ask, with your resume', 'T R R S B'], ['Your resume, reviewed', 'S G P L B', 1]]
-const pro = [['Where you work', 'T S R L L B'], ['A code to your work email', 'T S D G B'], ['Camera and a title', 'T L G C B', 1], ['Questions, ranked', 'S C G R R R', 1], ['How the session went', 'T I2 L S B'], ['Your channel', 'O T S I2 R']]
+// 2 the flow at low fidelity. Each screen carries its real words in grey: x is a picture or the camera, a filled pill is the main action.
+const wf = (label, note, body, i, v) => `<div class="wf" style="--i:${i}"><div class="fr${v ? ' v' : ''}">${body}</div><p><b>${label}</b>${note}</p></div>`
+const rw = (a, b, c, right = '', sq) => `<div class="r"><i class="av${sq ? ' sq' : ''}"></i><div><b>${a}</b>${b ? `<small>${b}</small>` : ''}</div>${right}</div>`
+const qr = (text, who, n, f) => `<div class="r"><div><b>${text}</b><small>${who}</small></div><span class="vt${f ? ' f' : ''}">${n}</span></div>`
+const top = (name, co) => `${rw(name, co, 0, '<span class="pl">Follow</span>')}<div class="ch"><span class="pl f">LIVE</span><span class="pl">1,264</span><span class="pl">2 open roles</span></div>`
+const seeker = [
+  ['What you’re looking for', 'The fields you pick are saved to your profile.', `<div class="t">What are you looking for?</div><div class="s">Pick as many as you like.</div><div class="g2"><span class="on">Engineering</span><span>Product</span><span>Design</span><span>Data</span><span>Finance</span><span>Consulting</span></div><div class="sp"></div><div class="b">Continue</div>`],
+  ['Live', 'Home is a short list that ends. It is not a feed.', `<div class="t">Live</div><div class="ch"><span class="pl f">All</span><span class="pl">Recruiters</span><span class="pl">In the job</span></div><div class="x" style="height:9.5em; padding:.6em"><span class="pl f">LIVE</span></div>${rw('What we actually screen for in a new-grad resume', 'Hannah Novak, Stripe')}<div class="h">Starting soon</div><div class="cd"><small>In 22 min</small><b style="margin:.2em 0 0">My new-grad loop at Stripe</b></div><div class="tb"><div><b>Live</b><span>Schedule</span><span>Companies</span></div><i></i></div>`],
+  ['The live room', 'The host fills the screen and chat sits over the bottom.', `${top('Hannah Novak', 'Stripe')}<div class="sp"></div><div class="cp">So the first pass on a new-grad resume takes about ninety seconds.</div><div class="ct"><b>Kai</b>this is so helpful<br><b>Nora</b>is this being recorded?</div><div class="r"><div class="in" style="border-radius:99px; background:#fff">Say something</div><i class="av" style="background:#fff"></i></div>`, 1],
+  ['Questions', 'Anyone can upvote. The top question is answered next.', `${rw('Hannah Novak', 'Stripe')}<div class="sp"></div><div class="sh"><div class="t">Questions</div><div class="ch"><span class="pl f">Top</span><span class="pl">New</span></div>${qr('Is the hours thing exaggerated?', 'Ananya', 4)}${qr('Can you switch from trading to research later?', 'Laura', 2)}${qr('Can you look at my resume before I apply?', 'Your question, resume attached', 1, 1)}<div class="in" style="border-radius:99px">Ask a question</div></div>`, 1],
+  ['Your resume, reviewed', 'When the question comes up, the host reads the resume on screen.', `${top('Hannah Novak', 'Stripe')}<div class="cd"><div class="r" style="align-items:flex-start"><div><small>Hannah is reviewing your resume</small><b style="margin-top:.4em">Can you look at my resume before I apply?</b><small>You asked this</small></div><i class="pg"></i></div></div><div class="sp"></div><div class="ct"><b>Leo</b>okay that makes sense<br><b>Hana</b>writing that down</div><div class="r"><div class="in" style="border-radius:99px; background:#fff">Say something</div><i class="av" style="background:#fff"></i></div>`, 1],
+]
+const pro = [
+  ['Where you work', 'Every host shows an employer and a title.', `<div class="t">Where do you work?</div><div class="s">Hosts show their employer, and we check it with your work email next.</div><div class="g4">${['Airbnb', 'Figma', 'Goldman', 'Jane Street', 'McKinsey', 'Notion', 'Ramp', 'Stripe'].map(n => `<span><i class="av sq"></i>${n}</span>`).join('')}</div><div class="h">Your title</div><div class="in">Software Engineer</div><div class="sp"></div><div class="b">Continue</div>`],
+  ['Verify your work email', 'A code sent to the work address earns the green badge.', `<div class="t">Verify your work email</div><div class="s">Viewers see a badge once you’re verified.</div>${rw('Software Engineer', 'Stripe', 0, '', 1)}<div class="in">alex@stripe.com</div><div class="s">Enter the 6-digit code we sent.</div><div class="cd6"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sp"></div><div class="b">Verify</div>`],
+  ['Camera and a title', 'You see yourself first and type the title on the picture.', `${rw('Alex', 'Stripe')}<div class="t">Intern applications, open Q&amp;A</div><div class="s">29 of 80</div><div class="sp"></div><div class="h">You’re talking as</div><div class="sg"><span class="on">A recruiter</span><span>Someone in the job</span></div><div class="r in" style="background:#fff"><div>Pin open roles</div>None</div><div class="b o">Go live</div>`, 1],
+  ['Live, with questions', 'Questions arrive most upvoted first. One tap answers the top one.', `<div class="ch"><span class="pl f">LIVE</span><span class="pl">312</span></div><div class="sp"></div><div class="sh"><div class="t">Questions</div>${qr('How technical is the first screen?', 'Mia', 9).replace('</div><span', '</div><span class="pl f">Answer</span><span')}${qr('Do you sponsor visas for new grads?', 'Raj', 6)}${qr('Does a referral change anything?', 'Emma', 3)}<div class="b o">End session</div></div>`, 1],
+  ['Your channel', 'Followers and each past session, with its answered questions.', `${rw('Alex', 'Software Engineer at Stripe')}<div class="cd"><div class="r"><span class="nb">9</span><div><b>followers</b><small>+9 from your last session</small></div></div></div><div class="b">Go live</div><div class="h">Your sessions</div><div class="cd"><small>Today, 24 min</small><b style="margin:.2em 0 .3em">Intern applications, open Q&amp;A</b><small>312 at peak, 3 of 7 questions answered</small></div><div class="s">1&nbsp; How technical is the first screen?<br>2&nbsp; Do you sponsor visas for new grads?</div>`],
+]
 const flow = `<div class="pp pp-tile pp-flowwrap"><div class="pp pp-flow">
-  <div class="start">${wf('Welcome', 'G O T S B B', 0)}${wf('How will you use Prep?', 'T S I2 I2 B', 1)}</div>
-  <div class="rows"><div class="row s"><h5>Looking for a job</h5>${seeker.map((x, i) => wf(x[0], x[1], i + 3, x[2])).join('')}</div>
-  <div class="row p"><h5>Professional</h5>${pro.map((x, i) => wf(x[0], x[1], i + 3, x[2])).join('')}</div></div>
+  <div class="start">${wf('How will you use Prep?', 'One question decides which screens follow.', `<div class="t">How will you use Prep?</div><div class="s">You can switch later.</div><div class="cd"><b>I’m looking for a job</b><small>Join live sessions, ask questions, and get feedback on your resume.</small></div><div class="cd"><b>I’m a professional</b><small>Host live sessions for people applying to your field, and grow your following.</small></div>`, 0)}</div>
+  <div class="rows"><div class="row s"><h5>Looking for a job</h5>${seeker.map((x, i) => wf(x[0], x[1], x[2], i + 2, x[3])).join('')}</div>
+  <div class="row p"><h5>Professional</h5>${pro.map((x, i) => wf(x[0], x[1], x[2], i + 2, x[3])).join('')}</div></div>
 </div></div>`
 
 // 3 before and after: the October website and the December phone app, one switch for all three
@@ -182,23 +179,12 @@ const ba = `<div class="pp pp-ba"><div class="sw"><i></i><button type="button" d
   ${pair('golive', 2, 'The camera is the screen', 'Going live was a form. Now you see yourself first, type the title on top of the picture and press one button.')}
 </div></div>`
 
-// 4 the brand
-const LOGOS = [['Stripe', 'stripe.svg', '#635bff', .25], ['Jane Street', 'janestreet.svg', '#fff', .17], ['Figma', 'figma.svg', '#fff', .22], ['McKinsey', 'mckinsey-white.svg', '#051c2c', .09], ['Ramp', 'ramp.png', '#e4f222', 0], ['Goldman Sachs', 'goldman.png', '#fff', 0], ['Notion', 'notion.svg', '#fff', .2], ['Airbnb', 'airbnb.svg', '#ff385c', .22]]
-const COLS = [['#0f5c3b', '#fff', 'Forest', 'Actions, selection and the verified badge'], ['#111112', '#fff', 'Ink', 'Text'], ['#fff', '#111112', 'Card', 'White cards on a grey page'], ['#e5484d', '#fff', 'Red', 'Only for LIVE']]
-const brand = `<div class="pp pp-brand">
-  <div class="mark">${ICON}<h5>Prep</h5></div>
-  <div class="cols">${COLS.map((c, i) => `<div style="--i:${i}; background:${c[0]}; color:${c[1]}"><b>${c[2]}</b><span>${c[3]}</span></div>`).join('')}</div>
-  <div class="type"><div class="aa">Aa</div><p><small>Figtree</small>What we actually screen for in a new-grad resume</p></div>
-  <div class="logos"><div class="rw">${LOGOS.map((l, i) => `<div class="lg${l[2] === '#fff' ? ' w' : ''}" style="--i:${i}; --bg:${l[2]}; --pad:${l[3]}"><img src="m/cs/prep/logos/${l[1]}" alt="${l[0]}" loading="lazy"></div>`).join('')}</div><p>Each company’s real mark sits on a tile shaped like its own app icon.</p></div>
-  <div class="ui"><span class="lv"><i></i>LIVE</span><span class="nm">Hannah Novak ${VER}</span><button class="fo" type="button"><span>Follow</span><span>Following</span></button><span class="upc">${UP}14</span><button class="btn" type="button">Join the room</button></div>
-</div>`
-
-// 5 the roadmap
+// 4 the roadmap
 const road = `<div class="pp pp-road">
   <div class="cur" style="--i:0"><h4>Now</h4><p>A coded prototype of both sides of the room, with a tour that plays itself.</p><p>Every count, question and vote comes from one simulation.</p></div>
   <div style="--i:1"><h4>Next</h4><p>One evening with a campus career centre: one recruiter and real students.</p><p>See whether people stay for questions that aren’t their own.</p></div>
   <div style="--i:2"><h4>Later</h4><p>Real video and real work-email checks in place of the simulation.</p><p>A first company hosting on its own schedule.</p></div>
 </div>`
 
-window.PREP_X = { room, flow, ba, brand, road }
+window.PREP_X = { room, flow, ba, road }
 })()

@@ -354,7 +354,6 @@ window.CASES = {
         { tab: 'Your channel', src: 'm/cs/prep/channel.mp4', poster: 'm/cs/prep/channel.webp', h: 'Build a following.', p: 'Each session ends with how many people followed you. Your channel keeps that count and every session you’ve hosted, chaptered by the questions you answered.' } ] },
       { label: 'Structure', type: 'html', h: 'Two ways in, one room', p: ['Prep asks one question at the start: are you looking for a job, or are you a professional? Each answer leads to its own set of screens, and both end in the same live room. This is the shipped app drawn at low fidelity.'], html: PREP_X.flow },
       { label: 'Iteration', type: 'html', h: 'From a website to a phone app', p: ['In October Prep was a responsive website. I audited it screen by screen against the apps people already use to watch live video, and rebuilt it as a phone app in December. These are three of the nine findings.'], html: PREP_X.ba },
-      { label: 'Brand', type: 'html', h: 'One green, a coffee mug and real logos', html: PREP_X.brand },
       { label: 'Reflection', type: 'text', h: 'What’s next.', p: ['Prep is a prototype, and nobody has hosted on it yet. Next I’d run one evening with a campus career centre: one recruiter, real students, and see whether people stay for questions that aren’t their own.'] },
       { type: 'html', html: PREP_X.road },
     ],
