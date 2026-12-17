@@ -475,6 +475,7 @@
         h += `<section class="cs-b b-${b.type}">` + head(b)
         if (b.type === 'text' && b.stack) h += `<div class="cs-say${b.big ? ' lg' : ''}"><h3>${esc(b.h)}</h3>${b.p.map(t => `<p>${nm(t)}</p>`).join('')}</div>`
         else if (b.type === 'text') h += `<div class="cs-text"><h3>${esc(b.h)}</h3><div>${b.p.map(t => `<p>${esc(t)}</p>`).join('')}${pts(b.pts)}</div></div>`
+        if (b.type === 'html') h += `${b.p ? `<div class="tx">${b.p.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}${b.html}`
         if (b.type === 'quote') h += `<div class="cs-quote"><p>${esc(b.q)}</p>${b.by ? `<small>${esc(b.by)}</small>` : ''}</div>`
         if (b.type === 'pair') h += `<div class="cs-pair n${b.items.length}">${b.items.map(x => `<figure>${stage(x)}${x.cap ? `<figcaption>${esc(x.cap)}</figcaption>` : ''}</figure>`).join('')}</div>`
         if (b.type === 'tabs') h += `<div class="cs-tabs"><nav>${b.items.map((x, i) => `<button data-i="${i}" class="${i ? '' : 'on'}">${esc(x.tab)}</button>`).join('')}</nav>`
@@ -720,6 +721,15 @@
     scroller.querySelectorAll('.body video').forEach(v => v.addEventListener('loadedmetadata', measure))
     // a long email scrolls through its window while the pointer is on it (a tap starts and stops it on a phone)
     // the Harvard Shop page: figures count up and settle green, rank bars grow, wall frames and sections rise in as they are reached
+    // drawn sections (Prep): each plays its motion once, the first time it is reached; the before/after switch flips all three phones
+    if (scroller.querySelector('.pp')) {
+      const pps = scroller.querySelectorAll('.pp-room, .pp-flow, .pp-ba, .pp-brand, .pp-road')
+      const flip = (ba, on) => { ba.classList.add('moving'); ba.classList.toggle('after', on); clearTimeout(ba._t); ba._t = setTimeout(() => ba.classList.remove('moving'), 1500) }
+      if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add('in'); if (e.target.classList.contains('pp-ba')) setTimeout(() => flip(e.target, true), 900) }), { threshold: .3 }); pps.forEach(p => io.observe(p)) }
+      else pps.forEach(p => p.classList.add('in', 'after'))
+      scroller.querySelectorAll('.pp-ba .sw button').forEach(b => b.addEventListener('click', () => flip(b.closest('.pp-ba'), b.dataset.v === '1')))
+      scroller.querySelectorAll('.pp-brand .fo').forEach(b => b.addEventListener('click', () => b.classList.toggle('on')))
+    }
     if (scroller.querySelector('.cs-wall') && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const count = (el, ms, done) => { const m = el.textContent.match(/^(\D*)([\d,]+(?:\.\d+)?)([\s\S]*)$/); if (!m) return
         const end = parseFloat(m[2].replace(/,/g, '')), dec = (m[2].split('.')[1] || '').length, t0 = performance.now()
