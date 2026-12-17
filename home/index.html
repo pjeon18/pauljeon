@@ -875,5 +875,47 @@ function openCard(i) {
   })()
 })()
 </script>
+<!-- the capsule: once the plain header has scrolled away, the same links gather in one small glass pill at the top centre.
+     It is a second element; the header above is untouched. It hides on project pages, which cover the whole window. -->
+<style>
+  .cap { position:fixed; top:max(12px, env(safe-area-inset-top)); left:50%; z-index:46; display:flex; align-items:center; padding:4px; border-radius:99px;
+    background:rgba(255,255,255,.64); -webkit-backdrop-filter:blur(20px) saturate(175%); backdrop-filter:blur(20px) saturate(175%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.62), inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 .5px rgba(0,0,0,.08), 0 10px 26px -14px rgba(0,0,0,.24);
+    font:500 var(--S)/1 Inter; letter-spacing:.06em; text-transform:uppercase;
+    opacity:0; visibility:hidden; transform:translate(-50%, -8px) scale(.97); transition:opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1), visibility 0s .45s; }
+  html.cap-on .cap { opacity:1; visibility:visible; transform:translate(-50%, 0); transition-delay:0s; }
+  .cap a { position:relative; z-index:1; padding:10px 14px; border-radius:99px; color:var(--ink); text-decoration:none; white-space:nowrap; }
+  /* the current section sits on a slightly brighter inner pill, which slides to wherever you go */
+  .cap .pill { position:absolute; left:0; top:4px; bottom:4px; width:0; border-radius:99px; background:rgba(255,255,255,.84); box-shadow:0 1px 3px rgba(0,0,0,.09), inset 0 0 0 .5px rgba(0,0,0,.04);
+    transition:transform .5s cubic-bezier(.2,.8,.2,1), width .5s cubic-bezier(.2,.8,.2,1), opacity .3s ease; }
+  .nav { transition:opacity .35s ease; }
+  html.panel.cap-on .nav { opacity:0; pointer-events:none; }   /* on Me and Résumé the pinned text header hands over to the capsule once you scroll */
+  @media (prefers-reduced-motion: reduce) { .cap, .cap .pill { transition-duration:.01s; } }
+</style>
+<div class="cap" id="cap" aria-hidden="true"><i class="pill"></i></div>
+<script>
+(() => {
+  const root = document.documentElement, cap = document.getElementById('cap'), pill = cap.querySelector('.pill')
+  // the capsule's links are copies of the header's, and a click on one clicks the original, so there is one set of behaviour
+  const links = [...document.querySelectorAll('.nav .r a')].filter(a => !a.hidden).map(a => {
+    const b = document.createElement('a'); b.href = a.getAttribute('href'); b.textContent = a.textContent; b.dataset.for = a.id
+    b.onclick = e => { e.preventDefault(); a.click() }; cap.appendChild(b); return b })
+  const current = () => root.classList.contains('panel') ? 'nav' + (root.dataset.pane || '').replace(/^./, c => c.toUpperCase()) : root.classList.contains('play') ? 'navPlay' : 'navWork'
+  const place = () => { const el = links.find(b => b.dataset.for === current())
+    if (!el) { pill.style.opacity = 0; return }
+    pill.style.opacity = 1; pill.style.width = el.offsetWidth + 'px'; pill.style.transform = `translateX(${el.offsetLeft}px)` }
+  // it shows once the page (or the open Me / Résumé panel) has scrolled past the plain header
+  const sync = () => { const p = root.classList.contains('panel') && root.dataset.pane ? document.getElementById(root.dataset.pane) : null
+    const on = !(window.Chapter && Chapter.isOpen()) && (p ? p.scrollTop > 36 : scrollY > 64)
+    root.classList.toggle('cap-on', on); cap.setAttribute('aria-hidden', String(!on)); cap.inert = !on }
+  let raf = 0; const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; sync() }) }
+  addEventListener('scroll', req, { passive: true })
+  document.querySelectorAll('.pane').forEach(p => p.addEventListener('scroll', req, { passive: true }))
+  new MutationObserver(() => { place(); req() }).observe(root, { attributes: true, attributeFilter: ['class', 'data-pane'] })
+  const ch = document.getElementById('ch'); if (ch) new MutationObserver(() => { req(); setTimeout(req, 800) }).observe(ch, { attributes: true, attributeFilter: ['class'] })
+  addEventListener('resize', place); if (document.fonts) document.fonts.ready.then(place)
+  place(); sync()
+})()
+</script>
 </body>
 </html>
