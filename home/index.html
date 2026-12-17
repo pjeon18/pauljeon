@@ -75,7 +75,8 @@
   .card:hover .dev.icon { transform:translate(-50%, -50%) translateY(-8px); }
   /* Pick Up: on hover the app's screens slide in as three staggered columns around the icon (Paul, 16 Dec 2026).
      --spr is a spring curve built in script: it covers most of the distance in the first third, then settles. */
-  .pgrid { position:absolute; inset:0; pointer-events:none; --pw:22cqw; --pg:2.4cqw; }
+  .pgrid { position:absolute; inset:0; pointer-events:none; --pw:22cqw; --pg:2.4cqw; opacity:0; transition:opacity .12s ease .4s; }   /* hidden at rest, so no screen can peek in at a corner */
+  .card.on .pgrid { opacity:1; transition:opacity .08s ease; }
   .pgrid .pcol { position:absolute; left:calc(50% - var(--pw) / 2); width:var(--pw); display:flex; flex-direction:column; gap:var(--pg); will-change:transform;
     transition:transform .46s cubic-bezier(.5,0,.85,.35); }
   .pgrid .pcol.l { left:calc(50% - var(--pw) * 1.5 - var(--pg)); top:-34cqh; transform:translateY(150cqh); }
@@ -263,7 +264,7 @@
 <script src="cs.js"></script>
 <script src="prep-case.js?v=2"></script>
 <script src="cases.js?v=13"></script>
-<script src="detail2.js?v=37"></script>
+<script src="detail2.js?v=39"></script>
 <script>
 const LOOK = {   // the site's card thumbnail, the loop that plays on hover, the colour, the kind of work
   'homework-helper': ['m/homework-helper-thumb.webp', 'm/homework-helper-loop.mp4', '#FF7A1A', 'Product design'],
@@ -407,7 +408,7 @@ const cards = PROJ.map((it, i) => {
   // an odd tile left over at the end of the two-up rows takes the whole row
   { const reg = PROJ.filter(p => !TRIO.includes(p.id)), last = reg.length % 2 === 1 && reg[reg.length - 1] === it
     TRIO.includes(it.id) ? el.classList.add('w4', 'small') : el.classList.add(last ? 'w12' : 'w6') }
-  const vid = src => `<video src="${src}" muted loop autoplay playsinline preload="auto"`
+  const vid = src => `<video src="${src}" muted loop playsinline ${i < 2 ? 'autoplay preload="auto"' : 'preload="metadata"'}`   // later tiles load their loop as they come near
   const media = kind === 'full' ? `${vid(MEDIA[it.id])} class="full"></video>`
     : kind === 'winv' ? `${vid(MEDIA[it.id])} class="dev winv"></video>`
     : kind === 'phonev' ? `<div class="dev phonev"><div class="scr">${vid(LOOK[it.id][1])} poster="${LOOK[it.id][0]}"></video><i class="isl"></i></div></div>`
@@ -432,7 +433,7 @@ const cards = PROJ.map((it, i) => {
   hoverPiece('iso-redesign', c => { const v = c.el.querySelector('.isobg'); clearTimeout(v._t); v.currentTime = 0; v.play().catch(() => {}) },
     c => { const v = c.el.querySelector('.isobg'); v._t = setTimeout(() => v.pause(), 420) }) }
 // loops play only while their tile is near the screen; off-screen decoding is what makes the page scroll heavy
-{ const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause() }), { rootMargin: '25% 0px' })
+{ const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause() }), { rootMargin: '60% 0px' })
   grid.querySelectorAll('video:not(.isobg)').forEach(v => vio.observe(v)) }
 const end = document.createElement('section'); end.className = 'end'
 // the invite is Paul's own line (30 Nov 2026)
@@ -728,7 +729,9 @@ function resize() {
 const nowEl = document.getElementById('now'), nowT = document.getElementById('nowT'), nowM = document.getElementById('nowM')
 let nowShown = -1, nowTimer = 0
 const t0 = performance.now(), outExpo = k => k >= 1 ? 1 : 1 - Math.pow(2, -10 * k), rows = [...document.querySelectorAll('#lists > *')]
+let glOn = true, lastKey = ''
 function frame(now) {
+  if (Chapter.isOpen()) { if (glOn) { glOn = false; cv.style.display = 'none' } lastKey = ''; return requestAnimationFrame(frame) }   // a case study covers the page: draw nothing behind it
   const prev = x
   x += (tx - x) * 0.085
   if (Math.abs(tx - x) < 0.35) x = tx = Math.round(tx)          // settle on a whole pixel, so type is drawn sharp
@@ -741,6 +744,10 @@ function frame(now) {
   document.getElementById('who').classList.toggle('on', scrollY > innerHeight * 0.5)
 
 
+  // the shader canvas covers the whole window, so it is only kept on screen (and redrawn) while its block is in view
+  const glNeed = blocks.some(b => { const r = b.el.getBoundingClientRect(); const vis = r.bottom >= -40 && r.top <= innerHeight + 40; if (!vis && r.top > innerHeight) b.start = null; return vis })
+  if (glNeed !== glOn) { glOn = glNeed; cv.style.display = glNeed ? '' : 'none' }
+  if (glNeed) {
   gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT)
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.useProgram(P)
   gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform1f(U.uDpr, DPR); gl.uniform1f(U.uTime, t); gl.uniform1f(U.uVel, Chapter.isOpen() ? 0 : vel)
@@ -755,6 +762,10 @@ function frame(now) {
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, b.tex); gl.uniform1i(U.uTex, 0)
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
   })
+  }
+  const key = x.toFixed(1) + '|' + scrollY + '|' + innerWidth + '|' + innerHeight
+  if (key === lastKey) return requestAnimationFrame(frame)   // nothing moved since the last frame
+  lastKey = key
   let fi = 0, best = 1e9
   cards.forEach((c, i) => { const r = c.el.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - innerWidth / 2); if (d < best) { best = d; fi = i } })
   // only once that card has been turned over, so the corner never gives a face-down card away

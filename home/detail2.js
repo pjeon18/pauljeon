@@ -380,6 +380,7 @@
   #ch .hero.tile { background:#eee; }
   #ch .hero .hero-tile { position:absolute !important; inset:0; margin:0 !important; container-type:size; }
   #ch .hero .hero-tile .slot { display:none; }
+  #ch .hero .hero-tile .pgrid { animation:pgOut .42s ease .04s forwards; } @keyframes pgOut { to { opacity:0; visibility:hidden; } }
   #ch .hero .hero-tile video.full { position:absolute; inset:0; width:100%; height:100%; margin:0; border:0; object-fit:cover; }   /* not the case study's .full frame */
   #ch .hero .hero-tile .dev.lifted { transform:translateX(-50%) translateY(-10px); }
   #ch .hero .hero-tile .dev.icon.lifted, #ch .hero .hero-tile .dev.pic.lifted { transform:translate(-50%, -50%) translateY(-8px); }
@@ -542,8 +543,8 @@
   // so the boot never lands in the middle of a scroll
   function preloadFrames(it) {
     const start = f => { if (f && !f.src && cur === it) f.src = f.dataset.src }
-    setTimeout(() => start(scroller.querySelector('.demo iframe')), 700)
-    setTimeout(() => start(scroller.querySelector('.full iframe')), 1800)
+    setTimeout(() => start(scroller.querySelector('.demo iframe')), 1700)   // after the opening has settled, so the app's boot never shares frames with it
+    setTimeout(() => start(scroller.querySelector('.full iframe')), 3400)
   }
   // the case study scrolls itself once it fills the screen; until then (and when you scroll
   // back up past its top) the wheel moves this page instead
@@ -660,6 +661,7 @@
   // project fades up in place, so moving between projects never closes and reopens a window.
   function build(it, fromEl, h, mode) {
     busy = true; cur = it; hooks = h || {}; y = ty = 0; pull = 0; from = fromEl
+    loopKey = ''
     scroller.style.transform = 'translateY(0px)'
     root.style.setProperty('--acc', it.acc); root.style.setProperty('--tint', it.tint)
     const art = hooks.heroArt && hooks.heroArt()
@@ -670,6 +672,8 @@
       hero.innerHTML = `<div class="card hero-tile p-${it.id}"></div><div class="over"><small>${esc(it.area)} · ${esc(it.year)}</small><h1>${esc(it.title)}.<br><span>${esc(it.short || it.head)}</span></h1></div>`
       const cl = art.cloneNode(true); hero.firstChild.appendChild(cl)
       const stage = document.createElement('div'); stage.className = 'stage'; stage.append(...cl.childNodes); cl.appendChild(stage)
+      // Pick Up's screen grid starts where the tile left it, then flies out and fades, so the open hero is the icon alone
+      if (cl.querySelector('.pgrid')) { const ht = hero.firstChild; ht.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => ht.classList.remove('on'))) }
       // the headline needs its own band wherever it would sit on the work: always on a phone, and on a wide screen
       // for the screenshots that span the page (a phone or an icon stands clear of it there)
       const dev = stage.querySelector('.dev'), kind = dev && ['win', 'winv', 'panel', 'pic', 'phone', 'phonev', 'icon', 'logo'].find(c => dev.classList.contains(c))
@@ -842,8 +846,13 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && cur) close() })
   closeB.onclick = () => close()
   addEventListener('resize', measure)
+  let loopKey = ''
   ;(function loop() {
     if (cur && phase === 'open') {
+      if (Math.abs(ty - y) < 0.05) y = ty
+      const key = y + '|' + ty + '|' + maxY + '|' + innerWidth + '|' + innerHeight
+      if (key === loopKey) return requestAnimationFrame(loop)   // at rest: nothing to place
+      loopKey = y === ty ? key : ''
       y += (ty - y) * (touchMode ? 0.55 : 0.18)
       scroller.style.transform = `translateY(${-y}px)`
       // the film settles from the full screen into its card as you scroll, then rides up with the page
