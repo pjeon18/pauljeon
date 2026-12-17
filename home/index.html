@@ -105,6 +105,11 @@
   .card.p-pickup .dev.icon { z-index:2; transition:transform .46s cubic-bezier(.4,0,.6,1); }
   .card.p-pickup:hover .dev.icon { transform:translate(-50%, -50%); }
   .card.p-pickup.on .dev.icon { transform:translate(-50%, -50%) scale(.7); transition:transform 1.05s var(--spr, cubic-bezier(.16,1,.3,1)) .05s; }
+  /* ISO: on hover the phone drops to the bottom edge and the mark forms behind it (the opening of the brand film) */
+  .card .isobg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; opacity:0; transition:opacity .4s ease; }
+  .card.on .isobg { opacity:1; transition:opacity .22s ease; }
+  .card.p-iso-redesign .dev { z-index:1; transition:transform .5s cubic-bezier(.4,0,.6,1); }
+  .card.p-iso-redesign.on .dev { transform:translateX(-50%) translateY(60cqh); transition:transform 1.05s var(--spr, cubic-bezier(.16,1,.3,1)); }
   @media (prefers-reduced-motion:reduce) { .pgrid .pcol, .pgrid img { transition:none !important; } .pgrid .drift { animation:none; } }
   .card .dev.win { width:min(84cqw, 128cqh); top:21cqh; }
   .card .dev.panel { height:84cqh; width:auto; top:9cqh; }
@@ -408,19 +413,26 @@ const cards = PROJ.map((it, i) => {
     : kind === 'logo' ? `<img class="dev logo" src="${MEDIA[it.id]}" alt="${it.title}">`
     : kind === 'icon' ? `<img class="dev icon" src="${MEDIA[it.id]}" alt="${it.title}">`
     : `<img class="dev ${kind}" src="m/dev/${it.id}.webp" alt="${it.title}">`
-  el.innerHTML = `<div class="slot"><div class="art" style="${kind === 'full' ? '' : `background-image:url(${glow(it.id, i)})`}">${it.id === 'pickup' ? PGRID : ''}${media}</div></div><div class="lab">${it.title}<span>${it.short || ''}</span>${it.site ? `<a class="ext" href="${it.site[1]}" target="_blank" rel="noopener">${it.site[0]}<i>↗</i></a>` : ''}</div>`
+  el.innerHTML = `<div class="slot"><div class="art" style="${kind === 'full' ? '' : `background-image:url(${glow(it.id, i)})`}">${it.id === 'pickup' ? PGRID : it.id === 'iso-redesign' ? '<video class="isobg" src="m/dev/iso-logo-form.mp4" muted playsinline preload="auto"></video>' : ''}${media}</div></div><div class="lab">${it.title}<span>${it.short || ''}</span>${it.site ? `<a class="ext" href="${it.site[1]}" target="_blank" rel="noopener">${it.site[0]}<i>↗</i></a>` : ''}</div>`
   el.onclick = e => { if (!e.target.closest('a.ext')) openCard(i) }
   grid.appendChild(el)
   return { el, slot: el.querySelector('.slot'), up: true }
 })
-// the Pick Up grid plays on hover; where there is no hover (phones) it plays while the tile is mostly on screen
-{ const c = cards.find(c => c.el.classList.contains('p-pickup'))
-  if (c) { c.el.querySelectorAll('.pgrid img').forEach(i => i.decode && i.decode().catch(() => {}))   // decoded ahead, so the first hover has no blank screens
-    if (matchMedia('(hover:hover) and (pointer:fine)').matches) { c.el.addEventListener('pointerenter', () => c.el.classList.add('on')); c.el.addEventListener('pointerleave', () => c.el.classList.remove('on')) }
-    else new IntersectionObserver(es => es.forEach(e => c.el.classList.toggle('on', e.intersectionRatio > 0.7)), { threshold: [0, 0.7, 1] }).observe(c.slot) } }
+// hover pieces: Pick Up's screen grid, and ISO's mark forming behind the phone. Where there is no hover (phones)
+// they play while the tile is mostly on screen
+{ const fine = matchMedia('(hover:hover) and (pointer:fine)').matches
+  const hoverPiece = (id, on, off) => { const c = cards.find(c => c.el.classList.contains('p-' + id)); if (!c) return
+    const set = v => { if (c.el.classList.contains('on') === v) return; c.el.classList.toggle('on', v); v ? on && on(c) : off && off(c) }
+    if (fine) { c.el.addEventListener('pointerenter', () => set(true)); c.el.addEventListener('pointerleave', () => set(false)) }
+    else new IntersectionObserver(es => es.forEach(e => set(e.intersectionRatio > 0.7)), { threshold: [0, 0.7, 1] }).observe(c.slot)
+    return c }
+  const pu = hoverPiece('pickup')
+  if (pu) pu.el.querySelectorAll('.pgrid img').forEach(i => i.decode && i.decode().catch(() => {}))   // decoded ahead, so the first hover has no blank screens
+  hoverPiece('iso-redesign', c => { const v = c.el.querySelector('.isobg'); clearTimeout(v._t); v.currentTime = 0; v.play().catch(() => {}) },
+    c => { const v = c.el.querySelector('.isobg'); v._t = setTimeout(() => v.pause(), 420) }) }
 // loops play only while their tile is near the screen; off-screen decoding is what makes the page scroll heavy
 { const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause() }), { rootMargin: '25% 0px' })
-  grid.querySelectorAll('video').forEach(v => vio.observe(v)) }
+  grid.querySelectorAll('video:not(.isobg)').forEach(v => vio.observe(v)) }
 const end = document.createElement('section'); end.className = 'end'
 // the invite is Paul's own line (30 Nov 2026)
 end.innerHTML = `<div class="top"><p class="invite">Thanks for making it all the way down here, hope it was worth the trek (:</p></div>`
