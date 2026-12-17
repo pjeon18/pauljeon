@@ -73,6 +73,39 @@
   .p-prepio .art { background:linear-gradient(rgba(10,30,20,.3), rgba(10,30,20,.3)), url(m/dev/prep-bg.jpg) center / cover no-repeat !important; }   /* a street crossing behind the icon, dimmed 30% */
   .card.p-prepio .dev.icon { filter:drop-shadow(0 26px 34px rgba(15,92,59,.28)) drop-shadow(0 3px 6px rgba(8,60,38,.18)); }
   .card:hover .dev.icon { transform:translate(-50%, -50%) translateY(-8px); }
+  /* Pick Up: on hover the app's screens slide in as three staggered columns around the icon (Paul, 16 Dec 2026).
+     --spr is a spring curve built in script: it covers most of the distance in the first third, then settles. */
+  .pgrid { position:absolute; inset:0; pointer-events:none; --pw:22cqw; --pg:2.4cqw; }
+  .pgrid .pcol { position:absolute; left:calc(50% - var(--pw) / 2); width:var(--pw); display:flex; flex-direction:column; gap:var(--pg); will-change:transform;
+    transition:transform .46s cubic-bezier(.5,0,.85,.35); }
+  .pgrid .pcol.l { left:calc(50% - var(--pw) * 1.5 - var(--pg)); top:-34cqh; transform:translateY(150cqh); }
+  .pgrid .pcol.r { left:calc(50% + var(--pw) / 2 + var(--pg)); top:-52cqh; transform:translateY(-190cqh); }
+  /* the outer pair runs off the sides of the tile, so the grid has no empty edge */
+  .pgrid .pcol.ll { left:calc(50% - var(--pw) * 2.5 - var(--pg) * 2); top:-12cqh; transform:translateY(-215cqh); }
+  .pgrid .pcol.rr { left:calc(50% + var(--pw) * 1.5 + var(--pg) * 2); top:-44cqh; transform:translateY(150cqh); }
+  .pgrid .pcol.mt { bottom:calc(50% + 21cqh); transform:translateY(-95cqh); }
+  .pgrid .pcol.mb { top:calc(50% + 21cqh); transform:translateY(95cqh); }
+  .pgrid img { display:block; width:100%; aspect-ratio:390 / 844; border-radius:2.7cqw; background:#F6F6F7; box-shadow:0 0 0 1px rgba(10,24,144,.10), 0 1.6cqw 3cqw -1.4cqw rgba(10,24,144,.55);
+    transition:transform .46s cubic-bezier(.5,0,.85,.35); }
+  /* each screen trails the one ahead of it, so a column arrives stretched and closes up as it lands */
+  .pgrid .l img:nth-child(2), .pgrid .rr img:nth-child(2), .pgrid .mb img:nth-child(2) { transform:translateY(16cqh); } .pgrid .l img:nth-child(3), .pgrid .rr img:nth-child(3) { transform:translateY(32cqh); }
+  .pgrid .r img:nth-child(2), .pgrid .ll img:nth-child(2), .pgrid .mt img:nth-child(1) { transform:translateY(-16cqh); } .pgrid .r img:nth-child(1), .pgrid .ll img:nth-child(1) { transform:translateY(-32cqh); }
+  .card.on .pgrid .pcol, .card.on .pgrid img { transform:none; transition:transform 1.05s var(--spr, cubic-bezier(.16,1,.3,1)); }
+  .card.on .pgrid .pcol.r { transition-delay:.07s; } .card.on .pgrid .pcol.mt, .card.on .pgrid .pcol.mb { transition-delay:.13s; }
+  .card.on .pgrid .l img:nth-child(2), .card.on .pgrid .r img:nth-child(2) { transition-delay:.05s; } .card.on .pgrid .l img:nth-child(3), .card.on .pgrid .r img:nth-child(1) { transition-delay:.1s; }
+  .card.on .pgrid .r img:nth-child(2) { transition-delay:.12s; } .card.on .pgrid .r img:nth-child(1) { transition-delay:.17s; }
+  .card.on .pgrid .mt img, .card.on .pgrid .mb img { transition-delay:.13s; }
+  .card.on .pgrid .pcol.ll { transition-delay:.1s; } .card.on .pgrid .pcol.rr { transition-delay:.17s; }
+  .card.on .pgrid .ll img { transition-delay:.14s; } .card.on .pgrid .rr img { transition-delay:.21s; }
+  /* once landed the side columns keep drifting, slowly, in opposite directions */
+  .pgrid .drift { display:flex; flex-direction:column; gap:var(--pg); animation:pdrift 9s ease-in-out infinite alternate; animation-play-state:paused; }
+  .pgrid .r .drift, .pgrid .ll .drift { animation-direction:alternate-reverse; }
+  .card.on .pgrid .drift { animation-play-state:running; }
+  @keyframes pdrift { from { transform:translateY(0); } to { transform:translateY(-9cqh); } }
+  .card.p-pickup .dev.icon { z-index:2; transition:transform .46s cubic-bezier(.4,0,.6,1); }
+  .card.p-pickup:hover .dev.icon { transform:translate(-50%, -50%); }
+  .card.p-pickup.on .dev.icon { transform:translate(-50%, -50%) scale(.7); transition:transform 1.05s var(--spr, cubic-bezier(.16,1,.3,1)) .05s; }
+  @media (prefers-reduced-motion:reduce) { .pgrid .pcol, .pgrid img { transition:none !important; } .pgrid .drift { animation:none; } }
   .card .dev.win { width:min(84cqw, 128cqh); top:21cqh; }
   .card .dev.panel { height:84cqh; width:auto; top:9cqh; }
   .card .full { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
@@ -224,7 +257,7 @@
 <script src="data.js"></script>
 <script src="cs.js"></script>
 <script src="cases.js?v=11"></script>
-<script src="detail2.js?v=35"></script>
+<script src="detail2.js?v=36"></script>
 <script>
 const LOOK = {   // the site's card thumbnail, the loop that plays on hover, the colour, the kind of work
   'homework-helper': ['m/homework-helper-thumb.webp', 'm/homework-helper-loop.mp4', '#FF7A1A', 'Product design'],
@@ -350,6 +383,18 @@ function glow(id, i) {
 const grid = document.createElement('div'); grid.className = 'grid'; track.appendChild(grid)
 const layout = 'editorial'
 document.documentElement.classList.add('l-editorial')
+// Pick Up's hover grid: the app's own screens in three columns around the icon. The columns sit at different heights,
+// so no two screens share a row, and the tile crops them top and bottom.
+const PGRID = (() => {
+  const img = n => `<img src="m/pickup/figma/${n}.webp" alt="" decoding="async">`
+  const col = (c, ns, drift) => `<div class="pcol ${c}">${drift ? `<div class="drift">${ns.map(img).join('')}</div>` : ns.map(img).join('')}</div>`
+  return `<div class="pgrid" aria-hidden="true">${col('ll', ['o5-wait', 'c1-chat', 'p2-open'], true)}${col('rr', ['o0-welcome', 'g2-home', 'p3-driver'], true)}${col('l', ['g2-home', 'p3-driver', 'r4-closing'], true)}${col('mt', ['p2-open', 'o7-live'])}${col('mb', ['r5-arrived', 'o6-location'])}${col('r', ['s1-stats', 'r3-rider', 'c1-chat'], true)}</div>`
+})()
+{ // a spring as a CSS linear() curve: fast out of the gate, a small overshoot, a soft settle
+  const z = 0.74, w = 2 * Math.PI * 1.25, wd = w * Math.sqrt(1 - z * z), pts = []
+  for (let i = 0; i <= 40; i++) { const t = i / 40 * 1.05; pts.push((1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t))).toFixed(4)) }
+  pts[40] = '1'
+  if (CSS.supports('transition-timing-function', 'linear(0, 1)')) document.documentElement.style.setProperty('--spr', `linear(${pts.join(',')})`) }
 const cards = PROJ.map((it, i) => {
   const kind = DEV[it.id] || 'win'
   const el = document.createElement('div'); el.className = 'card k-' + kind + ' p-' + it.id
@@ -363,11 +408,16 @@ const cards = PROJ.map((it, i) => {
     : kind === 'logo' ? `<img class="dev logo" src="${MEDIA[it.id]}" alt="${it.title}">`
     : kind === 'icon' ? `<img class="dev icon" src="${MEDIA[it.id]}" alt="${it.title}">`
     : `<img class="dev ${kind}" src="m/dev/${it.id}.webp" alt="${it.title}">`
-  el.innerHTML = `<div class="slot"><div class="art" style="${kind === 'full' ? '' : `background-image:url(${glow(it.id, i)})`}">${media}</div></div><div class="lab">${it.title}<span>${it.short || ''}</span>${it.site ? `<a class="ext" href="${it.site[1]}" target="_blank" rel="noopener">${it.site[0]}<i>↗</i></a>` : ''}</div>`
+  el.innerHTML = `<div class="slot"><div class="art" style="${kind === 'full' ? '' : `background-image:url(${glow(it.id, i)})`}">${it.id === 'pickup' ? PGRID : ''}${media}</div></div><div class="lab">${it.title}<span>${it.short || ''}</span>${it.site ? `<a class="ext" href="${it.site[1]}" target="_blank" rel="noopener">${it.site[0]}<i>↗</i></a>` : ''}</div>`
   el.onclick = e => { if (!e.target.closest('a.ext')) openCard(i) }
   grid.appendChild(el)
   return { el, slot: el.querySelector('.slot'), up: true }
 })
+// the Pick Up grid plays on hover; where there is no hover (phones) it plays while the tile is mostly on screen
+{ const c = cards.find(c => c.el.classList.contains('p-pickup'))
+  if (c) { c.el.querySelectorAll('.pgrid img').forEach(i => i.decode && i.decode().catch(() => {}))   // decoded ahead, so the first hover has no blank screens
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches) { c.el.addEventListener('pointerenter', () => c.el.classList.add('on')); c.el.addEventListener('pointerleave', () => c.el.classList.remove('on')) }
+    else new IntersectionObserver(es => es.forEach(e => c.el.classList.toggle('on', e.intersectionRatio > 0.7)), { threshold: [0, 0.7, 1] }).observe(c.slot) } }
 // loops play only while their tile is near the screen; off-screen decoding is what makes the page scroll heavy
 { const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause() }), { rootMargin: '25% 0px' })
   grid.querySelectorAll('video').forEach(v => vio.observe(v)) }

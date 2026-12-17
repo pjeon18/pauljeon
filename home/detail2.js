@@ -7,7 +7,7 @@
   // films scored with royalty-free tracks, each credited at the foot of the page
   const MOTIVATE = ['Motivate Me by Mixaund', 'https://mixaund.bandcamp.com', 'mixaund.bandcamp.com']
   const MUSIC = { 'event-countdowns': MOTIVATE, 'order-dial': MOTIVATE, 'core-zone': ['Journey Ahead (Loop) by Corporate Music Zone', 'https://corporate-music-zone.bandcamp.com', 'corporate-music-zone.bandcamp.com'] }
-  const FILM = { 'core-zone': 'm/core-zone.mp4', 'order-dial': 'm/order-dial.mp4', 'event-countdowns': 'm/event-countdowns.mp4', 'queue-blocks': 'm/queue-blocks.mp4', 'iso-redesign': 'm/iso-features.mp4', pathways: 'm/pathways.mp4', tracker: 'm/tracker.mp4', iso: 'm/iso-v1.mp4', media: 'm/media.mp4' }
+  const FILM = { pickup: 'm/pickup.mp4', 'core-zone': 'm/core-zone.mp4', 'order-dial': 'm/order-dial.mp4', 'event-countdowns': 'm/event-countdowns.mp4', 'queue-blocks': 'm/queue-blocks.mp4', 'iso-redesign': 'm/iso-features.mp4', pathways: 'm/pathways.mp4', tracker: 'm/tracker.mp4', iso: 'm/iso-v1.mp4', media: 'm/media.mp4' }
   // a game that is a whole page of its own: the embed is drawn at the size the game needs ([width, height] for desktop and for phones)
   // and scaled to the column, so nothing is cropped and nothing scrolls inside it; a button under it opens the real page
   const FIT = { pokefinder: { d: [1280, 1060], m: [390, 1480], label: 'Play PokéFinder on its own page' } }
