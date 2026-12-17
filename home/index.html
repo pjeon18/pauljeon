@@ -109,7 +109,7 @@
   .card .isobg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; opacity:0; transition:opacity .4s ease; }
   .card.on .isobg { opacity:1; transition:opacity .22s ease; }
   .card.p-iso-redesign .dev { z-index:1; transition:transform .5s cubic-bezier(.4,0,.6,1); }
-  .card.p-iso-redesign.on .dev { transform:translateX(-50%) translateY(60cqh); transition:transform 1.05s var(--spr, cubic-bezier(.16,1,.3,1)); }
+  .card.p-iso-redesign.on .dev { transform:translateX(-50%) translateY(80cqh); transition:transform 1.05s var(--spr, cubic-bezier(.16,1,.3,1)); }
   @media (prefers-reduced-motion:reduce) { .pgrid .pcol, .pgrid img { transition:none !important; } .pgrid .drift { animation:none; } }
   .card .dev.win { width:min(84cqw, 128cqh); top:21cqh; }
   .card .dev.panel { height:84cqh; width:auto; top:9cqh; }
@@ -413,7 +413,7 @@ const cards = PROJ.map((it, i) => {
     : kind === 'logo' ? `<img class="dev logo" src="${MEDIA[it.id]}" alt="${it.title}">`
     : kind === 'icon' ? `<img class="dev icon" src="${MEDIA[it.id]}" alt="${it.title}">`
     : `<img class="dev ${kind}" src="m/dev/${it.id}.webp" alt="${it.title}">`
-  el.innerHTML = `<div class="slot"><div class="art" style="${kind === 'full' ? '' : `background-image:url(${glow(it.id, i)})`}">${it.id === 'pickup' ? PGRID : it.id === 'iso-redesign' ? '<video class="isobg" src="m/dev/iso-logo-form.mp4" muted playsinline preload="auto"></video>' : ''}${media}</div></div><div class="lab">${it.title}<span>${it.short || ''}</span>${it.site ? `<a class="ext" href="${it.site[1]}" target="_blank" rel="noopener">${it.site[0]}<i>↗</i></a>` : ''}</div>`
+  el.innerHTML = `<div class="slot"><div class="art" style="${kind === 'full' ? '' : `background-image:url(${glow(it.id, i)})`}">${it.id === 'pickup' ? PGRID : it.id === 'iso-redesign' ? '<video class="isobg" src="m/dev/iso-logo-form.mp4?v=2" muted playsinline preload="auto"></video>' : ''}${media}</div></div><div class="lab">${it.title}<span>${it.short || ''}</span>${it.site ? `<a class="ext" href="${it.site[1]}" target="_blank" rel="noopener">${it.site[0]}<i>↗</i></a>` : ''}</div>`
   el.onclick = e => { if (!e.target.closest('a.ext')) openCard(i) }
   grid.appendChild(el)
   return { el, slot: el.querySelector('.slot'), up: true }
