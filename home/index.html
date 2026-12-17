@@ -156,7 +156,10 @@
   #me .facts .k { color:var(--mute); } #me .facts a { color:var(--ink); text-decoration:none; }
   #me .facts a:hover { text-decoration:underline; text-underline-offset:3px; }
   .pane::before { content:''; position:fixed; left:0; right:0; top:0; height:64px; z-index:1; background:linear-gradient(#fff 55%, rgba(255,255,255,0)); pointer-events:none; }   /* the back link never sits on text */
-  .pane .back { position:fixed; left:3vw; top:22px; z-index:2; font:500 var(--S)/1 Inter; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; color:var(--ink); }
+  /* Me, Gallery and Résumé are tabs: the bar stays on top of them, so there is no back link to find */
+  html.panel .nav { position:fixed; z-index:45; } html.panel .nav .who { opacity:1; }
+  html[data-pane=me] #navMe::after, html[data-pane=gallery] #navGallery::after, html[data-pane=resume] #navResume::after { transform:scaleX(1); }
+  .pane .back { display:none; position:fixed; left:3vw; top:22px; z-index:2; font:500 var(--S)/1 Inter; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; color:var(--ink); }
   #me .in > * { opacity:0; transform:translateX(40px); transition:opacity .55s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
   #me.open .in > * { opacity:1; transform:none; transition-delay:.3s; }
   #me.open .in > *:nth-child(2) { transition-delay:.38s; }
@@ -210,7 +213,7 @@
   }
   /* the top bar sits on a soft white so the tiles pass under it cleanly */
   .nav::before { display:none; content:''; position:fixed; left:0; right:0; top:0; height:64px; z-index:-1; background:linear-gradient(#fff 55%, rgba(255,255,255,0)); pointer-events:none; }
-  .grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:1.6vw; row-gap:5vh; }
+  .grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:2.6vw; row-gap:5vh; }
   .end { position:relative; margin:22vh calc(var(--px) * -1) 0; padding:0 var(--px) 28px; background:linear-gradient(#fff 30%, #eef0f3); }
   .end .top { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; }
   .end .invite { margin:0; max-width:17em; font:var(--dw) clamp(30px, 3.4vw, 52px)/1.08 var(--disp); letter-spacing:var(--dls); color:var(--ink); }
@@ -464,7 +467,7 @@ function showPane(name, push = true) {
   const cur = openPane(); if (name === cur || Chapter.isOpen()) return
   if (cur) { const el = document.getElementById(cur); el.classList.remove('open'); el.classList.add('closing'); setTimeout(() => el.classList.remove('closing'), 700) }
   if (name) { const el = document.getElementById(name); el.scrollTop = 0; el.classList.add('open'); if (name === 'me') flapAll(450) }
-  root.classList.toggle('panel', !!name); root.classList.toggle('me', name === 'me')
+  root.classList.toggle('panel', !!name); root.classList.toggle('me', name === 'me'); root.dataset.pane = name || ''
   if (push) history[name ? (cur ? 'replaceState' : 'pushState') : 'replaceState'](null, '', name ? '#' + name : home())
 }
 // Work and Play: the same page with a different set of tiles; Play has its own address (#play)
