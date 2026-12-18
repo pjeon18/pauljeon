@@ -264,7 +264,7 @@
   </section>
   <div id="view" aria-hidden="true"><img alt=""><p></p><span class="x">Close</span></div>
   <div id="track">
-    <section class="intro"><div class="stack"><div class="big" id="name"><span class="row">Paul</span><span class="row">Jeon</span></div></div></section>
+    <section class="intro"><div class="stack"><div class="big" id="name"><span class="row">Paul</span><span class="row">Jeon</span></div></div><div class="objs" aria-hidden="true"><figure class="obj o-glasses" style="--i:0"><img src="m/objs/glasses.webp" alt=""></figure><figure class="obj o-camera" style="--i:1"><img src="m/objs/camera.webp" alt=""><video src="m/objs/camera.mp4" muted loop playsinline preload="none"></video></figure><figure class="obj o-airpods" style="--i:2"><img src="m/objs/airpods.webp" alt=""><video src="m/objs/airpods.mp4" muted loop playsinline preload="none"></video></figure><figure class="obj o-joycon" style="--i:3"><img src="m/objs/joycon.webp" alt=""><video src="m/objs/joycon.mp4" muted loop playsinline preload="none"></video></figure></div></section>
   </div>
   <div class="now out" id="now"><span class="row"><span class="t" id="nowT"></span></span><span class="row"><span class="m" id="nowM"></span></span></div>
 <script src="data.js"></script>
@@ -630,10 +630,10 @@ function raster(b) {
 blocks.forEach(b => { b.el.style.cursor = 'pointer'; b.el.onclick = () => { b.start = performance.now() } })
 // the name flips through a few lines before it lands, like the board below it
 const nameEl = document.getElementById('name'); nameEl.style.color = '#141414'; nameEl.style.cursor = 'pointer'; nameEl.setAttribute('aria-label', 'Paul Jeon')
-const LINES = [['Hi, I’m', 'Paul'], ['I love novel,', 'nuanced, and'], ['imaginative', 'design'], ['Currently @', 'Harvard'], ['Studying', 'CS + Art'], ['Here’s Some', 'of my Work!'], ['Paul', 'Jeon']]
+const LINES = [['Hi, I’m', 'Paul'], ['CS + Art', '@Harvard'], ['I love', 'designing'], ['interactive', 'prototypes'], ['and creative', 'solutions'], ['Here’s Some', 'of my Work!'], ['Paul', 'Jeon']]
 // each line shuffles in the colour of the line before it, then lands in its own: a colour wave rolls through the letters,
 // each one hopping slightly as it turns (after the seal in Core Zone); the name lands in ink
-const COL = ['#2B4BFF', '#FF5A1F', '#FF5A1F', '#00A266', '#E0107A', '#0094A8', '#141414']   // one sentence keeps one colour
+const COL = ['#2B4BFF', '#00A266', '#FF5A1F', '#FF5A1F', '#FF5A1F', '#0094A8', '#141414']   // one sentence keeps one colour
 let shown = '#141414'   // the colour on screen now; the next line shuffles in it
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 function land(rows, k, run) {
@@ -658,6 +658,7 @@ function flapName(delay = 0) {
   // one continuous morph: each phrase grows out of the last. A wave runs left to right that turns
   // letters into noise, the word stretches or shrinks one letter at a time, then the letters lock in order.
   const run = ++nameRun, rows = [...nameEl.querySelectorAll('.row')], t0 = performance.now() + delay
+  document.documentElement.classList.remove('intro-done')   // the objects beside the name wait for the last line to land
   let lastK = -1; const fired = new Set(); shown = '#141414'
   const HOLD = 950, MIX = 1050, FLICK = 75, WAVE = 38, GROW = 45   // the hold leaves room for the landing wave
   const NB = ' ', txt = (k, r) => (LINES[k][r] || '').replace(NB, '').trim() ? LINES[k][r] : ''
@@ -695,6 +696,7 @@ function flapName(delay = 0) {
       row.textContent = out || NB
     })
     if (k < LINES.length - 1 || local < MIX + 200) requestAnimationFrame(tick)
+    else document.documentElement.classList.add('intro-done')
   }
   requestAnimationFrame(tick)
 }
@@ -873,6 +875,77 @@ function openCard(i) {
     c.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) rotate(${pill ? 0 : ang}rad) scaleX(${sx.toFixed(3)}) scaleY(${(1 / Math.sqrt(sx)).toFixed(3)})`
     requestAnimationFrame(loop)
   })()
+})()
+</script>
+<!-- four things of Paul's that appear in a row beside the name once the opening lines have finished. Each one arrives as
+     a grid of halftone dots that shuffle, settle into the picture's own dots, then become the picture. They sit still;
+     the camera, the AirPods and the Joy-Cons each play a short clip of their own while the pointer is on them. -->
+<style>
+  .intro { padding-bottom:9.5vh; }   /* the grid of tiles starts a touch lower */
+  /* one row, level with the middle of the name; the script below starts it just past the name's last letter */
+  .objs { position:absolute; z-index:1; left:30%; right:0; top:12vh; bottom:9.5vh; display:flex; align-items:center; gap:4%; pointer-events:none; }
+  .obj { position:relative; flex:0 0 var(--w); margin:0; visibility:hidden; }
+  .obj.px, .obj.in { visibility:visible; } .obj.in { pointer-events:auto; }
+  .obj > * { display:block; width:100%; height:auto; mix-blend-mode:multiply; }   /* their white backgrounds drop out on the white page */
+  .obj canvas { position:absolute; left:0; top:0; height:100%; display:none; }   /* the halftone dots, drawn over the picture while it arrives */
+  .obj.px canvas { display:block; } .obj.px img { opacity:0; }
+  .o-glasses { --w:25%; } .o-camera { --w:22.5%; } .o-airpods { --w:20%; } .o-joycon { --w:16.5%; }
+  /* each still is the first frame of its clip, so nothing changes at the moment one takes over from the other */
+  .obj video { position:absolute; left:0; top:0; width:100%; opacity:0; filter:brightness(1.015); }   /* lifts the clip's near-white to the page's white */
+  .obj.play video { opacity:1; } .obj.play img { opacity:0; }
+</style>
+<script>
+(() => {
+  // the row starts a short step past the end of "Paul Jeon", whatever size the name is drawn at
+  const objs = document.querySelector('.objs'), nameEl = document.getElementById('name'), intro = document.querySelector('.intro'); let ratio = 0
+  const place = () => { if (!ratio) return; const fs = parseFloat(getComputedStyle(nameEl).fontSize), n = nameEl.getBoundingClientRect(), i = intro.getBoundingClientRect()
+    objs.style.left = Math.round(n.left - i.left + (ratio + .17) * fs) + 'px'; objs.style.top = Math.round(n.top - i.top) + 'px'; objs.style.bottom = 'auto'; objs.style.height = Math.round(n.height) + 'px' }
+  const measure = () => { const c = nameEl.cloneNode(false); c.removeAttribute('id'); c.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;width:max-content'
+    c.innerHTML = '<span class="row">Paul</span><span class="row">Jeon</span>'; nameEl.parentNode.appendChild(c)
+    ratio = c.getBoundingClientRect().width / parseFloat(getComputedStyle(c).fontSize); c.remove(); place() }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(measure); addEventListener('resize', place)
+  // the arrival, in halftone: an even grid of small dots draws in, the dots shuffle between sizes, then each one settles to the size
+  // the picture needs at that spot (big where it is dark, nothing where it is white), and the finished halftone gives way to the picture
+  const root = document.documentElement, all = [...document.querySelectorAll('.obj')], calm = matchMedia('(prefers-reduced-motion: reduce)').matches, wd = e => e.naturalWidth || e.width
+  const halves = new Map(); let run = 0, was = false
+  const chain = img => { let m = halves.get(img); if (m) return m; m = [img]; let w = img.naturalWidth, h = img.naturalHeight, from = img   // the picture at half size, again and again, so one dot is the true average of what it covers
+    while (w > 4 && h > 4) { w = Math.ceil(w / 2); h = Math.ceil(h / 2); const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(from, 0, 0, w, h); m.push(c); from = c }
+    halves.set(img, m); return m }
+  const hide = () => { run++; all.forEach(o => { o.classList.remove('px', 'in', 'play'); const v = o.querySelector('video'); if (v) v.pause() }) }
+  const DRAW = 300, SWEEP = 320, MIX0 = 380, MIX1 = 850, BEAT = 300, LOCK0 = 1150, LOCKS = 1350, SETTLE = 480, HOLD = 600, OUT = 900   // ms
+  const sm = u => (u = Math.max(0, Math.min(1, u)), u * u * (3 - 2 * u)), rnd = x => Math.abs(Math.sin(x) * 43758.5) % 1
+  const reveal = () => { const id = ++run
+    all.forEach((o, i) => { const img = o.querySelector('img'); let cv = o.querySelector('canvas')
+      if (calm || !img.complete || !img.naturalWidth) return o.classList.add('in')
+      if (!cv) { cv = document.createElement('canvas'); o.appendChild(cv) }
+      const dpr = Math.min(2, devicePixelRatio || 1), ctx = cv.getContext('2d'), m = chain(img); cv.width = Math.round(o.clientWidth * dpr); cv.height = Math.round(img.clientHeight * dpr)
+      const cell = Math.max(3, Math.round(objs.clientWidth / 160)) * dpr, cols = Math.ceil(cv.width / cell), rows = Math.ceil(cv.height / cell), r0 = cell * .17   // the even grid it starts as
+      const tiny = document.createElement('canvas'), tx = tiny.getContext('2d'); tiny.width = cols; tiny.height = rows; tx.fillStyle = '#fff'; tx.fillRect(0, 0, cols, rows); let k = 0
+      while (k + 1 < m.length && wd(m[k + 1]) >= 2 * cv.width / cell) k++
+      tx.drawImage(m[k], 0, 0, cv.width / cell, cv.height / cell); const px = tx.getImageData(0, 0, cols, rows).data, dots = []
+      for (let y = 0, n = 0; y < rows; y++) for (let x = 0; x < cols; x++, n += 4) { const r = px[n], g = px[n + 1], b = px[n + 2], a = 1 - Math.min(r, g, b) / 255, ink = c => Math.max(0, Math.round(255 * (1 - (1 - c / 255) / a)))   // how much ink the spot needs, and the ink's own colour
+        dots.push({ x: (x + .5) * cell, y: (y + .5) * cell, R: a < .025 ? 0 : cell * Math.min(.5, Math.sqrt(a / Math.PI) * .96), col: a < .025 ? '#141414' : `rgb(${ink(r)},${ink(g)},${ink(b)})`,
+          at: x / cols * SWEEP, ph: rnd(x * 12.99 + y * 78.23 + i * 3.7), seed: x * 3.17 + y * 9.71 + i * 5.3, lock: LOCK0 + (x / cols * .55 + rnd(x * 7.1 + y * 3.3 + i) * .45) * LOCKS }) }
+      const END = LOCK0 + LOCKS + SETTLE + HOLD, t0 = performance.now() + i * 180
+      const frame = now => { if (id !== run) return; const t = now - t0; if (t < 0) return requestAnimationFrame(frame)
+        const v = sm((t - END) / OUT), mix = sm((t - MIX0) / (MIX1 - MIX0)); if (t >= END + OUT) { o.classList.remove('px'); o.classList.add('in'); return }
+        ctx.clearRect(0, 0, cv.width, cv.height); ctx.globalAlpha = 1
+        if (v > 0) { ctx.globalAlpha = v; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, 0, 0, cv.width, cv.height); ctx.globalAlpha = 1 - v }
+        for (const d of dots) { const beat = t / BEAT + d.ph, n = Math.floor(beat), f = sm(beat - n), a = rnd(d.seed + n * 12.345), b = rnd(d.seed + (n + 1) * 12.345)
+          const loose = r0 + (cell * (.07 + .27 * (a + (b - a) * f)) - r0) * mix, r = (loose + (d.R - loose) * sm((t - d.lock) / SETTLE)) * sm((t - d.at) / DRAW)
+          if (r < .2) continue; ctx.fillStyle = d.col; ctx.beginPath(); ctx.arc(d.x, d.y, r, 0, 6.2832); ctx.fill() }
+        o.classList.add('px'); requestAnimationFrame(frame) }
+      requestAnimationFrame(frame) }) }
+  const sync = () => { const on = root.classList.contains('intro-done'); if (on === was) return; was = on; on ? reveal() : hide() }
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['class'] }); sync()
+  // an object with a clip: the still swaps for the clip while the pointer is on it, and back when it leaves (a tap plays it once on a phone)
+  document.querySelectorAll('.obj').forEach(o => { const v = o.querySelector('video'); if (!v) return
+    const start = () => { v.currentTime = 0; const p = v.play(); if (p) p.then(() => o.classList.add('play')).catch(() => {}) }
+    const stop = () => { o.classList.remove('play'); v.pause() }
+    o.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') { v.loop = true; v.onended = null; start() } })
+    o.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') stop() })
+    o.addEventListener('click', () => { if (matchMedia('(hover: hover)').matches) return; if (o.classList.contains('play')) return stop(); v.loop = false; v.onended = stop; start() })
+  })
 })()
 </script>
 <!-- the capsule: once the plain header has scrolled away, the same links gather in one small glass pill at the top centre.
