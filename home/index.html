@@ -462,7 +462,7 @@ const cards = PROJ.map((it, i) => {
   grid.querySelectorAll('video:not(.isobg)').forEach(v => vio.observe(v)) }
 const end = document.createElement('section'); end.className = 'end'
 // the invite is Paul's own line (30 Nov 2026)
-end.innerHTML = `<div class="top"><p class="invite">Thanks for making it all the way down here, hope it was worth the trek (:</p><figure class="obj o-reel in"><img src="m/objs/reel.webp" alt="" loading="lazy"><video src="m/objs/reel.mp4" muted playsinline preload="none" data-hold></video></figure></div>`
+end.innerHTML = `<div class="top"><p class="invite">Thanks for making it all the way down here, hope it was worth the trek (:</p><figure class="obj o-reel in"><img src="m/objs/reel.webp" alt="" loading="lazy"><video src="m/objs/reel.mp4" muted playsinline preload="none" data-hold></video></figure><figure class="obj o-bj in"><span class="pc"><i class="bk"></i><i class="fc"></i></span></figure></div>`
   + `<nav class="links">${[['Email', 'mailto:pauljeon@college.harvard.edu'], ['LinkedIn', ME.links.find(l => l[0] === 'LinkedIn')[1]], ['GitHub', 'https://github.com/pjeon18']].map(([t, h]) => `<a href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${t}<i>↗</i></a>`).join('')}</nav>`
   + `<div class="foot"><span>© ${new Date().getFullYear()} Paul Jeon</span><a href="#" id="toTop">Back to top ↑</a></div>`
 track.appendChild(end)
@@ -871,11 +871,11 @@ function openCard(i) {
   if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return
   document.documentElement.classList.add('has-cur')
   const c = document.getElementById('cur'); let x = -100, y = -100, cx = -100, cy = -100, sx = 1, ang = 0
-  const CLICK = 'a, button, .v, #name, .nav .r > *, .pane .back, #me .pic, #gallery figure, #view, #ch .close, #ch .go, #ch .local [data-go], video[controls], .obj.can, .fly'
+  const CLICK = 'a, button:not(:disabled), .v, #name, .nav .r > *, .pane .back, #me .pic, #gallery figure, #view, #ch .close, #ch .go, #ch .local [data-go], video[controls], input[type=range], .obj.can, .fly:not(.idle)'
   // the words are Paul's (18 Dec 2026): View Project, Photography, Artwork, Games, Music. 'Film' for the reel follows them and is his to change
-  const lab = c.firstChild, WORDS = { camera: 'Photography', glasses: 'Artwork', joycon: 'Games', airpods: 'Music', reel: 'Film' }; let said = ''
+  const lab = c.firstChild, WORDS = { camera: 'Photography', glasses: 'Artwork', joycon: 'Games', airpods: 'Music', reel: 'Film', bj: 'Feeling Lucky?' }; let said = ''   // 'Feeling Lucky?' is Paul's too, for the card in Play's footer
   const say = w => { if (w === said) return; said = w; c.classList.toggle('label', !!w); if (w) { lab.textContent = w; c.style.width = lab.offsetWidth + 36 + 'px' } else c.style.width = '' }
-  const read = t => { const el = t && t.closest ? t.closest('.grid .card, .obj.can') : null, w = !el ? '' : el.matches('.card') ? 'View project' : WORDS[(el.className.match(/o-(\w+)/) || [])[1]] || ''
+  const read = t => { const el = t && t.closest ? t.closest('.grid .card, .obj.can, [data-say]') : null, w = !el ? '' : el.dataset.say ? el.dataset.say : el.matches('.card') ? 'View project' : WORDS[(el.className.match(/o-(\w+)/) || [])[1]] || ''
     say(w); c.classList.toggle('hot', !w && !!(t && t.closest && t.closest(CLICK))) }
   addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; if (!c.classList.contains('on')) { cx = x; cy = y } c.classList.add('on'); read(e.target) }, { passive: true })
   addEventListener('click', () => setTimeout(() => read(document.elementFromPoint(x, y)), 80))   // a click often changes what is under the pointer without the pointer moving
@@ -925,6 +925,18 @@ function openCard(i) {
   /* the film reel stands in the footer's empty right side; its picture keeps room on the right for the strip of film that runs out of it */
   .end .o-reel { flex:none; width:clamp(170px, 22vw, 330px); margin:-5vh -3.5vw 0 0; }
   @media (max-width:820px) { .end .o-reel { width:min(58vw, 250px); margin:0 0 -2vh -5vw; } }
+  /* a playing card: .bk is the photographed back, as four frames of it turning over (lying flat, two steps round, edge-on), each with the shadow it threw;
+     .fc is its face, one of 52 on a single sheet. A card lies face down until it is .up */
+  .pc { position:relative; display:block; aspect-ratio:300 / 434; }
+  .pc i { position:absolute; display:block; }
+  .pc .bk { left:-16.97%; top:-6.01%; width:120%; height:113.59%; background:url(m/objs/cards/flip.webp) 0 0 / 400% 100% no-repeat; pointer-events:none; }
+  .pc .fc { inset:0; border-radius:4.4% / 3.05%; background:#f7f6f3 0 0 / 1300% 400% no-repeat; box-shadow:-1px 1px 2.5px rgba(30, 24, 20, .3); opacity:0; }
+  html.bjf .pc .fc { background-image:url(m/objs/cards/faces.webp); }   /* the faces are fetched once the card is near, not with the page */
+  .pc.up .bk { opacity:0; } .pc.up .fc { opacity:1; }
+  /* in Play the footer is that one card: it opens a game of blackjack */
+  .obj > .pc { mix-blend-mode:normal; }
+  .end .o-bj { flex:none; width:clamp(108px, 10.5vw, 164px); margin:0 auto; }
+  html:not(.play) .end .o-bj, html.play .end .invite, html.play .end .o-reel { display:none; }
   /* the focus view sits over the site: the page blurs behind a pale veil, a soft pool of even grey gathers where the object lands, and a sheet rises from the bottom */
   html.fx-on, html.fx-on body { overflow:hidden; }
   #fx { position:fixed; inset:0; z-index:60; --fxg:#f1f1f1; } #fx[hidden] { display:none; }
@@ -935,6 +947,9 @@ function openCard(i) {
   .fly { position:absolute; left:0; top:0; margin:0; transform-origin:0 0; will-change:transform; cursor:pointer; mix-blend-mode:multiply; }   /* its white drops out against whatever is behind it */
   /* in flight it stands outside the view, on the page itself: inside, it could only blend with the frosted backdrop, and its white box showed as that faded */
   .fly.out { position:fixed; z-index:61; }
+  .fly.solid { mix-blend-mode:normal; } .fly.idle { cursor:default; }
+  .fly.again .pc { animation:bjnudge 2.6s ease-in-out infinite; } @keyframes bjnudge { 50% { transform:translateY(-3.5%); } }
+  @media (prefers-reduced-motion: reduce) { .fly.again .pc { animation:none; } }
   .fly > * { display:block; width:100%; height:auto; }
   /* the same picture without the blend, its white brought down to the backdrop's grey: it looks identical, and lets the turning clip take over from it */
   .fly.flat { mix-blend-mode:normal; } .fly.flat img { filter:brightness(.9451); }
@@ -967,11 +982,48 @@ function openCard(i) {
   /* covers: three rows of small squares that run on sideways */
   #fx .shelf.covers { display:grid; grid-auto-flow:column; grid-template-rows:repeat(3, auto); grid-auto-columns:calc((100% - 10 * var(--cg)) / 11); gap:var(--cg); --cg:clamp(8px, .9vw, 14px); }
   #fx .shelf.covers .tile img { width:100%; height:auto; aspect-ratio:1 / 1; border-radius:12%; }
-  /* a pamphlet: its two sides, tall enough to make out; under a sheet this tall the object above comes down in size to stay clear */
-  #fx .shelf.pages .tile .pic { height:clamp(200px, 46vh, 600px); }
+  /* the pamphlet: a sheet in three hinged panels standing in a stage with depth. It folds as the printed piece does, turns under a drag, and opens a step at a tap.
+     Under a sheet this tall the object above comes down in size to stay clear */
+  #fx .shelf.fold { display:block; overflow:hidden; }
+  #fx .pam { --ph:min(50vh, 62vw, 580px); --pw:calc(var(--ph) * .4314); position:relative; height:calc(var(--ph) * 1.18); display:grid; place-items:center; perspective:calc(var(--ph) * 3.4);
+    cursor:grab; touch-action:none; -webkit-user-select:none; user-select:none; opacity:0; transition:opacity .3s ease; }
+  #fx.on .pam { opacity:1; transition:opacity .5s ease .26s; }
+  #fx .pam .orbit, #fx .pam .paper, #fx .pam .pn { transform-style:preserve-3d; }
+  #fx .pam .paper { position:relative; width:calc(var(--pw) * 3); height:var(--ph); }
+  #fx .pam .pn { position:absolute; top:0; width:var(--pw); height:100%; }
+  #fx .pam .p0 { left:0; transform-origin:100% 50%; } #fx .pam .p1 { left:var(--pw); } #fx .pam .p2 { left:calc(var(--pw) * 2); transform-origin:0 50%; }
+  #fx .pam .pn i { position:absolute; inset:0 -.6px; background:#000 0 0 / 300% 100% no-repeat; -webkit-backface-visibility:hidden; backface-visibility:hidden; }
+  #fx .pam .pn i.b { transform:rotateY(180deg); }
+  #fx .pam .pn i::after { content:''; position:absolute; inset:0; background:#000; opacity:var(--sh, 0); }   /* a panel darkens as it swings edge-on to the light */
+  #fx .pam .floor { position:absolute; left:50%; bottom:calc(var(--ph) * .035); height:calc(var(--ph) * .05); border-radius:50%; background:rgba(0, 0, 0, .3); filter:blur(14px); transform:translateX(-50%); pointer-events:none; }
+  #fx .pamc { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; font:400 13px/1.3 Inter; color:var(--mute); opacity:0; transition:opacity .3s ease; }
+  #fx.on .pamc { opacity:1; transition:opacity .5s ease .34s; }
+  #fx .pamc button { all:unset; box-sizing:border-box; min-width:10.5em; text-align:center; font:500 var(--S)/1 Inter; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); padding:11px 18px; border:1px solid var(--ink); border-radius:99px; cursor:pointer; }
+  #fx .pamc button:focus-visible { outline:1px solid var(--ink); outline-offset:3px; }
+  #fx .pamc input { width:clamp(120px, 18vw, 220px); margin:0; accent-color:var(--ink); }
+  #fx .pamc span { margin-right:auto; }
+  /* blackjack: the dealer's cards over the player's, then what can be done, what happened, and the coins won */
+  #fx .shelf.game { display:block; overflow:visible; }
+  .bj { --ch:clamp(104px, min(19vh, 36vw), 190px); --cw:calc(var(--ch) * .6912); opacity:0; transition:opacity .3s ease; } #fx.on .bj { opacity:1; transition:opacity .5s ease .3s; }
+  .bj .hand + .hand { margin-top:clamp(10px, 1.8vh, 18px); }
+  .bj .lab { margin:0 0 9px; text-align:center; font:500 var(--S)/1 Inter; letter-spacing:.07em; text-transform:uppercase; color:var(--mute); }
+  .bj .lab b { margin-left:10px; font-weight:500; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .bj .row { display:flex; justify-content:center; height:var(--ch); }   /* both hands sit under the pack they were dealt from */
+  .bj .row .pc { flex:none; width:var(--cw); margin-right:var(--gp, 10px); transform-origin:0 0; } .bj .row .pc:last-child { margin-right:0; }
+  .bj .bar { display:flex; flex-wrap:wrap; align-items:center; gap:12px 26px; margin-top:clamp(16px, 2.6vh, 26px); min-height:42px; }
+  .bj .acts { display:flex; gap:10px; }
+  .bj button { all:unset; box-sizing:border-box; min-width:7.4em; text-align:center; font:500 var(--S)/1 Inter; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); padding:13px 20px; border:1px solid var(--ink); border-radius:99px; cursor:pointer; transition:opacity .2s ease, background .2s ease, color .2s ease; }
+  .bj button[hidden] { display:none; } .bj button:disabled { opacity:.28; cursor:default; }
+  .bj button:focus-visible { outline:1px solid var(--ink); outline-offset:3px; }
+  @media (hover: hover) { .bj button:not(:disabled):hover { background:var(--ink); color:#fff; } }
+  .bj .say { flex:1 1 15em; display:flex; align-items:center; min-height:2.7em; margin:0; font:400 15px/1.35 Inter; color:var(--ink); text-wrap:pretty; }   /* room for two lines is kept, so the sheet does not change height as the hands go by */
+  .bj .bank { display:flex; align-items:center; gap:12px; font:400 13px/1.3 Inter; color:var(--mute); }
+  .bj .coins { display:flex; } .bj .coins:empty { display:none; } .bj .coins img { display:block; width:34px; height:34px; margin-right:-20px; filter:drop-shadow(-1px 1px 1.5px rgba(50, 36, 6, .4)); } .bj .coins img:last-child { margin-right:0; }
+  @media (max-width:820px) { .bj .say { flex-basis:100%; order:2; min-height:4.05em; align-items:flex-start; } .bj .bank { flex-basis:100%; order:3; min-height:34px; } .bj button { min-width:6.4em; padding:13px 16px; } }
+  #fx .pamc a { font:500 var(--S)/1 Inter; letter-spacing:.07em; text-transform:uppercase; color:var(--ink); text-decoration:none; } #fx .pamc a i { font-style:normal; margin-left:6px; color:var(--mute); }
   /* playlists: two players side by side */
   #fx .shelf.players .tile { flex:1 1 0; min-width:0; } #fx .shelf.players iframe { display:block; width:100%; height:clamp(232px, 40vh, 352px); border:0; border-radius:12px; }
-  @media (max-width:820px) { #fx .sheet { border-radius:22px 22px 0 0; padding-top:22px; } #fx .tile .pic { height:clamp(130px, 24vh, 220px); } #fx .shelf.tall .tile .pic { height:clamp(110px, 19vh, 170px); } #fx .shelf.pages .tile .pic { height:clamp(150px, 30vh, 280px); }
+  @media (max-width:820px) { #fx .sheet { border-radius:22px 22px 0 0; padding-top:22px; } #fx .tile .pic { height:clamp(130px, 24vh, 220px); } #fx .shelf.tall .tile .pic { height:clamp(110px, 19vh, 170px); }
     #fx .shelf.covers { grid-auto-columns:21vw; } #fx .shelf.players .tile { flex:none; width:86vw; } #fx .shelf.players iframe { height:clamp(232px, 36vh, 352px); } }
   @media (prefers-reduced-motion: reduce) { #fx .sheet, #fx.on .sheet, #fx .tile, #fx.on .tile { transition-duration:.01s; transition-delay:0s; } }
 </style>
@@ -1035,18 +1087,124 @@ function openCard(i) {
     camera: { title: 'Photos I’ve taken', ar: '3 / 2', tall: true, plain: true, items: PHOTOS },
     // players: Spotify playlists, shown as their own players. spin: a clip of the object turning (to: where the turn ends, in seconds; box: where the clip sits over the still, in % of it)
     airpods: { title: 'Music I’ve been listening to', ar: '1 / 1', items: [], players: ['0OOxigDByrDrRQsvDpt48Z', '15KXS1MkhVWh9ye1aVPau2'], spin: { src: 'm/objs/airpods-spin.mp4', to: 3.3, box: [-14.9, -19.8, 129.9] } },
-    // pages: the two sides of the pamphlet for the film series Paul curated, large enough to make out; a click opens the side full size
-    reel: { title: 'The Human Inventory', ar: '22 / 17', pages: true, items: [
-      { src: 'm/objs/film/01.webp', w: 1650, h: 1275, href: 'm/objs/film/01-full.webp', alt: 'The Human Inventory pamphlet, outside: the cover and the introduction to the film series' },
-      { src: 'm/objs/film/02.webp', w: 1650, h: 1275, href: 'm/objs/film/02-full.webp', alt: 'The Human Inventory pamphlet, inside: the six films in the series' }] },
+    // fold: the pamphlet for the film series Paul curated, as the folded sheet it is. out and in are the two sides of the sheet; the Full ones open on their own
+    reel: { title: 'The Human Inventory', ar: '22 / 17', items: [], fold: { out: 'm/objs/film/01.webp', in: 'm/objs/film/02.webp', outFull: 'm/objs/film/01-full.webp', inFull: 'm/objs/film/02-full.webp' } },
     // covers: the games, newest first, as m/objs/games/01.webp onward
     joycon: { title: 'Games I’ve been playing', ar: '3 / 4', items: [], covers: ['Call of Duty', 'Orbitals', 'Split Fiction', 'Celeste', 'LEGO Star Wars: The Skywalker Saga', 'The Legend of Zelda: Ocarina of Time', 'Minecraft', 'Nintendo Switch Sports Resort', 'Naruto x Boruto Ultimate Ninja Storm Connections', 'Animal Crossing: New Horizons', 'Cuphead', 'Unravel Two', 'Final Fantasy VII Remake Intergrade', 'Pokémon Sword', 'Pokémon LeafGreen Version', 'Stick Fight: The Game', 'Boomerang Fu', 'Rhythm Heaven Groove', 'Minecraft Dungeons', 'The Legend of Zelda: Tears of the Kingdom', 'The Legend of Zelda: Breath of the Wild', 'EA Sports FC 26', 'Hollow Knight', 'Pokémon Champions', 'Pokémon Pokopia', 'Mario Tennis Fever', 'New Super Mario Bros. U Deluxe', 'Pokémon HOME', 'Pokémon Scarlet', 'Overcooked! 2', 'Fortnite', 'Super Mario Odyssey', 'Mario Kart World'] },
   }
   const mine = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), fx = document.getElementById('fx'), sheet = fx.querySelector('.sheet'), shelf = fx.querySelector('.shelf'), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
-  const full = k => k.items.length > 0 || !!(k.players && k.players.length) || !!(k.covers && k.covers.length)
+  // game: the card in Play's footer opens a game of blackjack
+  SHELF.bj = { title: 'Blackjack', ar: '300 / 434', items: [], game: true }
+  const full = k => k.items.length > 0 || !!(k.players && k.players.length) || !!(k.covers && k.covers.length) || !!k.fold || !!k.game
+  // the pamphlet is one sheet in three panels, folded the way the printed piece folds (a letter fold): seen from the inside, the right panel folds in over the
+  // middle, then the left panel, whose back is the cover, closes over both. Nothing is swapped along the way: panel n carries the inside's third n on its front
+  // and the outside's third 2 - n on its back, which is how the two sides of a printed sheet line up, and it keeps both for good
+  const pamHTML = f => { const face = (im, n, back) => `<i class="${back ? 'b' : 'f'}" style="background-image:url(${esc(im)});background-position:${n * 50}% 0"></i>`
+    return `<div class="pam"><span class="floor"></span><div class="orbit"><div class="paper">${[0, 1, 2].map(n => `<div class="pn p${n}">${face(f.in, n)}${face(f.out, 2 - n, 1)}</div>`).join('')}</div></div></div>`
+      + `<div class="pamc"><button type="button">Open</button><input type="range" min="0" max="100" value="0" aria-label="How far the pamphlet is unfolded"><span>Drag to turn it, tap to open it.</span>`
+      + `<a href="${esc(f.outFull)}" target="_blank" rel="noopener">Outside<i>↗</i></a><a href="${esc(f.inFull)}" target="_blank" rel="noopener">Inside<i>↗</i></a></div>` }
+  const pam = () => { const st = shelf.querySelector('.pam'), orbit = st.querySelector('.orbit'), [p0, p1, p2] = st.querySelectorAll('.pn'), floor = st.querySelector('.floor'), btn = shelf.querySelector('.pamc button'), rng = shelf.querySelector('.pamc input')
+    let t = 0, want = 0, yaw = -24, pitch = -7, raf = 0, last = 0, pw = 0   // t: 0 folded shut, .5 the cover open, 1 the whole sheet open
+    const E = u => (u = Math.max(0, Math.min(1, u)), u * u * (3 - 2 * u)), rad = Math.PI / 180
+    // whole pixels for the panels, so no hairline opens between them when the sheet lies flat
+    const size = () => { const ph = Math.round(Math.min(innerHeight * .5, innerWidth * .62, 580)); pw = Math.round(ph * .4314); st.style.setProperty('--ph', ph + 'px'); st.style.setProperty('--pw', pw + 'px') }
+    // the cover opens through the first half and the inner panel through the second, so neither ever passes through the other. A folded panel rests a
+    // paper's thickness above what it lies on; the sheet is moved sideways as it opens so that what shows stays in the middle of the stage
+    const draw = () => { const aL = 180 * E(t * 2), aR = 180 * E(t * 2 - 1), cL = Math.max(0, -Math.cos(aL * rad)), cR = Math.max(0, -Math.cos(aR * rad))
+      p0.style.transform = `translateZ(${(3 * (1 - aL / 180)).toFixed(2)}px) rotateY(${(180 - aL).toFixed(2)}deg)`; p0.style.setProperty('--sh', (.42 * Math.sin(aL * rad)).toFixed(3))
+      p2.style.transform = `translateZ(${(1.5 * (1 - aR / 180)).toFixed(2)}px) rotateY(${(aR - 180).toFixed(2)}deg)`; p2.style.setProperty('--sh', (.42 * Math.sin(aR * rad)).toFixed(3))
+      orbit.style.transform = `rotateX(${pitch.toFixed(1)}deg) rotateY(${yaw.toFixed(1)}deg) translateX(${((cL - cR) * pw / 2).toFixed(1)}px)`
+      // the panels are also stacked in the order they lie in, nearest last, for a browser that paints them in turn instead of by depth: the middle is furthest
+      // from the front, the cover is over the inner panel while the cover is the one moving, and from behind it is all the other way round
+      const pile = t <= .5 ? [p1, p2, p0] : [p1, p0, p2]; if (Math.cos(yaw * rad) < 0) pile.reverse(); pile.forEach((e, n) => { e.style.zIndex = n + 1 })
+      floor.style.width = Math.round(pw * (1 + cL + cR) * (.25 + .75 * Math.abs(Math.cos(yaw * rad)))) + 'px'
+      btn.textContent = want < .25 ? 'Open' : want < .75 ? 'Unfold' : 'Fold it back'; if (document.activeElement !== rng) rng.value = Math.round(t * 100) }
+    const tick = now => { const dt = Math.min(.05, (now - last) / 1000), d = want - t; last = now
+      if (calm || Math.abs(d) < .002) { t = want; raf = 0; return draw() } t += Math.sign(d) * Math.min(Math.abs(d), dt * .62); draw(); raf = requestAnimationFrame(tick) }
+    const go = w => { want = w; if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick) } }, next = () => go(want < .25 ? .5 : want < .75 ? 1 : 0)
+    btn.onclick = next; rng.oninput = () => { t = want = rng.value / 100; draw() }
+    // a drag turns it; a press that does not move opens it a step
+    st.addEventListener('pointerdown', e => { e.preventDefault(); let x = e.clientX, y = e.clientY, moved = false; try { st.setPointerCapture(e.pointerId) } catch (_) {}
+      const move = v => { const dx = v.clientX - x, dy = v.clientY - y; if (Math.abs(dx) + Math.abs(dy) > 4) moved = true; if (!moved) return; x = v.clientX; y = v.clientY
+        yaw += dx * .45; pitch = Math.max(-70, Math.min(70, pitch - dy * .35)); draw() }
+      const up = () => { st.removeEventListener('pointermove', move); st.removeEventListener('pointerup', up); st.removeEventListener('pointercancel', up); if (!moved) next() }
+      st.addEventListener('pointermove', move); st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up) })
+    ;['touchstart', 'touchmove'].forEach(n => st.addEventListener(n, e => e.stopPropagation(), { passive: true }))   // or a drag down on it would count as pulling the sheet away
+    const fit = () => { if (!st.isConnected) return removeEventListener('resize', fit); size(); draw() }; addEventListener('resize', fit); size(); draw() }
+  // --- the cards. A card is 0 to 51: suit by suit (clubs, diamonds, hearts, spades), ace to king, which is also where its face sits on the sheet of faces
+  const face = (pc, c) => { pc.querySelector('.fc').style.backgroundPosition = `${(c % 13) / 12 * 100}% ${Math.floor(c / 13) / 3 * 100}%` }
+  const nap = ms => new Promise(r => setTimeout(r, calm ? 0 : ms))
+  // turning a card over: the photographed frames carry the back round to edge-on, and the face then swings out from that edge the same way round.
+  // pc._n is how far over it is: 0 flat on its face, 1 and 2 on the way, 3 edge-on, 4 face up. A new turn takes over from wherever the last one had got to
+  const flip = (pc, up) => new Promise(done => { const bk = pc.querySelector('.bk'), fc = pc.querySelector('.fc'), id = pc._f = (pc._f || 0) + 1, gone = () => pc._f !== id
+    const P = `perspective(${Math.round(pc.offsetWidth * 4.5)}px) `, show = n => { pc._n = n; pc.classList.toggle('up', n > 3); if (n < 4) bk.style.backgroundPositionX = n * 100 / 3 + '%' }
+    fc.getAnimations().forEach(a => a.cancel()); if (calm) { show(up ? 4 : 0); return done() }
+    const swing = (a, b, ms, ease) => fc.animate([{ transform: P + `rotateY(${a}deg)` }, { transform: P + `rotateY(${b}deg)` }], { duration: ms, easing: ease }).finished.catch(() => {})
+    ;(async () => { let n = pc._n || 0
+      if (up) { while (n < 3) { show(++n); await nap(56); if (gone()) return done() } if (n < 4) { show(4); await swing(-84, 0, 300, 'cubic-bezier(.2, .7, .2, 1)') } }
+      else { if (n > 3) { await swing(0, -84, 150, 'cubic-bezier(.5, 0, 1, .6)'); if (gone()) return done(); show(n = 3); await nap(56); if (gone()) return done() }
+        while (n > 0) { show(--n); await nap(56); if (gone()) return done() } }
+      done() })() })
+  // --- blackjack, as Paul set it out (18 Dec 2026): hit or stand, no splitting, against a dealer who draws on 16 and stands on 17. A hand won is a gold coin,
+  // a tie keeps the run going, a hand lost ends it, and the longest run is remembered between visits. Nothing is staked: the coins only count hands won.
+  // Left to me and his to change: blackjack off the deal is one coin like any other win, the dealer stands on every 17, and each hand is dealt from a fresh pack.
+  // The card that flew up from the footer is the pack: the cards are dealt from it, and once a run is over a click on it starts the next
+  const bjHTML = () => `<div class="bj"><div class="hand"><p class="lab">Dealer<b></b></p><div class="row"></div></div><div class="hand"><p class="lab">You<b></b></p><div class="row"></div></div>`
+    + `<div class="bar"><div class="acts"><button type="button" disabled>Hit</button><button type="button" disabled>Stand</button><button type="button" hidden>Next hand</button></div>`
+    + `<p class="say" role="status"></p><div class="bank"><span class="coins" aria-hidden="true"></span><span class="tally"></span></div></div></div>`
+  const bj = deck => { const el = shelf.querySelector('.bj'), [dRow, pRow] = el.querySelectorAll('.row'), [dTot, pTot] = el.querySelectorAll('.lab b'), [bHit, bStand, bNext] = el.querySelectorAll('button')
+    const says = el.querySelector('.say'), bank = el.querySelector('.coins'), tally = el.querySelector('.tally'), KEY = 'pj-blackjack-best', n = c => c === 1 ? '1 coin' : c + ' coins'
+    let coins = 0, best = 0, record = false, P = [], D = [], sP = [], sD = [], pack = [], hole = null, st = 'wait', dead = false
+    try { best = Math.max(0, parseInt(localStorage.getItem(KEY), 10) || 0) } catch (_) {}
+    const val = h => { let t = 0, a = 0; h.forEach(c => { const r = c % 13; t += r === 0 ? 11 : r > 8 ? 10 : r + 1; if (r === 0) a++ }); while (t > 21 && a) { t -= 10; a-- } return t }   // an ace is 11 until that would go over
+    const tell = () => { dTot.textContent = sD.length ? val(sD) : ''; pTot.textContent = sP.length ? val(sP) : ''
+      tally.textContent = (coins ? `${n(coins)} this run.` : 'No coins yet this run.') + (best ? ` Your best run is ${n(best)}.` : '') }
+    const set = s => { st = s; bHit.disabled = bStand.disabled = s !== 'turn'; bHit.hidden = bStand.hidden = s === 'between'; bNext.hidden = s !== 'between'
+      deck.classList.toggle('idle', s !== 'over'); deck.classList.toggle('again', s === 'over'); if (s === 'over') deck.dataset.say = 'Feeling Lucky?'; else delete deck.dataset.say }
+    // a hand too long for the row closes up, each card over the one before, so the corner with its number always shows
+    const lay = row => { const k = row.children.length, cw = k ? row.firstElementChild.offsetWidth : 0; row.style.setProperty('--gp', (k > 1 ? Math.min(10, (row.clientWidth - k * cw) / (k - 1)) : 10).toFixed(1) + 'px') }
+    // a card leaves the pack face down, lands in its place, and is turned over there (the dealer's second waits face down)
+    const give = async (mine, up) => { const c = pack.pop(), row = mine ? pRow : dRow, pc = document.createElement('span'); (mine ? P : D).push(c)
+      const kids = [...row.children], was = kids.map(e => e.getBoundingClientRect().left)
+      pc.className = 'pc'; pc.innerHTML = '<i class="bk"></i><i class="fc"></i>'; face(pc, c); row.appendChild(pc); lay(row)
+      // the cards already down make room: each slides from where it lay to where it lies now
+      if (!calm) kids.forEach((e, i) => { const dx = was[i] - e.getBoundingClientRect().left; if (Math.abs(dx) > .5) e.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.3, .7, .2, 1)' }) })
+      if (!calm) { const a = deck.getBoundingClientRect(), b = pc.getBoundingClientRect()
+        await pc.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width})` }, { transform: 'none' }], { duration: 430, easing: 'cubic-bezier(.3, .7, .2, 1)' }).finished.catch(() => {}) }
+      if (dead) return; if (!up) { hole = pc; return } await flip(pc, true); (mine ? sP : sD).push(c); tell() }
+    const show = async () => { if (!hole) return; const h = hole; hole = null; await flip(h, true); sD.push(D[1]); tell() }
+    const clear = async () => { const old = [...dRow.children, ...pRow.children]; if (old.length && !calm) { old.forEach(c => c.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-10px)' }], { duration: 220, easing: 'ease-in', fill: 'forwards' })); await nap(230) }
+      old.forEach(c => c.remove()); P = []; D = []; sP = []; sD = []; hole = null; tell() }
+    const coin = () => { if (bank.children.length > 23) return; const im = new Image(); im.src = 'm/objs/cards/coin.webp'; im.alt = ''; bank.appendChild(im)
+      if (!calm) im.animate([{ transform: 'translateY(-18px) scale(.5)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2, 1.2, .3, 1)' }) }
+    const end = how => { if (dead) return; const p = val(P), d = val(D)
+      if (how === 'win' || how === 'over21' || how === 'natural') { coins++; coin(); if (coins > best) { best = coins; record = true; try { localStorage.setItem(KEY, best) } catch (_) {} }
+        says.textContent = how === 'natural' ? 'You have blackjack and take a coin.' : how === 'over21' ? `The dealer went over 21, so you take a coin.` : `You win with ${p} against ${d} and take a coin.` }
+      else if (how === 'tie') says.textContent = `It is a tie at ${p}, so the run keeps going.`
+      else { says.textContent = (how === 'bust' ? `You went over 21 with ${p}.` : how === 'dealt' ? 'The dealer has blackjack.' : `The dealer wins with ${d} against ${p}.`)
+          + ` The run ends with ${coins ? n(coins) : 'no coins'}${record ? ', which is your best so far' : ''}. ${matchMedia('(hover: none)').matches ? 'Tap' : 'Click'} the card to play again.`
+        tell(); return set('over') }
+      tell(); set('between'); bNext.focus({ preventScroll: true }) }
+    const hand = async () => { set('wait'); says.textContent = ''; await clear(); if (dead) return
+      pack = Array.from({ length: 52 }, (_, i) => i); for (let i = 51; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pack[i], pack[j]] = [pack[j], pack[i]] }
+      if (mine && window.bjNext && window.bjNext.length) pack = window.bjNext.shift().slice().reverse()   // on Paul's own machine a hand can be set up in advance, to check each ending
+      const out = []; for (const [me, up] of [[1, 1], [0, 1], [1, 1], [0, 0]]) { out.push(give(me, up)); await nap(250); if (dead) return } await Promise.all(out); if (dead) return
+      const p = val(P) === 21, d = val(D) === 21; if (p || d) { await nap(350); await show(); return end(p && d ? 'tie' : p ? 'natural' : 'dealt') }
+      set('turn'); bHit.focus({ preventScroll: true }) }
+    const stand = async () => { set('wait'); await nap(200); await show(); while (!dead && val(D) < 17) { await nap(320); await give(0, 1) } if (dead) return
+      const p = val(P), d = val(D); await nap(200); end(d > 21 ? 'over21' : p > d ? 'win' : p < d ? 'lose' : 'tie') }
+    const hit = async () => { set('wait'); await give(1, 1); if (dead) return; const t = val(P); if (t > 21) { await nap(300); await show(); return end('bust') } if (t === 21) return stand(); set('turn'); bHit.focus({ preventScroll: true }) }
+    bHit.onclick = () => { if (st === 'turn') hit() }; bStand.onclick = () => { if (st === 'turn') stand() }; bNext.onclick = () => { if (st === 'between') hand() }
+    const key = e => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key.toLowerCase(); if (k === 'h') bHit.click(); else if (k === 's') bStand.click() }
+    const fit = () => { lay(dRow); lay(pRow) }; addEventListener('keydown', key); addEventListener('resize', fit)
+    const ro = new ResizeObserver(() => { if (cur && cur.fly === deck) deck.style.transform = spot(cur.o, cur.o.getBoundingClientRect(), 'deck') }); ro.observe(sheet)   // the pack keeps to the middle of the room above the sheet
+    root.classList.add('bjf'); set('wait'); tell(); setTimeout(() => { if (!dead) hand() }, calm ? 60 : 860)
+    return { again: () => { if (st !== 'over') return; coins = 0; record = false; bank.innerHTML = ''; hand() }, stop: () => { dead = true; ro.disconnect(); removeEventListener('keydown', key); removeEventListener('resize', fit) } } }
   let cur = null, seen = null   // the object in front: { o, fly, turn }; the watcher that starts and stops the shelf's clips
   // where the enlarged object sits: in the middle of the room above the sheet, as large as that room and its own picture allow
-  const spot = (o, r, fit) => { const img = o.querySelector('img'), top = Math.max(innerHeight * .05, 48), floor = innerHeight - sheet.offsetHeight, room = Math.max(120, floor - top - innerHeight * .05)
+  const spot = (o, r, fit) => { if (fit === 'deck') { const m = Math.max(14, innerHeight * .03), flo = innerHeight - sheet.offsetHeight, H = Math.max(56, Math.min(shelf.querySelector('.row').offsetHeight || 140, flo - 2 * m)), k = H / r.height
+      return `translate(${(innerWidth - r.width * k) / 2}px, ${Math.max(8, (flo - H) / 2)}px) scale(${k})` }
+    const img = o.querySelector('img'), top = Math.max(innerHeight * .05, 48), floor = innerHeight - sheet.offsetHeight, room = Math.max(fit ? 80 : 120, floor - top - innerHeight * .05)
     const k = Math.max(fit ? Math.min(1, room / r.height) : 1, Math.min(room * .86 / r.height, Math.min(innerWidth * .74, 540, img.naturalWidth || 540) / r.width)), W = r.width * k, H = r.height * k, x = (innerWidth - W) / 2, y = top + (floor - top - H) / 2
     const pool = fx.querySelector('.pool'); pool.style.cssText = `width:${W * 1.5}px;height:${H * 1.74}px;transform:translate(${x - W * .25}px, ${y - H * .31}px);filter:blur(${Math.round(W * .06)}px)`   // wide enough to sit behind a turning clip, which is larger than the still
     return `translate(${x}px, ${y}px) scale(${k})` }
@@ -1059,18 +1217,20 @@ function openCard(i) {
         return `<figure class="tile" style="--n:${n}">${it.href ? `<a href="${esc(it.href)}" target="_blank" rel="noopener">${pic}</a>` : pic}</figure>` }
     // a long shelf stands two rows deep: each piece goes on whichever row is shorter so far, so the two end together
     const rows = its => { const r = [[], []], len = [0, 0]; its.forEach(it => { const a = len[1] < len[0] ? 1 : 0; r[a].push(tile(it, r[a].length)); len[a] += it.w / it.h }); return r.map(x => `<div class="row">${x.join('')}</div>`).join('') }
-    shelf.className = 'shelf' + (k.players ? ' players' : k.covers ? ' covers' : k.pages ? ' pages' : k.tall ? ' tall' + (k.plain ? ' plain' : '') : '')
-    shelf.innerHTML = k.players ? k.players.map((id, n) => `<figure class="tile" style="--n:${n}"><iframe src="https://open.spotify.com/embed/playlist/${esc(id)}" title="Spotify playlist" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></figure>`).join('')
+    shelf.className = 'shelf' + (k.game ? ' game' : k.fold ? ' fold' : k.players ? ' players' : k.covers ? ' covers' : k.tall ? ' tall' + (k.plain ? ' plain' : '') : '')
+    shelf.innerHTML = k.game ? bjHTML() : k.fold ? pamHTML(k.fold) : k.players ? k.players.map((id, n) => `<figure class="tile" style="--n:${n}"><iframe src="https://open.spotify.com/embed/playlist/${esc(id)}" title="Spotify playlist" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></figure>`).join('')
       : k.covers ? k.covers.map((t, n) => `<figure class="tile" style="--n:${Math.floor(n / 3)}"><img src="m/objs/games/${String(n + 1).padStart(2, '0')}.webp?2" alt="${esc(t)}" title="${esc(t)}" loading="lazy"></figure>`).join('')
       : k.items.length ? (k.tall ? rows(k.items) : k.items.map(tile).join(''))
       : Array.from({ length: 8 }, (_, n) => `<figure class="tile" style="--n:${n}"><span class="pic" style="aspect-ratio:${k.ar}"></span></figure>`).join('')
-    shelf.scrollLeft = 0; root.classList.add('fx-on'); fx.hidden = false
+    shelf.scrollLeft = 0; root.classList.add('fx-on'); fx.hidden = false; if (k.fold) pam()
     // a clip on the shelf runs only while it is in view
     if (seen) seen.disconnect(); seen = null; const clips = shelf.querySelectorAll('.pic video')
     if (clips.length) { seen = new IntersectionObserver(es => es.forEach(e => { const c = e.target; if (e.isIntersecting && cur) { c.muted = true; const p = c.play(); if (p) p.catch(() => {}) } else c.pause() }), { root: shelf, threshold: .4 }); clips.forEach(c => seen.observe(c)) }
-    const r = o.getBoundingClientRect(), fly = o.cloneNode(true), c = fly.querySelector('canvas'); if (c) c.remove()
-    fly.className = 'fly'; fly.removeAttribute('style'); fly.removeAttribute('role'); fly.removeAttribute('tabindex'); fly.style.width = r.width + 'px'; fly.classList.add('out'); fly.style.transform = spot(o, r, k.pages); document.body.appendChild(fly); o.style.visibility = 'hidden'
-    cur = { o, fly, turn: null, fit: k.pages }; fx.offsetWidth; fx.classList.add('on')
+    const r = o.getBoundingClientRect(), fly = o.cloneNode(true), c = fly.querySelector('canvas'), fit = k.game ? 'deck' : !!k.fold; if (c) c.remove()
+    fly.className = 'fly'; fly.removeAttribute('style'); fly.removeAttribute('role'); fly.removeAttribute('tabindex'); fly.style.width = r.width + 'px'; fly.classList.add('out'); fly.style.transform = spot(o, r, fit); document.body.appendChild(fly); o.style.visibility = 'hidden'
+    cur = { o, fly, turn: null, fit, game: null }; fx.offsetWidth; fx.classList.add('on')
+    // the footer's card may have been turned face up by the pointer: the one that flies turns back over on the way, and the one left behind is put back face down
+    if (k.game) { const a = o.querySelector('.pc'), b = fly.querySelector('.pc'); fly.classList.add('solid', 'idle'); b._n = a._n || 0; flip(b, false); a._f = (a._f || 0) + 1; a._n = 0; a.classList.remove('up'); a.querySelector('.bk').style.backgroundPositionX = ''; cur.game = bj(fly) }
     fly.animate([{ transform: home(r) }, { transform: fly.style.transform }], { duration: calm ? 1 : 680, easing: 'cubic-bezier(.2, .8, .2, 1)' })
     const v = fly.querySelector('video'), me = cur; let dragged = false
     // once the backdrop is fully in, the object steps inside the view, under the sheet
@@ -1095,10 +1255,10 @@ function openCard(i) {
       const once = () => { if (!v || cur !== me) return; v.loop = false; v.currentTime = 0; v.onended = 'hold' in v.dataset ? null : () => fly.classList.remove('play'); const p = v.play(); if (p) p.then(() => fly.classList.add('play')).catch(() => {}) }
       setTimeout(once, 760); fly.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch' && !fly.classList.contains('play')) once() })
     }
-    fly.onclick = () => { if (dragged) { dragged = false; return } shut() }
+    fly.onclick = () => { if (dragged) { dragged = false; return } if (me.game) return me.game.again(); shut() }   // the pack is not a way out: it deals the next run
     history.pushState({ fx: key }, ''); fx.querySelector('.x').focus({ preventScroll: true }) }
   // closing: the sheet drops, the object flies back to its place in the row, and the page is as it was
-  const close = () => { if (!cur) return; const { o, fly, turn } = cur; cur = null; fly.classList.remove('play'); const v = fly.querySelector('video'); if (v) v.pause(); shelf.querySelectorAll('.pic video').forEach(c => c.pause())
+  const close = () => { if (!cur) return; const { o, fly, turn, game } = cur; cur = null; if (game) { game.stop(); fly.classList.remove('again'); fly.classList.add('idle'); delete fly.dataset.say } fly.classList.remove('play'); const v = fly.querySelector('video'); if (v) v.pause(); shelf.querySelectorAll('.pic video').forEach(c => c.pause())
     const leave = () => { const from = getComputedStyle(fly).transform; fly.getAnimations().forEach(a => a.cancel()); fly.classList.add('out'); document.body.appendChild(fly); fx.classList.remove('on', 'bye')
       const a = fly.animate([{ transform: from }, { transform: home(o.getBoundingClientRect()) }], { duration: calm ? 1 : 520, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' })
       a.onfinish = () => { o.style.visibility = ''; fly.remove(); if (!cur) { fx.hidden = true; root.classList.remove('fx-on') } if (o.getAttribute('tabindex')) o.focus({ preventScroll: true }) } }
@@ -1128,6 +1288,11 @@ function openCard(i) {
       o.addEventListener('click', () => open(o, key)); o.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(o, key) } }) }
     else if (v) o.addEventListener('click', () => { if (matchMedia('(hover: hover)').matches) return; if (o.classList.contains('play')) return stop(); v.loop = false; v.onended = stop; start() })
   })
+  // the card in Play's footer turns over while the pointer is on it, to a card drawn at random, and back when the pointer leaves
+  { const o = document.querySelector('.o-bj'), pc = o && o.querySelector('.pc')
+    if (o) { new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { root.classList.add('bjf'); io.disconnect() } }, { rootMargin: '500px' }).observe(o)
+      o.addEventListener('pointerenter', e => { if (e.pointerType === 'touch' || cur) return; root.classList.add('bjf'); face(pc, Math.floor(Math.random() * 52)); flip(pc, true) })
+      o.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch' && !cur) flip(pc, false) }) } }
 })()
 </script>
 <!-- the capsule: once the plain header has scrolled away, the same links gather in one small glass pill at the top centre.
