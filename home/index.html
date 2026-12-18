@@ -859,8 +859,10 @@ function openCard(i) {
     #cur.down { width:26px; height:26px; }
     #cur.hot { width:16px; height:16px; background-color:var(--ink); border-color:var(--ink); mix-blend-mode:normal; box-shadow:0 0 0 1.5px rgba(255,255,255,.9); }
     #cur.hot.down { width:12px; height:12px; }
-    #cur span { font:500 11px/1 Inter, sans-serif; letter-spacing:.08em; text-indent:.08em; text-transform:uppercase; white-space:nowrap; color:var(--ink); opacity:0; transition:opacity .1s ease-out; }
-    #cur.label { height:38px; background:#fff; border:1px solid var(--ink); mix-blend-mode:normal; }   /* its width is set from the words */
+    #cur span { font:600 11px/1 Inter, sans-serif; letter-spacing:.08em; text-indent:.08em; text-transform:uppercase; white-space:nowrap; color:var(--ink); opacity:0; transition:opacity .1s ease-out; }
+    /* the label is glass: what is under the pointer still shows through it (Paul, 18 Dec 2026: the white pill hid what he was about to click) */
+    #cur.label { height:38px; background:rgba(255, 255, 255, .46); border:1px solid rgba(255, 255, 255, .7); mix-blend-mode:normal; -webkit-backdrop-filter:blur(8px) saturate(170%); backdrop-filter:blur(8px) saturate(170%);
+      box-shadow:0 5px 18px rgba(20, 20, 20, .13), inset 0 1px 0 rgba(255, 255, 255, .65); }   /* its width is set from the words */
     #cur.label.down { height:33px; }
     #cur.label span { opacity:1; transition:opacity .2s ease-out .12s; }
   }
@@ -985,11 +987,12 @@ function openCard(i) {
   /* the pamphlet: a sheet in three hinged panels standing in a stage with depth. It folds as the printed piece does, turns under a drag, and opens a step at a tap.
      Under a sheet this tall the object above comes down in size to stay clear */
   #fx .shelf.fold { display:block; overflow:hidden; }
-  #fx .pam { --ph:min(50vh, 62vw, 580px); --pw:calc(var(--ph) * .4314); position:relative; height:calc(var(--ph) * 1.18); display:grid; place-items:center; perspective:calc(var(--ph) * 3.4);
+  #fx .pam { --ph:min(52vh, 62vw, 620px); --pw:calc(var(--ph) * .4314); position:relative; height:calc(var(--ph) * 1.15); perspective:calc(var(--ph) * 3.4);
     cursor:grab; touch-action:none; -webkit-user-select:none; user-select:none; opacity:0; transition:opacity .3s ease; }
   #fx.on .pam { opacity:1; transition:opacity .5s ease .26s; }
   #fx .pam .orbit, #fx .pam .paper, #fx .pam .pn { transform-style:preserve-3d; }
-  #fx .pam .paper { position:relative; width:calc(var(--pw) * 3); height:var(--ph); }
+  #fx .pam .orbit { position:absolute; left:50%; top:50%; width:calc(var(--pw) * 3); height:var(--ph); margin:calc(var(--ph) / -2) 0 0 calc(var(--pw) * -1.5); }   /* held by its middle, so it stays put when it is zoomed past the stage */
+  #fx .pam .paper { position:relative; width:100%; height:100%; }
   #fx .pam .pn { position:absolute; top:0; width:var(--pw); height:100%; }
   #fx .pam .p0 { left:0; transform-origin:100% 50%; } #fx .pam .p1 { left:var(--pw); } #fx .pam .p2 { left:calc(var(--pw) * 2); transform-origin:0 50%; }
   #fx .pam .pn i { position:absolute; inset:0 -.6px; background:#000 0 0 / 300% 100% no-repeat; -webkit-backface-visibility:hidden; backface-visibility:hidden; }
@@ -998,29 +1001,47 @@ function openCard(i) {
   #fx .pam .floor { position:absolute; left:50%; bottom:calc(var(--ph) * .035); height:calc(var(--ph) * .05); border-radius:50%; background:rgba(0, 0, 0, .3); filter:blur(14px); transform:translateX(-50%); pointer-events:none; }
   #fx .pamc { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; font:400 13px/1.3 Inter; color:var(--mute); opacity:0; transition:opacity .3s ease; }
   #fx.on .pamc { opacity:1; transition:opacity .5s ease .34s; }
-  #fx .pamc button { all:unset; box-sizing:border-box; min-width:10.5em; text-align:center; font:500 var(--S)/1 Inter; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); padding:11px 18px; border:1px solid var(--ink); border-radius:99px; cursor:pointer; }
+  #fx .pamc .step, #fx .pamc .shut { all:unset; box-sizing:border-box; min-width:10.5em; text-align:center; font:500 var(--S)/1 Inter; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); padding:11px 18px; border:1px solid var(--ink); border-radius:99px; cursor:pointer; }
   #fx .pamc button:focus-visible { outline:1px solid var(--ink); outline-offset:3px; }
   #fx .pamc input { width:clamp(120px, 18vw, 220px); margin:0; accent-color:var(--ink); }
   #fx .pamc span { margin-right:auto; }
   /* blackjack: the dealer's cards over the player's, then what can be done, what happened, and the coins won */
   #fx .shelf.game { display:block; overflow:visible; }
-  .bj { --ch:clamp(104px, min(19vh, 36vw), 190px); --cw:calc(var(--ch) * .6912); opacity:0; transition:opacity .3s ease; } #fx.on .bj { opacity:1; transition:opacity .5s ease .3s; }
-  .bj .hand + .hand { margin-top:clamp(10px, 1.8vh, 18px); }
-  .bj .lab { margin:0 0 9px; text-align:center; font:500 var(--S)/1 Inter; letter-spacing:.07em; text-transform:uppercase; color:var(--mute); }
-  .bj .lab b { margin-left:10px; font-weight:500; color:var(--ink); font-variant-numeric:tabular-nums; }
-  .bj .row { display:flex; justify-content:center; height:var(--ch); }   /* both hands sit under the pack they were dealt from */
+  /* the cards sit in the middle under the pack; each hand's total is set large beside it, the coins won this run and the best run stand on the other side */
+  .bj { --ch:clamp(104px, min(19vh, 36vw), 190px); --cw:calc(var(--ch) * .6912); --box:calc(var(--cw) * 3.3 + 20px); --num:clamp(52px, 9.5vh, 88px); opacity:0; transition:opacity .3s ease; } #fx.on .bj { opacity:1; transition:opacity .5s ease .3s; }
+  .bj .tbl { display:grid; grid-template-columns:1fr var(--box) 1fr; align-items:center; row-gap:clamp(12px, 2vh, 20px); }
+  .bj .hand { display:contents; }
+  .bj .lab { grid-column:1; justify-self:end; margin:0 clamp(20px, 2.6vw, 44px) 0 0; text-align:right; font:400 17px/1 Inter; color:var(--mute); }
+  .bj .lab b { display:block; min-height:.9em; margin-top:10px; font:var(--dw) var(--num)/.9 var(--disp); letter-spacing:var(--dls); color:var(--ink); }
+  .bj .row { grid-column:2; display:flex; justify-content:center; height:var(--ch); }   /* both hands sit under the pack they were dealt from */
   .bj .row .pc { flex:none; width:var(--cw); margin-right:var(--gp, 10px); transform-origin:0 0; } .bj .row .pc:last-child { margin-right:0; }
-  .bj .bar { display:flex; flex-wrap:wrap; align-items:center; gap:12px 26px; margin-top:clamp(16px, 2.6vh, 26px); min-height:42px; }
-  .bj .acts { display:flex; gap:10px; }
-  .bj button { all:unset; box-sizing:border-box; min-width:7.4em; text-align:center; font:500 var(--S)/1 Inter; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); padding:13px 20px; border:1px solid var(--ink); border-radius:99px; cursor:pointer; transition:opacity .2s ease, background .2s ease, color .2s ease; }
+  .bj .score { grid-column:3; grid-row:1 / span 2; justify-self:start; margin-left:clamp(20px, 2.6vw, 44px); }
+  .bj .won { display:flex; align-items:center; gap:.2em; margin:0; font:var(--dw) var(--num)/.9 var(--disp); letter-spacing:var(--dls); color:var(--ink); } .bj .won b { font-weight:inherit; }
+  .bj .won img { display:block; width:.6em; height:.6em; filter:drop-shadow(-1px 1px 1.5px rgba(50, 36, 6, .4)); }
+  .bj .best { margin:12px 0 0; font:400 17px/1 Inter; color:var(--mute); } .bj .best b { font-weight:500; color:var(--ink); }
+  /* one line under the cards: what can be done while the hand is on, what happened once it is over. Its height is kept, so the sheet does not move as the hands go by */
+  .bj .bar { display:flex; flex-wrap:wrap; align-items:center; align-content:center; justify-content:center; gap:14px 30px; min-height:78px; margin-top:clamp(16px, 2.6vh, 28px); }
+  .bj .acts { display:flex; gap:12px; } .bj[data-st=over] .acts { display:none; }
+  .bj button { all:unset; box-sizing:border-box; min-width:136px; text-align:center; font:500 17px/1 Inter; color:var(--ink); padding:18px 30px; border:1.5px solid var(--ink); border-radius:99px; cursor:pointer; transition:opacity .2s ease, background .2s ease, color .2s ease; }
   .bj button[hidden] { display:none; } .bj button:disabled { opacity:.28; cursor:default; }
   .bj button:focus-visible { outline:1px solid var(--ink); outline-offset:3px; }
   @media (hover: hover) { .bj button:not(:disabled):hover { background:var(--ink); color:#fff; } }
-  .bj .say { flex:1 1 15em; display:flex; align-items:center; min-height:2.7em; margin:0; font:400 15px/1.35 Inter; color:var(--ink); text-wrap:pretty; }   /* room for two lines is kept, so the sheet does not change height as the hands go by */
-  .bj .bank { display:flex; align-items:center; gap:12px; font:400 13px/1.3 Inter; color:var(--mute); }
-  .bj .coins { display:flex; } .bj .coins:empty { display:none; } .bj .coins img { display:block; width:34px; height:34px; margin-right:-20px; filter:drop-shadow(-1px 1px 1.5px rgba(50, 36, 6, .4)); } .bj .coins img:last-child { margin-right:0; }
-  @media (max-width:820px) { .bj .say { flex-basis:100%; order:2; min-height:4.05em; align-items:flex-start; } .bj .bank { flex-basis:100%; order:3; min-height:34px; } .bj button { min-width:6.4em; padding:13px 16px; } }
-  #fx .pamc a { font:500 var(--S)/1 Inter; letter-spacing:.07em; text-transform:uppercase; color:var(--ink); text-decoration:none; } #fx .pamc a i { font-style:normal; margin-left:6px; color:var(--mute); }
+  .bj .say { margin:0; text-align:center; font:var(--dw) clamp(30px, 4.8vh, 46px)/1.05 var(--disp); letter-spacing:var(--dls); color:var(--ink); }
+  .bj .say span { display:block; margin-top:9px; font:400 17px/1.3 Inter; letter-spacing:0; color:var(--mute); } .bj .say span:empty { display:none; }
+  @media (max-width:820px) { .bj { --num:38px; display:flex; flex-direction:column; } .bj .tbl { display:contents; } .bj .hand { display:block; } .bj .hand + .hand { margin-top:12px; }
+    .bj .lab { display:flex; justify-self:auto; justify-content:center; align-items:baseline; gap:10px; margin:0 0 8px; font-size:16px; } .bj .lab b { margin:0; }
+    .bj .bar { order:2; min-height:104px; margin-top:14px; } .bj button { min-width:124px; padding:16px 22px; font-size:16px; } .bj .say { font-size:34px; }
+    .bj .score { order:3; display:flex; justify-self:auto; justify-content:center; align-items:center; gap:18px; margin:6px 0 0; } .bj .won { font-size:30px; } .bj .best { margin:0; font-size:15px; } }
+  #fx .pamc .more { all:unset; font:500 var(--S)/1 Inter; letter-spacing:.07em; text-transform:uppercase; color:var(--ink); padding:10px 0; cursor:pointer; } #fx .pamc .more i { font-style:normal; margin-left:6px; color:var(--mute); }
+  /* the same pamphlet with the whole window to itself: large enough to read, and it can be zoomed and moved about */
+  #fx .big { position:absolute; inset:0; z-index:3; display:flex; flex-direction:column; overflow:hidden; background:var(--fxg); opacity:0; transition:opacity .3s ease; } #fx .big.on { opacity:1; }
+  #fx .big .pam { flex:1 1 0; min-height:0; height:auto; overflow:hidden; opacity:1; transform:scale(.965); transition:transform .3s ease; } #fx .big.on .pam { transform:none; transition:transform .7s cubic-bezier(.2, .8, .2, 1); }
+  #fx .big .pamc { flex:none; padding:14px var(--px) max(24px, env(safe-area-inset-bottom)); opacity:1; transition:none; }
+  #fx .pamc .shut { min-width:0; margin-left:8px; }
+  #fx .pamc .z { all:unset; box-sizing:border-box; width:38px; height:38px; border:1px solid var(--ink); border-radius:50%; text-align:center; font:400 20px/36px Inter; color:var(--ink); cursor:pointer; transition:opacity .2s ease; } #fx .pamc .z.out { margin-left:auto; }
+  #fx .pamc .z:disabled { opacity:.28; cursor:default; }
+  @media (max-width:820px) { #fx .big .pamc input { flex:1 1 55%; width:auto; } #fx .pamc .z.out { margin-left:0; } #fx .pamc .shut { margin-left:auto; } }
+  @media (prefers-reduced-motion: reduce) { #fx .big, #fx .big .pam, #fx .big.on .pam { transition-duration:.01s; } }
   /* playlists: two players side by side */
   #fx .shelf.players .tile { flex:1 1 0; min-width:0; } #fx .shelf.players iframe { display:block; width:100%; height:clamp(232px, 40vh, 352px); border:0; border-radius:12px; }
   @media (max-width:820px) { #fx .sheet { border-radius:22px 22px 0 0; padding-top:22px; } #fx .tile .pic { height:clamp(130px, 24vh, 220px); } #fx .shelf.tall .tile .pic { height:clamp(110px, 19vh, 170px); }
@@ -1099,38 +1120,66 @@ function openCard(i) {
   // the pamphlet is one sheet in three panels, folded the way the printed piece folds (a letter fold): seen from the inside, the right panel folds in over the
   // middle, then the left panel, whose back is the cover, closes over both. Nothing is swapped along the way: panel n carries the inside's third n on its front
   // and the outside's third 2 - n on its back, which is how the two sides of a printed sheet line up, and it keeps both for good
-  const pamHTML = f => { const face = (im, n, back) => `<i class="${back ? 'b' : 'f'}" style="background-image:url(${esc(im)});background-position:${n * 50}% 0"></i>`
-    return `<div class="pam"><span class="floor"></span><div class="orbit"><div class="paper">${[0, 1, 2].map(n => `<div class="pn p${n}">${face(f.in, n)}${face(f.out, 2 - n, 1)}</div>`).join('')}</div></div></div>`
-      + `<div class="pamc"><button type="button">Open</button><input type="range" min="0" max="100" value="0" aria-label="How far the pamphlet is unfolded"><span>Drag to turn it, tap to open it.</span>`
-      + `<a href="${esc(f.outFull)}" target="_blank" rel="noopener">Outside<i>↗</i></a><a href="${esc(f.inFull)}" target="_blank" rel="noopener">Inside<i>↗</i></a></div>` }
-  const pam = () => { const st = shelf.querySelector('.pam'), orbit = st.querySelector('.orbit'), [p0, p1, p2] = st.querySelectorAll('.pn'), floor = st.querySelector('.floor'), btn = shelf.querySelector('.pamc button'), rng = shelf.querySelector('.pamc input')
-    let t = 0, want = 0, yaw = -24, pitch = -7, raf = 0, last = 0, pw = 0   // t: 0 folded shut, .5 the cover open, 1 the whole sheet open
-    const E = u => (u = Math.max(0, Math.min(1, u)), u * u * (3 - 2 * u)), rad = Math.PI / 180
+  const pamStage = f => { const face = (im, n, back) => `<i class="${back ? 'b' : 'f'}" style="background-image:url(${esc(im)});background-position:${n * 50}% 0"></i>`
+    return `<div class="pam"><span class="floor"></span><div class="orbit"><div class="paper">${[0, 1, 2].map(n => `<div class="pn p${n}">${face(f.in, n)}${face(f.out, 2 - n, 1)}</div>`).join('')}</div></div></div>` }
+  const pamBar = rest => `<div class="pamc"><button type="button" class="step">Open</button><input type="range" min="0" max="100" value="0" aria-label="How far the pamphlet is unfolded">${rest}</div>`
+  const pamHTML = f => pamStage(f) + pamBar(`<span>${matchMedia('(hover: none)').matches ? 'Drag to turn it, tap to open it.' : 'Drag to turn it, scroll to fold it.'}</span><button type="button" class="more">Full screen<i>↗</i></button>`)
+  // one pamphlet on a stage: in the sheet (host is the shelf), or with the whole window to itself (big), where it can also be zoomed and moved about.
+  // from: how another one was left (how far open, how far turned), so the two stay in step
+  const pam = (host, big, from) => { const st = host.querySelector('.pam'), orbit = st.querySelector('.orbit'), [p0, p1, p2] = st.querySelectorAll('.pn'), floor = st.querySelector('.floor'), btn = host.querySelector('.pamc .step'), rng = host.querySelector('.pamc input'), [zOut, zIn] = host.querySelectorAll('.pamc .z')
+    // t: 0 folded shut, .5 the cover open, 1 the whole sheet open. uy, ux: how far it has been turned by hand. z: zoom; px, py: where it has been moved to
+    let t = from ? from.t : 0, want = t, uy = from ? from.uy : 0, ux = from ? from.ux : 0, z = 1, px = 0, py = 0, raf = 0, last = 0, pw = 0, ph = 0, quick = false
+    const E = u => (u = Math.max(0, Math.min(1, u)), u * u * (3 - 2 * u)), rad = Math.PI / 180, lim = (v, a, b) => Math.max(a, Math.min(b, v)), ZMAX = 4
     // whole pixels for the panels, so no hairline opens between them when the sheet lies flat
-    const size = () => { const ph = Math.round(Math.min(innerHeight * .5, innerWidth * .62, 580)); pw = Math.round(ph * .4314); st.style.setProperty('--ph', ph + 'px'); st.style.setProperty('--pw', pw + 'px') }
+    const size = () => { ph = Math.round((big ? Math.min(st.clientHeight * .86, (st.clientWidth - 40) / 1.32, 1200) : Math.min(innerHeight * .52, innerWidth * .62, 620)) * z); pw = Math.round(ph * .4314); st.style.setProperty('--ph', ph + 'px'); st.style.setProperty('--pw', pw + 'px') }
     // the cover opens through the first half and the inner panel through the second, so neither ever passes through the other. A folded panel rests a
-    // paper's thickness above what it lies on; the sheet is moved sideways as it opens so that what shows stays in the middle of the stage
-    const draw = () => { const aL = 180 * E(t * 2), aR = 180 * E(t * 2 - 1), cL = Math.max(0, -Math.cos(aL * rad)), cR = Math.max(0, -Math.cos(aR * rad))
+    // paper's thickness above what it lies on; the sheet is moved sideways as it opens so that what shows stays in the middle of the stage.
+    // Shut, it stands at an angle to show that it is a folded thing; as it opens it turns to face the reader, so the open sheet can be read
+    const draw = () => { const aL = 180 * E(t * 2), aR = 180 * E(t * 2 - 1), cL = Math.max(0, -Math.cos(aL * rad)), cR = Math.max(0, -Math.cos(aR * rad)), side = 1 - E(t), yaw = -24 * side + uy, pitch = lim(-7 * side + ux, -70, 70)
       p0.style.transform = `translateZ(${(3 * (1 - aL / 180)).toFixed(2)}px) rotateY(${(180 - aL).toFixed(2)}deg)`; p0.style.setProperty('--sh', (.42 * Math.sin(aL * rad)).toFixed(3))
       p2.style.transform = `translateZ(${(1.5 * (1 - aR / 180)).toFixed(2)}px) rotateY(${(aR - 180).toFixed(2)}deg)`; p2.style.setProperty('--sh', (.42 * Math.sin(aR * rad)).toFixed(3))
-      orbit.style.transform = `rotateX(${pitch.toFixed(1)}deg) rotateY(${yaw.toFixed(1)}deg) translateX(${((cL - cR) * pw / 2).toFixed(1)}px)`
+      orbit.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) rotateX(${pitch.toFixed(1)}deg) rotateY(${yaw.toFixed(1)}deg) translateX(${((cL - cR) * pw / 2).toFixed(1)}px)`
       // the panels are also stacked in the order they lie in, nearest last, for a browser that paints them in turn instead of by depth: the middle is furthest
       // from the front, the cover is over the inner panel while the cover is the one moving, and from behind it is all the other way round
       const pile = t <= .5 ? [p1, p2, p0] : [p1, p0, p2]; if (Math.cos(yaw * rad) < 0) pile.reverse(); pile.forEach((e, n) => { e.style.zIndex = n + 1 })
-      floor.style.width = Math.round(pw * (1 + cL + cR) * (.25 + .75 * Math.abs(Math.cos(yaw * rad)))) + 'px'
+      floor.style.width = Math.round(pw * (1 + cL + cR) * (.25 + .75 * Math.abs(Math.cos(yaw * rad)))) + 'px'; floor.style.bottom = ((st.clientHeight - ph) / 2 - ph * .055).toFixed(1) + 'px'; floor.style.opacity = z > 1.01 ? 0 : ''
+      if (zOut) { zOut.disabled = z <= 1.01; zIn.disabled = z >= ZMAX - .01 }
       btn.textContent = want < .25 ? 'Open' : want < .75 ? 'Unfold' : 'Fold it back'; if (document.activeElement !== rng) rng.value = Math.round(t * 100) }
     const tick = now => { const dt = Math.min(.05, (now - last) / 1000), d = want - t; last = now
-      if (calm || Math.abs(d) < .002) { t = want; raf = 0; return draw() } t += Math.sign(d) * Math.min(Math.abs(d), dt * .62); draw(); raf = requestAnimationFrame(tick) }
-    const go = w => { want = w; if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick) } }, next = () => go(want < .25 ? .5 : want < .75 ? 1 : 0)
+      if (calm || Math.abs(d) < .002) { t = want; raf = 0; return draw() } t += Math.sign(d) * Math.min(Math.abs(d), dt * (quick ? 3.4 : .62)); draw(); raf = requestAnimationFrame(tick) }
+    const go = w => { want = w; if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick) } }, next = () => { quick = false; go(want < .25 ? .5 : want < .75 ? 1 : 0) }
     btn.onclick = next; rng.oninput = () => { t = want = rng.value / 100; draw() }
-    // a drag turns it; a press that does not move opens it a step
-    st.addEventListener('pointerdown', e => { e.preventDefault(); let x = e.clientX, y = e.clientY, moved = false; try { st.setPointerCapture(e.pointerId) } catch (_) {}
-      const move = v => { const dx = v.clientX - x, dy = v.clientY - y; if (Math.abs(dx) + Math.abs(dy) > 4) moved = true; if (!moved) return; x = v.clientX; y = v.clientY
-        yaw += dx * .45; pitch = Math.max(-70, Math.min(70, pitch - dy * .35)); draw() }
-      const up = () => { st.removeEventListener('pointermove', move); st.removeEventListener('pointerup', up); st.removeEventListener('pointercancel', up); if (!moved) next() }
-      st.addEventListener('pointermove', move); st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up) })
+    // zoomed in, it is larger than the stage, and can be moved until its far edge is in view
+    const hold = () => { const mx = Math.max(0, (pw * 3 - st.clientWidth) / 2 + pw * .4), my = Math.max(0, (ph - st.clientHeight) / 2 + ph * .08); px = lim(px, -mx, mx); py = lim(py, -my, my) }
+    const zoom = to => { to = lim(to, 1, ZMAX); if (to < 1.02) to = 1; const k = to / z; z = to; px *= k; py *= k; if (z === 1) px = py = 0; size(); hold(); draw() }
+    if (zOut) { zOut.onclick = () => zoom(z / 1.5); zIn.onclick = () => zoom(z * 1.5) }
+    // a drag turns it, or moves it once it is zoomed in; a press that does not move opens it a step; two fingers pulled apart zoom it
+    const pts = new Map(); let moved = false, gap = 0; const far = () => { const [a, b] = [...pts.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) }
+    st.addEventListener('pointerdown', e => { e.preventDefault(); pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) moved = false; else { moved = true; gap = far() } try { st.setPointerCapture(e.pointerId) } catch (_) {} })
+    st.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]
+      if (pts.size > 1) { p[0] = e.clientX; p[1] = e.clientY; if (big) { const g = far(); if (gap > 0) zoom(z * g / gap); gap = g } return }
+      if (!moved && Math.abs(dx) + Math.abs(dy) <= 4) return; moved = true; p[0] = e.clientX; p[1] = e.clientY
+      if (z > 1.01) { px += dx; py += dy; hold() } else { uy += dx * .45; ux = lim(ux - dy * .35, -70, 77) } draw() })
+    const up = e => { if (!pts.delete(e.pointerId)) return; gap = 0; if (!pts.size && !moved) next() }; st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up)
     ;['touchstart', 'touchmove'].forEach(n => st.addEventListener(n, e => e.stopPropagation(), { passive: true }))   // or a drag down on it would count as pulling the sheet away
-    const fit = () => { if (!st.isConnected) return removeEventListener('resize', fit); size(); draw() }; addEventListener('resize', fit); size(); draw() }
+    // the wheel folds and unfolds it, anywhere in the view, and the slider follows; a pinch on a trackpad zooms the large one
+    const on = big ? host : fx, wheel = e => { if (!st.isConnected) return on.removeEventListener('wheel', wheel); if (!big && (e.ctrlKey || fx.querySelector('.big'))) return; e.preventDefault()
+      if (e.ctrlKey) return zoom(z * Math.exp(-e.deltaY * .012))
+      const d = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * (e.deltaMode === 1 ? 32 : 1); quick = true; go(lim(want + d / 900, 0, 1)) }
+    on.addEventListener('wheel', wheel, { passive: false })
+    if (big) { let z0 = 1; host.addEventListener('gesturestart', e => { e.preventDefault(); z0 = z }); host.addEventListener('gesturechange', e => { e.preventDefault(); zoom(z0 * e.scale) }) }   // Safari's own pinch
+    const fit = () => { if (!st.isConnected) return removeEventListener('resize', fit); size(); hold(); draw() }; addEventListener('resize', fit); size()
+    // in a tall, narrow window the whole sheet across would be no larger than it was in the sheet: there it opens at the window's height instead, from its left-hand panel, and is moved sideways to read on
+    if (big && st.clientWidth < st.clientHeight * .9 && ph > 0) { z = lim(st.clientHeight * .86 / ph, 1, ZMAX); size(); if (t > .75) px = (pw * 3 - st.clientWidth) / 2 + 14; hold() } draw()
+    return { state: () => ({ t: want, uy, ux }), put: v => { t = want = v.t; uy = v.uy; ux = v.ux; draw() } } }
+  // the pamphlet with the whole window to itself. It opens as the one in the sheet was left, and hands back how it was left in turn; Back, Escape and Close all lead out of it
+  const bigOpen = () => { if (!cur || !cur.pam || cur.big) return; const f = cur.fold, el = document.createElement('div'); el.className = 'big'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', cur.title + ', full screen')
+    el.innerHTML = pamStage(f) + pamBar('<button type="button" class="z out" aria-label="Zoom out">−</button><button type="button" class="z" aria-label="Zoom in">+</button><button type="button" class="shut">Close</button>')
+    fx.appendChild(el); cur.big = { el, api: pam(el, true, cur.pam.state()) }; el.offsetWidth; el.classList.add('on'); el.querySelector('.shut').onclick = () => shut()
+    // at this size the panels take the sheet's full-size scans, once those have arrived
+    ;[[f.inFull, 'f'], [f.outFull, 'b']].forEach(([src, c]) => { if (!src) return; const im = new Image(); im.onload = () => el.querySelectorAll('.pn i.' + c).forEach(i => { i.style.backgroundImage = `url(${src})` }); im.src = src })
+    history.pushState({ fx: (history.state && history.state.fx) || 'reel', big: 1 }, ''); el.querySelector('.shut').focus({ preventScroll: true }) }
+  const bigShut = () => { const b = cur && cur.big; if (!b) return false; cur.big = null; cur.pam.put(b.api.state()); b.el.classList.remove('on'); setTimeout(() => b.el.remove(), calm ? 0 : 320); const m = shelf.querySelector('.more'); if (m) m.focus({ preventScroll: true }); return true }
   // --- the cards. A card is 0 to 51: suit by suit (clubs, diamonds, hearts, spades), ace to king, which is also where its face sits on the sheet of faces
   const face = (pc, c) => { pc.querySelector('.fc').style.backgroundPosition = `${(c % 13) / 12 * 100}% ${Math.floor(c / 13) / 3 * 100}%` }
   const nap = ms => new Promise(r => setTimeout(r, calm ? 0 : ms))
@@ -1149,17 +1198,19 @@ function openCard(i) {
   // a tie keeps the run going, a hand lost ends it, and the longest run is remembered between visits. Nothing is staked: the coins only count hands won.
   // Left to me and his to change: blackjack off the deal is one coin like any other win, the dealer stands on every 17, and each hand is dealt from a fresh pack.
   // The card that flew up from the footer is the pack: the cards are dealt from it, and once a run is over a click on it starts the next
-  const bjHTML = () => `<div class="bj"><div class="hand"><p class="lab">Dealer<b></b></p><div class="row"></div></div><div class="hand"><p class="lab">You<b></b></p><div class="row"></div></div>`
-    + `<div class="bar"><div class="acts"><button type="button" disabled>Hit</button><button type="button" disabled>Stand</button><button type="button" hidden>Next hand</button></div>`
-    + `<p class="say" role="status"></p><div class="bank"><span class="coins" aria-hidden="true"></span><span class="tally"></span></div></div></div>`
+  const bjHTML = () => `<div class="bj"><div class="tbl"><div class="hand"><p class="lab">Dealer<b></b></p><div class="row"></div></div><div class="hand"><p class="lab">You<b></b></p><div class="row"></div></div>`
+    + `<div class="score"><p class="won"><img src="m/objs/cards/coin.webp" alt="Coins"><b>0</b></p><p class="best" hidden>Best <b></b></p></div></div>`
+    + `<div class="bar"><p class="say" role="status" hidden></p><div class="acts"><button type="button" disabled>Hit</button><button type="button" disabled>Stand</button><button type="button" hidden>Next hand</button></div></div></div>`
   const bj = deck => { const el = shelf.querySelector('.bj'), [dRow, pRow] = el.querySelectorAll('.row'), [dTot, pTot] = el.querySelectorAll('.lab b'), [bHit, bStand, bNext] = el.querySelectorAll('button')
-    const says = el.querySelector('.say'), bank = el.querySelector('.coins'), tally = el.querySelector('.tally'), KEY = 'pj-blackjack-best', n = c => c === 1 ? '1 coin' : c + ' coins'
-    let coins = 0, best = 0, record = false, P = [], D = [], sP = [], sD = [], pack = [], hole = null, st = 'wait', dead = false
+    const says = el.querySelector('.say'), what = document.createTextNode(''), then = document.createElement('span'), purse = el.querySelector('.won'), bestP = el.querySelector('.best'), KEY = 'pj-blackjack-best'
+    says.append(what, then)   // what happened, in large type, and under it what to do next when the run is over
+    let coins = 0, best = 0, P = [], D = [], sP = [], sD = [], pack = [], hole = null, st = 'wait', dead = false
     try { best = Math.max(0, parseInt(localStorage.getItem(KEY), 10) || 0) } catch (_) {}
     const val = h => { let t = 0, a = 0; h.forEach(c => { const r = c % 13; t += r === 0 ? 11 : r > 8 ? 10 : r + 1; if (r === 0) a++ }); while (t > 21 && a) { t -= 10; a-- } return t }   // an ace is 11 until that would go over
     const tell = () => { dTot.textContent = sD.length ? val(sD) : ''; pTot.textContent = sP.length ? val(sP) : ''
-      tally.textContent = (coins ? `${n(coins)} this run.` : 'No coins yet this run.') + (best ? ` Your best run is ${n(best)}.` : '') }
-    const set = s => { st = s; bHit.disabled = bStand.disabled = s !== 'turn'; bHit.hidden = bStand.hidden = s === 'between'; bNext.hidden = s !== 'between'
+      purse.lastChild.textContent = coins; bestP.hidden = !best; bestP.lastChild.textContent = best }
+    const msg = (a, b) => { says.hidden = !a; what.textContent = a || ''; then.textContent = b || '' }
+    const set = s => { st = el.dataset.st = s; bHit.disabled = bStand.disabled = s !== 'turn'; bHit.hidden = bStand.hidden = s === 'between'; bNext.hidden = s !== 'between'
       deck.classList.toggle('idle', s !== 'over'); deck.classList.toggle('again', s === 'over'); if (s === 'over') deck.dataset.say = 'Feeling Lucky?'; else delete deck.dataset.say }
     // a hand too long for the row closes up, each card over the one before, so the corner with its number always shows
     const lay = row => { const k = row.children.length, cw = k ? row.firstElementChild.offsetWidth : 0; row.style.setProperty('--gp', (k > 1 ? Math.min(10, (row.clientWidth - k * cw) / (k - 1)) : 10).toFixed(1) + 'px') }
@@ -1175,17 +1226,15 @@ function openCard(i) {
     const show = async () => { if (!hole) return; const h = hole; hole = null; await flip(h, true); sD.push(D[1]); tell() }
     const clear = async () => { const old = [...dRow.children, ...pRow.children]; if (old.length && !calm) { old.forEach(c => c.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-10px)' }], { duration: 220, easing: 'ease-in', fill: 'forwards' })); await nap(230) }
       old.forEach(c => c.remove()); P = []; D = []; sP = []; sD = []; hole = null; tell() }
-    const coin = () => { if (bank.children.length > 23) return; const im = new Image(); im.src = 'm/objs/cards/coin.webp'; im.alt = ''; bank.appendChild(im)
-      if (!calm) im.animate([{ transform: 'translateY(-18px) scale(.5)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2, 1.2, .3, 1)' }) }
-    const end = how => { if (dead) return; const p = val(P), d = val(D)
-      if (how === 'win' || how === 'over21' || how === 'natural') { coins++; coin(); if (coins > best) { best = coins; record = true; try { localStorage.setItem(KEY, best) } catch (_) {} }
-        says.textContent = how === 'natural' ? 'You have blackjack and take a coin.' : how === 'over21' ? `The dealer went over 21, so you take a coin.` : `You win with ${p} against ${d} and take a coin.` }
-      else if (how === 'tie') says.textContent = `It is a tie at ${p}, so the run keeps going.`
-      else { says.textContent = (how === 'bust' ? `You went over 21 with ${p}.` : how === 'dealt' ? 'The dealer has blackjack.' : `The dealer wins with ${d} against ${p}.`)
-          + ` The run ends with ${coins ? n(coins) : 'no coins'}${record ? ', which is your best so far' : ''}. ${matchMedia('(hover: none)').matches ? 'Tap' : 'Click'} the card to play again.`
-        tell(); return set('over') }
+    const coin = () => { if (!calm) purse.firstChild.animate([{ transform: 'translateY(-16px) scale(.6)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2, 1.2, .3, 1)' }) }
+    // the words say what happened and no more (Paul, 18 Dec 2026); the totals and the coins are already on the table
+    const end = how => { if (dead) return
+      if (how === 'win' || how === 'over21' || how === 'natural') { coins++; coin(); if (coins > best) { best = coins; try { localStorage.setItem(KEY, best) } catch (_) {} }
+        msg(how === 'natural' ? 'You have blackjack.' : how === 'over21' ? 'The dealer went over 21.' : 'You win.') }
+      else if (how === 'tie') msg('It is a tie.')
+      else { msg(how === 'bust' ? 'You went over 21.' : how === 'dealt' ? 'The dealer has blackjack.' : 'The dealer wins.', `${matchMedia('(hover: none)').matches ? 'Tap' : 'Click'} the card to play again.`); tell(); return set('over') }
       tell(); set('between'); bNext.focus({ preventScroll: true }) }
-    const hand = async () => { set('wait'); says.textContent = ''; await clear(); if (dead) return
+    const hand = async () => { set('wait'); msg(''); await clear(); if (dead) return
       pack = Array.from({ length: 52 }, (_, i) => i); for (let i = 51; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pack[i], pack[j]] = [pack[j], pack[i]] }
       if (mine && window.bjNext && window.bjNext.length) pack = window.bjNext.shift().slice().reverse()   // on Paul's own machine a hand can be set up in advance, to check each ending
       const out = []; for (const [me, up] of [[1, 1], [0, 1], [1, 1], [0, 0]]) { out.push(give(me, up)); await nap(250); if (dead) return } await Promise.all(out); if (dead) return
@@ -1199,7 +1248,7 @@ function openCard(i) {
     const fit = () => { lay(dRow); lay(pRow) }; addEventListener('keydown', key); addEventListener('resize', fit)
     const ro = new ResizeObserver(() => { if (cur && cur.fly === deck) deck.style.transform = spot(cur.o, cur.o.getBoundingClientRect(), 'deck') }); ro.observe(sheet)   // the pack keeps to the middle of the room above the sheet
     root.classList.add('bjf'); set('wait'); tell(); setTimeout(() => { if (!dead) hand() }, calm ? 60 : 860)
-    return { again: () => { if (st !== 'over') return; coins = 0; record = false; bank.innerHTML = ''; hand() }, stop: () => { dead = true; ro.disconnect(); removeEventListener('keydown', key); removeEventListener('resize', fit) } } }
+    return { again: () => { if (st !== 'over') return; coins = 0; tell(); hand() }, stop: () => { dead = true; ro.disconnect(); removeEventListener('keydown', key); removeEventListener('resize', fit) } } }
   let cur = null, seen = null   // the object in front: { o, fly, turn }; the watcher that starts and stops the shelf's clips
   // where the enlarged object sits: in the middle of the room above the sheet, as large as that room and its own picture allow
   const spot = (o, r, fit) => { if (fit === 'deck') { const m = Math.max(14, innerHeight * .03), flo = innerHeight - sheet.offsetHeight, H = Math.max(56, Math.min(shelf.querySelector('.row').offsetHeight || 140, flo - 2 * m)), k = H / r.height
@@ -1222,13 +1271,13 @@ function openCard(i) {
       : k.covers ? k.covers.map((t, n) => `<figure class="tile" style="--n:${Math.floor(n / 3)}"><img src="m/objs/games/${String(n + 1).padStart(2, '0')}.webp?2" alt="${esc(t)}" title="${esc(t)}" loading="lazy"></figure>`).join('')
       : k.items.length ? (k.tall ? rows(k.items) : k.items.map(tile).join(''))
       : Array.from({ length: 8 }, (_, n) => `<figure class="tile" style="--n:${n}"><span class="pic" style="aspect-ratio:${k.ar}"></span></figure>`).join('')
-    shelf.scrollLeft = 0; root.classList.add('fx-on'); fx.hidden = false; if (k.fold) pam()
+    shelf.scrollLeft = 0; root.classList.add('fx-on'); fx.hidden = false; const leaf = k.fold ? pam(shelf, false) : null; if (leaf) shelf.querySelector('.more').onclick = bigOpen
     // a clip on the shelf runs only while it is in view
     if (seen) seen.disconnect(); seen = null; const clips = shelf.querySelectorAll('.pic video')
     if (clips.length) { seen = new IntersectionObserver(es => es.forEach(e => { const c = e.target; if (e.isIntersecting && cur) { c.muted = true; const p = c.play(); if (p) p.catch(() => {}) } else c.pause() }), { root: shelf, threshold: .4 }); clips.forEach(c => seen.observe(c)) }
     const r = o.getBoundingClientRect(), fly = o.cloneNode(true), c = fly.querySelector('canvas'), fit = k.game ? 'deck' : !!k.fold; if (c) c.remove()
     fly.className = 'fly'; fly.removeAttribute('style'); fly.removeAttribute('role'); fly.removeAttribute('tabindex'); fly.style.width = r.width + 'px'; fly.classList.add('out'); fly.style.transform = spot(o, r, fit); document.body.appendChild(fly); o.style.visibility = 'hidden'
-    cur = { o, fly, turn: null, fit, game: null }; fx.offsetWidth; fx.classList.add('on')
+    cur = { o, fly, turn: null, fit, game: null, pam: leaf, fold: k.fold, title: k.title, big: null }; fx.offsetWidth; fx.classList.add('on')
     // the footer's card may have been turned face up by the pointer: the one that flies turns back over on the way, and the one left behind is put back face down
     if (k.game) { const a = o.querySelector('.pc'), b = fly.querySelector('.pc'); fly.classList.add('solid', 'idle'); b._n = a._n || 0; flip(b, false); a._f = (a._f || 0) + 1; a._n = 0; a.classList.remove('up'); a.querySelector('.bk').style.backgroundPositionX = ''; cur.game = bj(fly) }
     fly.animate([{ transform: home(r) }, { transform: fly.style.transform }], { duration: calm ? 1 : 680, easing: 'cubic-bezier(.2, .8, .2, 1)' })
@@ -1258,7 +1307,7 @@ function openCard(i) {
     fly.onclick = () => { if (dragged) { dragged = false; return } if (me.game) return me.game.again(); shut() }   // the pack is not a way out: it deals the next run
     history.pushState({ fx: key }, ''); fx.querySelector('.x').focus({ preventScroll: true }) }
   // closing: the sheet drops, the object flies back to its place in the row, and the page is as it was
-  const close = () => { if (!cur) return; const { o, fly, turn, game } = cur; cur = null; if (game) { game.stop(); fly.classList.remove('again'); fly.classList.add('idle'); delete fly.dataset.say } fly.classList.remove('play'); const v = fly.querySelector('video'); if (v) v.pause(); shelf.querySelectorAll('.pic video').forEach(c => c.pause())
+  const close = () => { if (!cur) return; const { o, fly, turn, game, big } = cur; cur = null; if (big) big.el.remove(); if (game) { game.stop(); fly.classList.remove('again'); fly.classList.add('idle'); delete fly.dataset.say } fly.classList.remove('play'); const v = fly.querySelector('video'); if (v) v.pause(); shelf.querySelectorAll('.pic video').forEach(c => c.pause())
     const leave = () => { const from = getComputedStyle(fly).transform; fly.getAnimations().forEach(a => a.cancel()); fly.classList.add('out'); document.body.appendChild(fly); fx.classList.remove('on', 'bye')
       const a = fly.animate([{ transform: from }, { transform: home(o.getBoundingClientRect()) }], { duration: calm ? 1 : 520, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' })
       a.onfinish = () => { o.style.visibility = ''; fly.remove(); if (!cur) { fx.hidden = true; root.classList.remove('fx-on') } if (o.getAttribute('tabindex')) o.focus({ preventScroll: true }) } }
@@ -1268,7 +1317,7 @@ function openCard(i) {
     ;(function back(now) { const p = Math.min(1, (now - t0) / 260); if (!s.seeking) s.currentTime = from * (1 - p) * (1 - p); if (p < 1 && fly.isConnected) requestAnimationFrame(back) })(t0)
     setTimeout(() => { fly.classList.remove('flat'); leave() }, 300) }
   const shut = () => { if (!cur) return; if (history.state && history.state.fx) history.back(); else close() }   // Back closes it too, so every way out takes the same path
-  addEventListener('popstate', close); fx.querySelector('.scrim').onclick = shut; fx.querySelector('.x').onclick = shut
+  addEventListener('popstate', () => { if (!bigShut()) close() }); fx.querySelector('.scrim').onclick = shut; fx.querySelector('.x').onclick = shut
   addEventListener('keydown', e => { if (cur && e.key === 'Escape') { e.stopImmediatePropagation(); shut() } }, true)
   addEventListener('resize', () => { if (cur) cur.fly.style.transform = spot(cur.o, cur.o.getBoundingClientRect(), cur.fit) })
   // inside the view, sideways swipes and wheel strokes belong to the shelf, not to the page's own swipe to Me
