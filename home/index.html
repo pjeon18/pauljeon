@@ -146,9 +146,13 @@
   .pane.closing { visibility:visible; }
   #me .in { display:grid; grid-template-columns:minmax(0, 340px) minmax(0, 720px); justify-content:center; gap:7vw; align-items:center; padding:16vh 3vw 12vh; min-height:100vh; box-sizing:border-box; }
   #me .pic { position:relative; aspect-ratio:3 / 4; border-radius:0; overflow:hidden; background:#eee; cursor:pointer; }
-  #me .pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity .6s ease; }
-  #me .pic img.b { opacity:0; } #me .pic:hover img.b { opacity:1; }
-  #me .cap { margin-top:14px; font:400 14px/1.35 Inter; color:var(--mute); }
+  #me .pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .6s ease; }
+  /* the picture is a small set: the next one fades in over the one before, which stays put underneath until it is covered */
+  #me .pic img.on { opacity:1; z-index:2; } #me .pic img.was { opacity:1; z-index:1; }
+  @media (hover:hover) { #me .pic.first:hover img.b { opacity:1; z-index:3; } }
+  #me .pic:focus-visible { outline:1px solid var(--ink); outline-offset:4px; }
+  #me .says { margin-top:14px; display:flex; align-items:baseline; justify-content:space-between; gap:18px; min-height:2.7em; font:400 14px/1.35 Inter; color:var(--mute); }
+  #me .says span + span { flex:none; font-variant-numeric:tabular-nums; }
   #me h1 { margin:0; font:var(--dw) min(9vh, 6.2vw)/.98 var(--disp); letter-spacing:var(--dls); }
   #me p { margin:4vh 0 0; max-width:640px; font:400 17px/1.6 Inter; color:#3a3a3c; }
   #me p + p { margin-top:1.1em; }
@@ -238,7 +242,7 @@
   <section class="pane" id="me" aria-label="About Paul">
     <span class="back" id="meBack">← Work</span>
     <div class="in">
-      <div><div class="pic" id="mePic"><img src="m/portrait-front.webp" alt="Paul Jeon"><img class="b" src="m/portrait-back.webp" alt=""></div><div class="cap">Usually designing, sometimes snacking.</div></div>
+      <div><div class="pic first" id="mePic"><img class="on" src="m/portrait-front.webp" alt="Paul Jeon"><img class="b" src="m/portrait-back.webp" alt="Paul holding up a slice of pizza"></div><div class="says"><span id="meSays">Usually designing, sometimes snacking.</span><span id="meAt" aria-hidden="true"></span></div></div>
       <div>
         <h1>I love designs that feel special.</h1>
         <p>I’m a senior at Harvard studying computer science with a secondary in Visual Studies. My favorite projects have been a dating app that fosters real connection, an organization reporting chart run on AWS for the sales team, and GTM automation that enriched leads across 13,000 contacts for the BDR team.</p>
@@ -852,7 +856,7 @@ function openCard(i) {
   if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return
   document.documentElement.classList.add('has-cur')
   const c = document.getElementById('cur'); let x = -100, y = -100, cx = -100, cy = -100, sx = 1, ang = 0
-  const CLICK = 'a, button, .v, #name, .nav .r > *, .pane .back, #me .pic, #gallery figure, #view, #ch .close, #ch .go, #ch .local [data-go], video[controls], .obj.can, #fx .fly'
+  const CLICK = 'a, button, .v, #name, .nav .r > *, .pane .back, #me .pic, #gallery figure, #view, #ch .close, #ch .go, #ch .local [data-go], video[controls], .obj.can, .fly'
   addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; if (!c.classList.contains('on')) { cx = x; cy = y } c.classList.add('on'); const t = e.target
     c.classList.toggle('hot', !!(t.closest && t.closest(CLICK + ', .grid .card'))) }, { passive: true })
   addEventListener('pointerdown', () => c.classList.add('down')); addEventListener('pointerup', () => c.classList.remove('down'))
@@ -902,17 +906,19 @@ function openCard(i) {
   #fx .pool { position:absolute; left:0; top:0; background:var(--fxg); border-radius:36%; opacity:0; transition:opacity .3s ease; pointer-events:none; }   /* the grey of the turning AirPods clip's own backdrop, so the clip sits in it with no edge */
   #fx.on .pool { opacity:1; }
   #fx.on .scrim { opacity:1; }
-  #fx .fly { position:absolute; left:0; top:0; margin:0; transform-origin:0 0; will-change:transform; cursor:pointer; mix-blend-mode:multiply; }   /* its white drops out against whatever is behind it */
-  #fx .fly > * { display:block; width:100%; height:auto; }
+  .fly { position:absolute; left:0; top:0; margin:0; transform-origin:0 0; will-change:transform; cursor:pointer; mix-blend-mode:multiply; }   /* its white drops out against whatever is behind it */
+  /* in flight it stands outside the view, on the page itself: inside, it could only blend with the frosted backdrop, and its white box showed as that faded */
+  .fly.out { position:fixed; z-index:61; }
+  .fly > * { display:block; width:100%; height:auto; }
   /* the same picture without the blend, its white brought down to the backdrop's grey: it looks identical, and lets the turning clip take over from it */
-  #fx .fly.flat { mix-blend-mode:normal; } #fx .fly.flat img { filter:brightness(.9451); }
-  #fx .fly video { position:absolute; left:0; top:0; opacity:0; filter:brightness(1.015); } #fx .fly.play video { opacity:1; } #fx .fly.play img { opacity:0; }
+  .fly.flat { mix-blend-mode:normal; } .fly.flat img { filter:brightness(.9451); }
+  .fly video { position:absolute; left:0; top:0; opacity:0; filter:brightness(1.015); } .fly.play video { opacity:1; } .fly.play img { opacity:0; }
   /* an object with a turning clip: the clip is larger than the still, laid over it so the object lines up, and feathered at its edges */
-  #fx .fly.turns { cursor:grab; touch-action:none; -webkit-user-select:none; user-select:none; } #fx .fly.turns img { -webkit-user-drag:none; } #fx .fly.turns:active { cursor:grabbing; }
-  #fx .fly video.spin { mix-blend-mode:normal; filter:none; opacity:0; transition:opacity .28s ease; pointer-events:none;
+  .fly.turns { cursor:grab; touch-action:none; -webkit-user-select:none; user-select:none; } .fly.turns img { -webkit-user-drag:none; } .fly.turns:active { cursor:grabbing; }
+  .fly video.spin { mix-blend-mode:normal; filter:none; opacity:0; transition:opacity .28s ease; pointer-events:none;
     -webkit-mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-composite:source-in;
     mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent); mask-composite:intersect; }
-  #fx .fly img { transition:opacity .28s ease; } #fx .fly.spun video.spin { opacity:1; } #fx .fly.spun img { opacity:0; }
+  .fly img { transition:opacity .28s ease; } .fly.spun video.spin { opacity:1; } .fly.spun img { opacity:0; }
   /* it leaves faster than it arrives, and falls away */
   #fx .sheet { position:absolute; left:0; right:0; bottom:0; box-sizing:border-box; padding:26px var(--px) max(34px, env(safe-area-inset-bottom)); background:#fff; border-radius:26px 26px 0 0; transform:translateY(103%); transition:transform .42s cubic-bezier(.5, 0, .9, .45); }
   #fx.on .sheet { transform:none; transition:transform .66s cubic-bezier(.2, .8, .2, 1) .08s; }
@@ -930,7 +936,7 @@ function openCard(i) {
   #fx .tile img, #fx .tile .pic video { display:block; height:100%; width:auto; }
   /* artwork: two rows that run on sideways together */
   #fx .shelf.tall { flex-direction:column; gap:var(--rg); --rg:clamp(10px, 1.1vw, 16px); padding-right:0; } #fx .shelf.tall .row { display:flex; gap:var(--rg); width:max-content; padding-right:var(--px); }
-  #fx .shelf.tall .tile .pic { height:clamp(130px, 23vh, 250px); } #fx .shelf.tall .pic > * { mix-blend-mode:multiply; }   /* a picture on white paper still reads as a tile: its white settles to the mat's grey */
+  #fx .shelf.tall .tile .pic { height:clamp(130px, 23vh, 250px); } #fx .shelf.tall .pic > * { mix-blend-mode:multiply; } #fx .shelf.tall.plain .pic > * { mix-blend-mode:normal; }   /* a picture on white paper still reads as a tile: its white settles to the mat's grey */
   #fx .tile figcaption { margin-top:12px; font:500 14px/1.35 Inter; } #fx .tile figcaption span { display:block; font-weight:400; color:var(--mute); }
   /* covers: three rows of small squares that run on sideways */
   #fx .shelf.covers { display:grid; grid-auto-flow:column; grid-template-rows:repeat(3, auto); grid-auto-columns:calc((100% - 10 * var(--cg)) / 11); gap:var(--cg); --cg:clamp(8px, .9vw, 14px); }
@@ -991,9 +997,14 @@ function openCard(i) {
   // Paul's artwork, in the order it hangs on the shelf: file, size and what it is. A v-file is a time-lapse clip with a still of the same name
   const KIND = { c: 'Charcoal drawing', d: 'Digital painting', i: 'Digital illustration', o: 'Painting', p: 'Colored pencil drawing', s: 'Sketch', g: 'Graphite drawing', t: 'Time-lapse of a digital painting' }
   const ART = '01:512x640:c 02:512x640:d 03:480x640:i v1:962x720:t 04:480x640:o 05:472x640:p 06:474x640:o 07:470x640:o 08:531x640:o 09:490x640:c 10:610x640:c 11:480x640:c 12:546x640:c 13:493x640:c 14:764x640:o 15:472x640:o 16:493x640:o 17:652x640:o 18:634x640:o 19:462x622:o 20:456x640:o 21:473x640:c 22:484x640:o 23:640x640:d 24:512x640:d 25:494x640:i 26:640x640:i 27:828x640:i v2:962x720:t v3:720x900:t 28:532x640:o 29:460x640:c 30:444x640:c 31:709x640:c 32:496x640:c 33:637x640:s 34:766x640:s 35:814x640:c 36:517x640:g'.split(' ').map(t => { const [f, wh, k] = t.split(':'), [w, h] = wh.split('x').map(Number); return { src: `m/objs/art/${f}.webp`, video: f[0] === 'v' ? `m/objs/art/${f}.mp4` : '', w, h, alt: KIND[k] } })
+  // Paul's photos, in the order he gave them: m/objs/photos/01.webp onward, each with its size and what it shows
+  const PHOTOS = ['961x640:Friends in graduation gowns sitting in a row on a stone wall under trees', '961x640:The same friends on the wall, seen from below beside a brick building', '961x640:Four friends in graduation gowns posing under green leaves', '480x640:A grey apartment block and an ivy-covered wall against a blue sky', '480x640:The Oxford Center sign, a palm tree and a white and yellow apartment building', '480x640:Three people sitting on the sand in front of a bright sea', '480x640:A basketball game on a seaside court, with two people on a bench in front', '480x640:Evening light on an old storefront covered in torn posters', '480x640:Waves and rocks below two palm trees on a headland', '480x640:Bus passengers in silhouette against a sunset over the river', '480x640:An ivy-covered gallery with green awnings behind a traffic light', '480x640:A cyclist resting in a white chair beside her bike under tall trees', '480x640:A white church steeple against a deep blue sky', '480x640:Friends gathered round a grill under an orange tree', '480x640:Pink and white fireworks in a black sky', '480x640:The sun setting at the end of a street lined with palms', '480x640:A hillside house and a palm tree in orange evening light', '480x640:Houses on a hilltop lit orange under grey clouds', '480x640:Sunset over the ocean behind flowering branches', '480x640:People walking on a wide beach under a clear sky with hills behind',
+    '480x640:Fishing boats moored in a still harbour under a blue sky', '480x640:A seagull standing on a harbour wall beside a wooden post', '480x640:A sunlit stream seen between dark tree trunks', '854x640:Orange maple leaves against a blue sky, seen from below', '480x640:A dim dining room lit by one bright arched window', '480x640:Sunlight catching the glasses on a restaurant table', '480x640:A parasail over a deep blue sea', '480x640:A football game at Fenway Park at night, seen over the crowd', '480x640:Rainbow light falling across sheer curtains', '480x640:A white church with a domed tower on a snowy street', '480x640:A doorway under an orange lamp at night, with picnic tables in front', '480x640:The stands at Fenway Park under floodlights at night', '480x640:Someone picking oranges from a tree with a long red pole', '480x640:A friend in the woods pointing a camera back at the lens',
+    '480x640:A pier in hazy evening sun, with a seagull on the sand in front', '480x640:A red lifeguard truck on a beach under a wide blue sky', '480x640:The sun low over the sea beside the end of a pier', '480x640:A wooden arbour covered in vines against a blue sky', '480x640:A vine-covered arbour in a city park on a sunny afternoon', '480x640:A painter at an easel in front of a white lighthouse', '480x640:Someone waiting at the far end of a train platform', '480x640:A fountain in a city park, with someone sitting on its edge', '480x640:Orange and yellow flowers in a glass vase on a sunny windowsill', '480x640:A blue suspension bridge seen between two brick buildings', '854x640:A city skyline under the span of a bridge on a grey day', '480x640:Someone playing a grand piano in a round concrete room lit from above', '480x640:Two people on a bench beside their bikes, looking at a river', '480x640:A pendulum ride swinging high against a blue sky', '480x640:A stone breakwater leading to a white lighthouse', '480x640:A seagull at the edge of the water, seen from above', '480x640:A raised walkway among trees, seen from below']
+    .map((t, n) => { const i = t.indexOf(':'), [w, h] = t.slice(0, i).split('x').map(Number); return { src: `m/objs/photos/${String(n + 1).padStart(2, '0')}.webp`, w, h, alt: t.slice(i + 1) } })
   const SHELF = {
     glasses: { title: 'Some of my artwork', ar: '4 / 5', tall: true, items: ART },
-    camera: { title: 'Photos I’ve taken', ar: '3 / 2', items: [] },
+    camera: { title: 'Photos I’ve taken', ar: '3 / 2', tall: true, plain: true, items: PHOTOS },
     // players: Spotify playlists, shown as their own players. spin: a clip of the object turning (to: where the turn ends, in seconds; box: where the clip sits over the still, in % of it)
     airpods: { title: 'Music I’ve been listening to', ar: '1 / 1', items: [], players: ['37i9dQZF1CKS5zYTfuHlyA', '37i9dQZEVXgCWYZ9hnCsXt'], spin: { src: 'm/objs/airpods-spin.mp4', to: 3.3, box: [-14.9, -19.8, 129.9] } },
     // covers: the games, newest first, as m/objs/games/01.webp onward
@@ -1016,7 +1027,7 @@ function openCard(i) {
         return `<figure class="tile" style="--n:${n}">${it.href ? `<a href="${esc(it.href)}" target="_blank" rel="noopener">${pic}</a>` : pic}</figure>` }
     // a long shelf stands two rows deep: each piece goes on whichever row is shorter so far, so the two end together
     const rows = its => { const r = [[], []], len = [0, 0]; its.forEach(it => { const a = len[1] < len[0] ? 1 : 0; r[a].push(tile(it, r[a].length)); len[a] += it.w / it.h }); return r.map(x => `<div class="row">${x.join('')}</div>`).join('') }
-    shelf.className = 'shelf' + (k.players ? ' players' : k.covers ? ' covers' : k.tall ? ' tall' : '')
+    shelf.className = 'shelf' + (k.players ? ' players' : k.covers ? ' covers' : k.tall ? ' tall' + (k.plain ? ' plain' : '') : '')
     shelf.innerHTML = k.players ? k.players.map((id, n) => `<figure class="tile" style="--n:${n}"><iframe src="https://open.spotify.com/embed/playlist/${esc(id)}" title="Spotify playlist" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></figure>`).join('')
       : k.covers ? k.covers.map((t, n) => `<figure class="tile" style="--n:${Math.floor(n / 3)}"><img src="m/objs/games/${String(n + 1).padStart(2, '0')}.webp" alt="${esc(t)}" title="${esc(t)}" loading="lazy"></figure>`).join('')
       : k.items.length ? (k.tall ? rows(k.items) : k.items.map(tile).join(''))
@@ -1026,16 +1037,18 @@ function openCard(i) {
     if (seen) seen.disconnect(); seen = null; const clips = shelf.querySelectorAll('.pic video')
     if (clips.length) { seen = new IntersectionObserver(es => es.forEach(e => { const c = e.target; if (e.isIntersecting && cur) { c.muted = true; const p = c.play(); if (p) p.catch(() => {}) } else c.pause() }), { root: shelf, threshold: .4 }); clips.forEach(c => seen.observe(c)) }
     const r = o.getBoundingClientRect(), fly = o.cloneNode(true), c = fly.querySelector('canvas'); if (c) c.remove()
-    fly.className = 'fly'; fly.removeAttribute('style'); fly.removeAttribute('role'); fly.removeAttribute('tabindex'); fly.style.width = r.width + 'px'; fly.style.transform = spot(o, r); fx.insertBefore(fly, sheet); o.style.visibility = 'hidden'
+    fly.className = 'fly'; fly.removeAttribute('style'); fly.removeAttribute('role'); fly.removeAttribute('tabindex'); fly.style.width = r.width + 'px'; fly.classList.add('out'); fly.style.transform = spot(o, r); document.body.appendChild(fly); o.style.visibility = 'hidden'
     cur = { o, fly, turn: null }; fx.offsetWidth; fx.classList.add('on')
     fly.animate([{ transform: home(r) }, { transform: fly.style.transform }], { duration: calm ? 1 : 680, easing: 'cubic-bezier(.2, .8, .2, 1)' })
     const v = fly.querySelector('video'), me = cur; let dragged = false
+    // once the backdrop is fully in, the object steps inside the view, under the sheet
+    const settle = () => { if (cur === me && fly.classList.contains('out')) { fx.insertBefore(fly, sheet); fly.classList.remove('out') } }; setTimeout(settle, 340)
     if (k.spin && !calm) {
       // it turns as it comes forward: the clip of the object turning takes over from the still part-way through the flight, plays to the far side, and can then be turned by dragging
       if (v) v.remove(); const s = document.createElement('video'), T = k.spin.to; s.className = 'spin'; s.muted = true; s.playsInline = true; s.preload = 'auto'; s.src = k.spin.src
       s.style.cssText = `left:${k.spin.box[0]}%;top:${k.spin.box[1]}%;width:${k.spin.box[2]}%`; fly.appendChild(s); fly.classList.add('turns'); me.turn = { s, T }
       // the hand-over waits until the pool of grey behind the object is fully in
-      const go = () => { if (cur !== me) return; fly.classList.add('flat'); fly.offsetWidth; fly.classList.add('spun'); s.playbackRate = 1.5; const p = s.play(); if (p) p.catch(() => {})
+      const go = () => { if (cur !== me) return; settle(); fly.classList.add('flat'); fly.offsetWidth; fly.classList.add('spun'); s.playbackRate = 1.5; const p = s.play(); if (p) p.catch(() => {})
         ;(function watch() { if (cur !== me || s.paused) return; if (s.currentTime >= T) { s.pause(); return } requestAnimationFrame(watch) })() }
       const ready = () => setTimeout(go, Math.max(0, 330 - (performance.now() - t0))), t0 = performance.now(); if (s.readyState >= 2) ready(); else s.addEventListener('loadeddata', ready, { once: true })
       fly.addEventListener('dragstart', e => e.preventDefault())   // or the browser picks the picture up as a file and the turn is cut off
@@ -1054,8 +1067,8 @@ function openCard(i) {
     history.pushState({ fx: key }, ''); fx.querySelector('.x').focus({ preventScroll: true }) }
   // closing: the sheet drops, the object flies back to its place in the row, and the page is as it was
   const close = () => { if (!cur) return; const { o, fly, turn } = cur; cur = null; fly.classList.remove('play'); const v = fly.querySelector('video'); if (v) v.pause(); shelf.querySelectorAll('.pic video').forEach(c => c.pause())
-    const leave = () => { fx.classList.remove('on', 'bye')
-      const from = getComputedStyle(fly).transform, a = fly.animate([{ transform: from }, { transform: home(o.getBoundingClientRect()) }], { duration: calm ? 1 : 520, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' })
+    const leave = () => { const from = getComputedStyle(fly).transform; fly.getAnimations().forEach(a => a.cancel()); fly.classList.add('out'); document.body.appendChild(fly); fx.classList.remove('on', 'bye')
+      const a = fly.animate([{ transform: from }, { transform: home(o.getBoundingClientRect()) }], { duration: calm ? 1 : 520, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' })
       a.onfinish = () => { o.style.visibility = ''; fly.remove(); if (!cur) { fx.hidden = true; root.classList.remove('fx-on') } if (o.getAttribute('tabindex')) o.focus({ preventScroll: true }) } }
     if (!turn || !fly.classList.contains('flat')) return leave()
     // a turned object faces front again first: the sheet drops at once, the clip winds back as the still returns, and then it flies home
@@ -1125,6 +1138,28 @@ function openCard(i) {
   const ch = document.getElementById('ch'); if (ch) new MutationObserver(() => { req(); setTimeout(req, 800) }).observe(ch, { attributes: true, attributeFilter: ['class'] })
   addEventListener('resize', place); if (document.fonts) document.fonts.ready.then(place)
   place(); sync()
+})()
+</script>
+<script>
+// Me: the picture is a small set of photos of Paul. A click or a tap brings the next one, and the line under it follows.
+// Each entry is what the photo shows and, where it has its own, its caption; the files are m/me/01.webp onward
+(() => { const pic = document.getElementById('mePic'), says = document.getElementById('meSays'), at = document.getElementById('meAt'); if (!pic || !says) return
+  const SNACK = says.textContent, HSYLC = 'Teaching data visualization at the largest student-run conference in China.'
+  const MORE = [['Paul drinking hot chocolate through a straw at a Christmas market in Boston'], ['Paul leaning over a table to help students in a classroom', HSYLC], ['Paul speaking on a panel on a stage, seen from the audience', HSYLC], ['Paul holding a microphone on a panel beside the moderator', HSYLC],
+    ['Paul reaching up to pick an apple in an orchard'], ['Paul drinking from a glass at a bar counter'], ['Paul on a boardwalk in a mossy gorge, holding a camera'], ['Paul playing a grand piano on an empty beach under a grey sky']]
+  const set = [{ el: pic.querySelector('img'), cap: SNACK }], back = pic.querySelector('img.b')
+  if (!matchMedia('(hover: hover)').matches) set.push({ el: back, cap: SNACK })   // with no pointer to hover, the second portrait takes its own turn
+  MORE.forEach(([alt, cap], n) => { const el = new Image(); el.alt = alt; el.decoding = 'async'; pic.appendChild(el); set.push({ el, cap: cap || SNACK, src: `m/me/${String(n + 1).padStart(2, '0')}.webp` }) })
+  const N = set.length, need = k => { const x = set[(k + N) % N]; if (x.src && !x.el.getAttribute('src')) x.el.src = x.src; return x.el }   // a photo is fetched one step before its turn
+  let i = 0, want = 0, t = 0
+  const show = n => { const k = (n + N) % N, el = need(k); want = k
+    const go = () => { if (want !== k || k === i) return; const old = set[i].el; i = k; need(k + 1)
+      pic.querySelectorAll('.was').forEach(e => e.classList.remove('was')); old.classList.remove('on'); old.classList.add('was'); el.classList.add('on'); pic.classList.toggle('first', k === 0)
+      clearTimeout(t); t = setTimeout(() => old.classList.remove('was'), 650); says.textContent = set[k].cap; at.textContent = `${k + 1} / ${N}` }
+    el.complete && el.naturalWidth ? go() : el.decode().then(go, go) }
+  at.textContent = `1 / ${N}`; pic.setAttribute('role', 'button'); pic.setAttribute('tabindex', '0'); pic.setAttribute('aria-label', 'Show the next photo')
+  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { need(1); io.disconnect() } }).observe(pic)
+  pic.addEventListener('click', () => show(want + 1)); pic.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(want + 1) } })
 })()
 </script>
 </body>
