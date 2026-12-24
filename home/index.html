@@ -646,10 +646,11 @@ function raster(b) {
 blocks.forEach(b => { b.el.style.cursor = 'pointer'; b.el.onclick = () => { b.start = performance.now() } })
 // the name flips through a few lines before it lands, like the board below it
 const nameEl = document.getElementById('name'); nameEl.style.color = '#141414'; nameEl.style.cursor = 'pointer'; nameEl.setAttribute('aria-label', 'Paul Jeon')
-const LINES = [['Hi, I’m', 'Paul'], ['CS + Art', '@Harvard'], ['I love', 'designing'], ['interactive', 'prototypes'], ['and creative', 'solutions'], ['Here’s Some', 'of my Work!'], ['Paul', 'Jeon']]
+// the sentence is Paul's own wording (23 Dec 2026): "i love designing // creative solutions & interactions", two steps where there were three
+const LINES = [['Hi, I’m', 'Paul'], ['CS + Art', '@Harvard'], ['I love', 'designing'], ['creative solutions', '& interactions'], ['Here’s Some', 'of my Work!'], ['Paul', 'Jeon']]
 // each line shuffles in the colour of the line before it, then lands in its own: a colour wave rolls through the letters,
 // each one hopping slightly as it turns (after the seal in Core Zone); the name lands in ink
-const COL = ['#2B4BFF', '#00A266', '#FF5A1F', '#FF5A1F', '#FF5A1F', '#0094A8', '#141414']   // one sentence keeps one colour
+const COL = ['#2B4BFF', '#00A266', '#FF5A1F', '#FF5A1F', '#0094A8', '#141414']   // one sentence keeps one colour
 let shown = '#141414'   // the colour on screen now; the next line shuffles in it
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 function land(rows, k, run) {
@@ -707,7 +708,7 @@ function flapName(delay = 0) {
         const c = to[i] || from[i] || 'a'
         if (i < to.length && local > settleAt) out += to[i]
         else if (local < startAt && i < from.length) out += from[i]          // the wave has not reached this letter yet
-        else out += /[\s’',!+@]/.test(c) ? (to[i] || c) : pick(c, i, r, f)
+        else out += /[\s’',!+@&]/.test(c) ? (to[i] || c) : pick(c, i, r, f)
       }
       row.textContent = out || NB
     })
